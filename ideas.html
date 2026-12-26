@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Send an idea · What Happens When… Space</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1b0b18;--deep:#110610;--plum:#3a1730;--ink:#ffeee2;--soft:#e0bfc0;--coral:#ff7a59;--teal:#6fd0c8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:18px/1.55 Nunito,system-ui,sans-serif}
+h1,h2{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,8vw,52px)}h2{font-size:30px}
+h2:focus{outline:none}
+a{color:var(--teal)}:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+main{max-width:640px;margin:auto;padding:clamp(24px,5vw,52px) 16px 48px}
+.top{display:flex;align-items:center;gap:20px;margin:18px 0 26px}
+.top svg{flex:none;width:clamp(84px,22vw,130px);height:auto}
+.card{background:var(--plum);border-radius:22px;padding:clamp(20px,5vw,32px)}
+label{display:block;font-weight:800;margin-top:20px}
+label small{font-size:16px;font-weight:400;color:var(--soft)}
+input,textarea,select{display:block;width:100%;margin-top:8px;padding:12px 14px;border:2px solid #9b6f8c;border-radius:14px;background:var(--deep);color:var(--ink);font:inherit}
+textarea{resize:vertical}
+::placeholder{color:#b394ab;opacity:1}
+button{min-height:48px;margin-top:22px;padding:0 26px;border:0;border-radius:24px;background:var(--coral);color:#2a0a10;font:800 18px Nunito,system-ui,sans-serif;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+button.plain{padding:0 6px;margin-left:14px;background:none;color:var(--teal);text-decoration:underline}
+fieldset{border:0;margin:20px 0 0;padding:0}legend{padding:0;font-weight:800}
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{display:flex;gap:12px;align-items:flex-start;margin-top:10px;padding:12px 14px;border:2px solid #9b6f8c;border-radius:14px;background:var(--deep);font-weight:400;cursor:pointer}
+.kinds .pick{font-weight:800}
+.pick:has(:checked){border-color:var(--coral)}.pick:has(:focus-visible){outline:3px solid var(--teal);outline-offset:3px}
+.pick input{flex:none;width:20px;height:20px;margin:4px 0 0;padding:0;accent-color:var(--coral)}.pick input:focus-visible{outline:none}
+p{margin:12px 0 0}.tip{color:var(--soft);font-size:16px}
+.error{padding:12px 16px;border-radius:14px;background:var(--deep);border:2px solid var(--coral)}
+</style>
+</head>
+<body>
+<main>
+<a href="./">Back to the space site</a>
+<div class="top">
+<svg viewBox="0 0 130 100" aria-hidden="true"><g transform="rotate(-14 65 50)"><path d="M7 50a58 17 0 0 1 116 0" fill="none" stroke="#ffc49a" stroke-width="9"/><circle cx="65" cy="50" r="32" fill="#6fd0c8"/><path d="M36 40q29 10 58 0M35 58q30 11 60 0" fill="none" stroke="#3f9c9b" stroke-width="6"/><path d="M7 50a58 17 0 0 0 116 0" fill="none" stroke="#ffc49a" stroke-width="9"/></g></svg>
+<h1>Send a space idea</h1>
+</div>
+
+<div class="card">
+<div id="soon" hidden><h2>Almost ready!</h2><p>This page isn't switched on yet. Come back soon.</p></div>
+
+<form id="login" hidden>
+<h2 tabindex="-1">Type your secret code</h2>
+<label for="code">Secret code</label>
+<input id="code" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+<button>Open</button><button type="button" class="plain" id="show" aria-pressed="false">Show code</button>
+</form>
+
+<form id="idea" hidden>
+<h2 tabindex="-1">What do you want to do?</h2>
+<div class="kinds" role="radiogroup" aria-label="What do you want to do?">
+<label class="pick"><input type="radio" name="kind" value="idea" checked>Send a new idea</label>
+<label class="pick"><input type="radio" name="kind" value="fact">Change a fact</label>
+</div>
+<div id="newpart">
+<label for="question">What happens when…</label>
+<textarea id="question" rows="2" maxlength="1500" placeholder="the Moon gets twice as close?" required></textarea>
+<label for="guess">What do you think will happen? <small>You can skip this</small></label>
+<textarea id="guess" rows="3" maxlength="1500"></textarea>
+<label for="moves">What should move in the picture? <small>You can skip this</small></label>
+<textarea id="moves" rows="3" maxlength="1500"></textarea>
+</div>
+<div id="factpart" hidden>
+<label for="section">Which question is it in?</label>
+<select id="section"></select>
+<fieldset id="facts" hidden><legend>Tap the fact you want to change</legend><div id="factlist"></div></fieldset>
+<div id="fix" hidden>
+<label for="after">Change the words here</label>
+<textarea id="after" rows="5" maxlength="1500"></textarea>
+<label for="source">How do you know? <small>A book, a video, a website. You can skip this</small></label>
+<textarea id="source" rows="2" maxlength="1500"></textarea>
+</div>
+</div>
+<p class="tip">Don't write your name, school or address.</p>
+<button>Send</button><button type="button" class="plain" id="leave">Forget my code</button>
+</form>
+
+<div id="done" hidden>
+<h2 tabindex="-1">It's on its way!</h2>
+<p>A grown-up will read it before anything changes on the site.</p>
+<button type="button" id="again">Send another one</button>
+</div>
+
+<p class="error" id="error" role="alert" hidden></p>
+</div>
+</main>
+<script>
+// Web app address of apps-script/ideas.gs (ends with /exec). While this is empty, the page says "Almost ready!".
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxhN6TxRiM5Sq3A3gQVoeVQyVITheD8bGIinFfzZN614TsF995Mb3pH5TAW5xv96o99xg/exec';
+{
+const $=id=>document.getElementById(id);
+const KEY='space-idea-code';
+const MESSAGES={
+  code:"That code didn't work. Check it and try again.",
+  locked:'Too many wrong codes. Wait 10 minutes and try again.',
+  limit:"That's a lot of ideas for one day! Send this one tomorrow.",
+  empty:'Write your question first.',
+  pick:'Pick a question and tap the fact you want to change.',
+  same:'Change some words first, then send it.',
+  facts:"The facts didn't load. Check the internet and tap “Change a fact” again.",
+  setup:"The idea box isn't set up yet. Ask a grown-up to check it.",
+  offline:"It didn't send. Check the internet and press the button again. Your words are still here.",
+  server:'Something went wrong. Wait a minute and press the button again.'
+};
+// Browsers can block storage; the page then just asks for the code every time
+const saved={
+  get(){try{return localStorage.getItem(KEY)||''}catch{return ''}},
+  set(v){try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch{}}
+};
+let code=saved.get(),ideaId='';
+
+const fail=error=>{$('error').textContent=MESSAGES[error]||MESSAGES.server;$('error').hidden=false};
+const show=(id,focus=true)=>{
+  for(const s of ['soon','login','idea','done'])$(s).hidden=s!==id;
+  $('error').hidden=true;
+  if(focus)$(id).querySelector('h2').focus();
+};
+// A plain string body avoids a CORS preflight, which Apps Script can't answer
+const send=async data=>{
+  try{
+    const r=await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify(data),signal:AbortSignal.timeout(40000)});
+    return await r.json();
+  }catch{return{ok:false,error:'offline'}}
+};
+const submit=async(form,busy,data)=>{
+  const b=form.querySelector('button'),label=b.textContent;
+  $('error').hidden=true;b.disabled=true;b.textContent=busy;
+  const result=await send(data);
+  b.disabled=false;b.textContent=label;
+  return result;
+};
+
+$('login').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const typed=$('code').value,r=await submit(e.target,'Checking…',{action:'check',code:typed});
+  if(!r.ok)return fail(r.error);
+  code=typed;saved.set(code);$('code').value='';show('idea');
+});
+$('show').addEventListener('click',()=>{
+  const visible=$('code').type==='password';
+  $('code').type=visible?'text':'password';
+  $('show').textContent=visible?'Hide code':'Show code';
+  $('show').setAttribute('aria-pressed',visible);
+});
+// The facts come straight from the live page, so this list never goes out of date
+let sections=[];
+const loadFacts=async()=>{
+  if(sections.length)return;
+  try{
+    const r=await fetch('./',{cache:'no-cache'});
+    if(!r.ok)throw r.status;
+    const page=new DOMParser().parseFromString(await r.text(),'text/html');
+    const words=el=>el.textContent.replace(/\s+/g,' ').trim();
+    sections=[...page.querySelectorAll('section.q')].map(s=>({title:words(s.querySelector('h2')),facts:[...s.querySelectorAll('h2 ~ p, h2 ~ .big')].map(words)}));
+    $('section').replaceChildren(new Option('Choose one',''),...sections.map((s,i)=>new Option(s.title,i)));
+  }catch{fail('facts')}
+};
+const chosen=()=>sections[$('section').value];
+const picked=()=>$('factlist').querySelector(':checked')?.value;
+const listFacts=()=>{
+  $('factlist').replaceChildren(...(chosen()?.facts||[]).map(f=>{
+    const l=document.createElement('label'),i=document.createElement('input');
+    l.className='pick';i.type='radio';i.name='fact';i.value=f;l.append(i,f);
+    return l;
+  }));
+  $('facts').hidden=!chosen();$('fix').hidden=true;$('after').value='';
+};
+const kind=()=>$('idea').elements.kind.value;
+const switchKind=()=>{
+  const fact=kind()==='fact';
+  $('newpart').hidden=fact;$('factpart').hidden=!fact;$('question').required=!fact;$('error').hidden=true;
+  if(fact)loadFacts();
+};
+for(const r of $('idea').elements.kind){r.addEventListener('change',switchKind);r.addEventListener('click',()=>{if(kind()==='fact')loadFacts()})}
+$('section').addEventListener('change',listFacts);
+$('factlist').addEventListener('change',()=>{$('fix').hidden=false;$('after').value=picked()});
+
+$('idea').addEventListener('input',()=>{ideaId=''}); // edited words count as a new request
+$('idea').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const fact=kind()==='fact';
+  if(fact&&!picked())return fail('pick');
+  if(fact&&[picked(),''].includes($('after').value.trim()))return fail('same');
+  const words=fact
+    ?{topic:chosen().title,before:picked(),text:$('after').value,details:$('source').value}
+    :{topic:$('question').value,text:$('guess').value,details:$('moves').value};
+  // The same id on a retry stops one idea from being saved twice
+  ideaId||=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+  const r=await submit(e.target,'Sending…',{action:'idea',code,id:ideaId,kind:kind(),...words});
+  if(r.ok){ideaId='';e.target.reset();listFacts();switchKind();return show('done')}
+  if(r.error==='code'){saved.set('');show('login')}
+  fail(r.error);
+});
+$('leave').addEventListener('click',()=>{code='';saved.set('');show('login')});
+$('again').addEventListener('click',()=>show('idea'));
+show(!SCRIPT_URL?'soon':code?'idea':'login',false);
+}
+</script>
+</body>
+</html>
