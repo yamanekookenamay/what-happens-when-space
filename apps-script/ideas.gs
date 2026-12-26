@@ -8,9 +8,13 @@
  * @OnlyCurrentDoc
  */
 const SHEET = 'Идеи';
-const HEADERS = ['Дата', 'Тип', 'Тема', 'Как сейчас на сайте', 'Что предлагает', 'Подробности', 'Статус', 'Номер'];
+const HEADERS = ['Дата', 'Тип', 'Тема', 'Как сейчас на сайте', 'Что предлагает', 'Подробности', 'Статус', 'Номер', 'Ответ'];
 const STATUS_COLUMN = 7;
 const ID_COLUMN = 8;
+// Статус в таблице → что видно на странице. Любой другой текст показывается как «получено».
+// «Ответ»: для «на сайте» это раздел вида #dark-earth, для «не делаем» короткое объяснение.
+const STATUSES = { 'в работе': 'making', 'на проверке': 'checking', 'на сайте': 'live', 'не делаем': 'no' };
+const MAX_LIST = 50;
 const MIN_CODE = 8;
 const MAX_TEXT = 1500;
 const MAX_IDEAS_PER_DAY = 30;
@@ -70,6 +74,7 @@ function handle(request) {
     return { ok: false, error: 'code' };
   }
   if (request.action === 'check') return { ok: true };
+  if (request.action === 'list') return { ok: true, ideas: listIdeas() };
 
   const isFact = request.kind === 'fact';
   const topic = clean(request.topic);
@@ -106,6 +111,24 @@ function handle(request) {
     sheet.getRange(sheet.getLastRow(), STATUS_COLUMN).setValue('новое, письмо не ушло');
   }
   return { ok: true };
+}
+
+// Новые сверху
+function listIdeas() {
+  const sheet = ideasSheet();
+  const last = sheet.getLastRow();
+  if (last < 2) return [];
+  const first = Math.max(2, last - MAX_LIST + 1);
+  return sheet.getRange(first, 1, last - first + 1, HEADERS.length).getValues()
+    .filter(row => row[2])
+    .map(row => ({
+      kind: row[1] === 'правка факта' ? 'fact' : 'idea',
+      topic: String(row[2]),
+      text: String(row[4]),
+      status: STATUSES[String(row[STATUS_COLUMN - 1]).trim().toLowerCase()] || 'new',
+      answer: String(row[8]).trim()
+    }))
+    .reverse();
 }
 
 function ideasSheet() {

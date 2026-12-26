@@ -33,6 +33,12 @@ fieldset{border:0;margin:20px 0 0;padding:0}legend{padding:0;font-weight:800}
 .kinds .pick{font-weight:800}
 .pick:has(:checked){border-color:var(--coral)}.pick:has(:focus-visible){outline:3px solid var(--teal);outline-offset:3px}
 .pick input{flex:none;width:20px;height:20px;margin:4px 0 0;padding:0;accent-color:var(--coral)}.pick input:focus-visible{outline:none}
+.views{display:flex;gap:10px;margin-bottom:16px}
+.views button{margin:0;border:2px solid var(--coral);background:none;color:var(--ink)}
+.views [aria-current]{background:var(--coral);color:#2a0a10}
+#list{list-style:none;margin:16px 0 0;padding:0}
+#list li{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--deep);overflow-wrap:anywhere}
+#list b{display:block}#list .status{margin-top:8px;font-weight:800;color:#ffc49a}#list .live{color:var(--teal)}
 p{margin:12px 0 0}.tip{color:var(--soft);font-size:16px}
 .error{padding:12px 16px;border-radius:14px;background:var(--deep);border:2px solid var(--coral)}
 </style>
@@ -45,6 +51,7 @@ p{margin:12px 0 0}.tip{color:var(--soft);font-size:16px}
 <h1>Send a space idea</h1>
 </div>
 
+<nav class="views" id="views" aria-label="Pages" hidden><button type="button" id="towrite">Write</button><button type="button" id="tomine">My ideas</button></nav>
 <div class="card">
 <div id="soon" hidden><h2>Almost ready!</h2><p>This page isn't switched on yet. Come back soon.</p></div>
 
@@ -90,6 +97,12 @@ p{margin:12px 0 0}.tip{color:var(--soft);font-size:16px}
 <button type="button" id="again">Send another one</button>
 </div>
 
+<div id="mine" hidden>
+<h2 tabindex="-1">My ideas</h2>
+<p id="listnote" role="status"></p>
+<ul id="list"></ul>
+</div>
+
 <p class="error" id="error" role="alert" hidden></p>
 </div>
 </main>
@@ -109,6 +122,8 @@ const MESSAGES={
   facts:"The facts didn't load. Check the internet and tap “Change a fact” again.",
   setup:"The idea box isn't set up yet. Ask a grown-up to check it.",
   offline:"It didn't send. Check the internet and press the button again. Your words are still here.",
+  nolist:"This list isn't switched on yet. Come back soon.",
+  listoffline:"Your ideas didn't load. Check the internet and tap “My ideas” again.",
   server:'Something went wrong. Wait a minute and press the button again.'
 };
 // Browsers can block storage; the page then just asks for the code every time
@@ -120,7 +135,10 @@ let code=saved.get(),ideaId='';
 
 const fail=error=>{$('error').textContent=MESSAGES[error]||MESSAGES.server;$('error').hidden=false};
 const show=(id,focus=true)=>{
-  for(const s of ['soon','login','idea','done'])$(s).hidden=s!==id;
+  for(const s of ['soon','login','idea','done','mine'])$(s).hidden=s!==id;
+  $('views').hidden=id==='soon'||id==='login';
+  $('towrite').toggleAttribute('aria-current',id==='idea');
+  $('tomine').toggleAttribute('aria-current',id==='mine');
   $('error').hidden=true;
   if(focus)$(id).querySelector('h2').focus();
 };
@@ -201,6 +219,35 @@ $('idea').addEventListener('submit',async e=>{
   fail(r.error);
 });
 $('leave').addEventListener('click',()=>{code='';saved.set('');show('login')});
+const STATUS={
+  new:'📬 We got it',
+  making:'🛠️ Being made',
+  checking:"👀 Waiting for a grown-up's OK",
+  live:'🚀 On the site!',
+  no:"💫 Not this time"
+};
+const add=(parent,tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e};
+const showMine=async()=>{
+  show('mine');
+  $('list').replaceChildren();$('listnote').textContent='Loading…';
+  const r=await send({action:'list',code});
+  if($('mine').hidden)return;
+  $('listnote').textContent='';
+  if(r.error==='code'){saved.set('');show('login');return fail('code')}
+  // An older version of the script doesn't know "list" and answers "empty"
+  if(!r.ok)return fail({empty:'nolist',offline:'listoffline',server:'listoffline'}[r.error]||r.error);
+  if(!r.ideas.length)$('listnote').textContent='Nothing here yet. Send your first idea!';
+  for(const i of r.ideas){
+    const li=add($('list'),'li','');
+    add(li,'b',i.kind==='fact'?'Change a fact: '+i.topic:'What happens when… '+i.topic);
+    if(i.text)add(li,'span',i.text);
+    add(li,'div',STATUS[i.status]||STATUS.new,'status '+i.status);
+    if(i.status==='live')add(li,'a','See it on the site').href='./'+(/^#[\w-]+$/.test(i.answer)?i.answer:'');
+    else if(i.answer)add(li,'span',i.answer);
+  }
+};
+$('tomine').addEventListener('click',showMine);
+$('towrite').addEventListener('click',()=>show('idea'));
 $('again').addEventListener('click',()=>show('idea'));
 show(!SCRIPT_URL?'soon':code?'idea':'login',false);
 }
