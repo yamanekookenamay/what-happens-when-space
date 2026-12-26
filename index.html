@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What Happens When… Space</title>
-<meta name="claude:search" content="A space website for curious kids that answers big what-happens-when questions: black holes colliding, Earth going dark, a star passing through our solar system, and Saturn getting 9 times brighter. Readers drag a slider under each picture to watch it happen, and the Saturn one also plays by itself. Dark plum sky, coral and teal drawings.">
-<meta name="description" content="What happens when black holes collide? When Earth goes dark? When a star visits our solar system? When Saturn gets 9 times brighter? Drag the sliders and find out.">
+<meta name="claude:search" content="A space website for curious kids that answers big what-happens-when questions: black holes colliding, Earth going dark, a star passing through our solar system, Saturn getting 9 times brighter, and the Moon coming twice as close. Readers drag a slider under each picture to watch it happen, and the Saturn and Moon ones also play by themselves. Dark plum sky, coral and teal drawings.">
+<meta name="description" content="What happens when black holes collide? When Earth goes dark? When a star visits our solar system? When Saturn gets 9 times brighter? When the Moon gets twice as close? Drag the sliders and find out.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#1b0b18;--deep:#110610;--plum:#3a1730;--ink:#ffeee2;--soft:#e0bfc0;--coral:#ff7a59;--teal:#6fd0c8}
@@ -34,7 +34,7 @@ header>svg{margin-top:-10px;min-height:260px}
 <div style="padding:0 max(5vw,16px)"><div class="in">
 <h1>What Happens When… Space</h1>
 <p>Big space questions. Drag the sliders and watch the answers happen.</p>
-<nav aria-label="Questions"><a href="#black-holes">Black holes collide</a><a href="#dark-earth">Earth goes dark</a><a href="#star-visitor">A star visits us</a><a href="#bright-saturn">Saturn gets brighter</a></nav>
+<nav aria-label="Questions"><a href="#black-holes">Black holes collide</a><a href="#dark-earth">Earth goes dark</a><a href="#star-visitor">A star visits us</a><a href="#bright-saturn">Saturn gets brighter</a><a href="#close-moon">The Moon gets closer</a></nav>
 </div></div>
 <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of a black hole with a glowing ring, and a small planet nearby">
 <defs><linearGradient id="d"><stop offset="0" stop-color="#d43d51"/><stop offset=".5" stop-color="#ffc49a"/><stop offset="1" stop-color="#ff7a59"/></linearGradient>
@@ -113,13 +113,25 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--coral);curs
 <p>Would our nights get brighter? Not really. A full Moon would still be about 20,000 times brighter than this super Saturn.</p>
 <p class="wow">Real Saturn changes brightness too! In 2025 its rings were edge-on to us, so it looked dimmer. Now they are tilting open again, and they will be widest around 2032.</p></div>
 </div></section>
+
+<section class="band q" id="close-moon"><div class="in">
+<div class="pic"><svg id="mo" viewBox="0 0 600 360" role="img" aria-label="The Moon moves closer to Earth and the oceans bulge toward it. Very close to Earth the Moon breaks into pieces, and the pieces spread out into rings."></svg>
+<div class="ctl"><div class="row"><label for="mor">Drag to pull the Moon closer</label><button id="mob" type="button">Play</button></div><input id="mor" type="range" min="0" max="100" step="0.1" value="0"><output for="mor" id="moo"></output></div></div>
+<div><h2>What happens when the Moon gets twice as close?</h2>
+<p>The Moon would look twice as wide in the sky. It would race around Earth in about 10 days instead of 27.</p>
+<p>The Moon's gravity pulls on our oceans and makes the <b>tides</b>. A closer Moon pulls much harder, so the sea could flood islands and coasts.</p>
+<div class="big">2 × 2 × 2 = 8</div>
+<p>That's how the tides grow: 2 times closer makes them about 8 times stronger!</p>
+<p><b>Our explorer's guess:</b> Earth will destroy the Moon and get rings like Saturn. At twice as close, the Moon would survive. But if it came more than 20 times closer, Earth's gravity could tear it apart, and the pieces could spread out into rings!</p>
+<p class="wow">Don't worry: the real Moon is going the other way. It moves about 4 cm farther from Earth every year.</p></div>
+</div></section>
 </main>
 
 <style>footer{background:var(--deep);color:var(--soft)}footer p{max-width:44em;margin:10px 0 0}footer h2{font-size:32px;color:var(--ink)}footer a{display:inline-block;padding:6px 0}</style>
 <footer class="band"><div class="in">
 <h2>More questions coming soon</h2>
 <p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
-<p>Where the facts come from: <a href="https://ligo.org/science-summaries/gw150914/">LIGO, black hole crash</a> · <a href="https://www.popsci.com/science/article/2013-07/if-sun-went-out-how-long-could-life-earth-survive/">Popular Science, Sun going out</a> · <a href="https://www.esa.int/Science_Exploration/Space_Science/Gaia/Close_encounters_of_the_stellar_kind">ESA, visiting stars</a> · <a href="https://en.wikipedia.org/wiki/Apparent_magnitude">Wikipedia, how bright planets and stars look</a> · <a href="https://earthsky.org/astronomy-essentials/viewing-saturns-rings-tips-for-beginners">EarthSky, Saturn's rings</a></p>
+<p>Where the facts come from: <a href="https://ligo.org/science-summaries/gw150914/">LIGO, black hole crash</a> · <a href="https://www.popsci.com/science/article/2013-07/if-sun-went-out-how-long-could-life-earth-survive/">Popular Science, Sun going out</a> · <a href="https://www.esa.int/Science_Exploration/Space_Science/Gaia/Close_encounters_of_the_stellar_kind">ESA, visiting stars</a> · <a href="https://en.wikipedia.org/wiki/Apparent_magnitude">Wikipedia, how bright planets and stars look</a> · <a href="https://earthsky.org/astronomy-essentials/viewing-saturns-rings-tips-for-beginners">EarthSky, Saturn's rings</a> · <a href="https://www.space.com/what-if-moon-closer-to-earth">Space.com, a closer Moon</a> · <a href="https://www.universetoday.com/articles/close-can-moons-orbit">Universe Today, how close moons can get</a> · <a href="https://www.space.com/astronomy/moon/the-moon-is-getting-slightly-farther-away-from-the-earth-each-year-a-physicist-explains-why">Space.com, the Moon moving away</a></p>
 </div></footer>
 <script>
 {
@@ -230,6 +242,65 @@ $('sar').addEventListener('input',()=>{
 drawSA();
 const saView=new IntersectionObserver(([e])=>{if(wanted)play(e.isIntersecting)},{threshold:.35});
 saView.observe($('sa'));
+// Moon: the slider runs from today to half the distance (HALF), to the breakup (BREAK), to finished rings (1)
+const HALF=.4,BREAK=.7,TORN=1/21; // TORN: distance where a loosely held Moon falls apart, about 18,000 km
+const clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,k)=>a+(b-a)*k;
+const RING=[[107,12,'#a58f9c'],[130,24,'#e3d3cf'],[157,22,'#c4aeb4'],[179,12,'#f3e4da']];
+const BITS=Array.from({length:480},(_,i)=>({w:rnd(i+1300)*2-1,j:rnd(i+2100)*2-1,u:rnd(i+2900)*2-1,v:rnd(i+3700)*2-1,c:i%3}));
+const BIT=[['#fff3ea',2.6],['#d9cad0',4],['#a58f9c',5.5]];
+$('mo').innerHTML=sky(403)+`<defs><clipPath id="mc"><circle r="100"/></clipPath></defs><g id="mog"></g>`;
+const drawMO=(t=$('mor').value/100,spin=0)=>{
+  const k=ease(clamp((t-HALF)/(BREAK-HALF))),b=clamp((t-BREAK)/(1-BREAK));
+  const d=t<HALF?1-.5*t/HALF:.5*(TORN*2)**clamp((t-HALF)/(BREAK-HALF));
+  // The camera zooms in once the Moon is past halfway, so Earth grows
+  const R=mix(26,62,k),r=R*.27,cx=mix(90,300,k),cy=165,far=t<HALF?400*d:mix(200,173,k);
+  const bulge=1.1+.22*clamp((1/d-1))+.25*k-(.45*ease(clamp(b*2.5)));
+  const today=cx+far/d,spread=ease(b),whole=1-clamp((b-.1)/.12),bands=.8*ease(clamp((b-.5)/.5));
+  const back=['','',''],front=['','',''];
+  if(b>.06)for(const{w,j,u,v,c}of BITS){
+    // Inner pieces orbit faster and run ahead, outer ones fall behind: that is what draws out the ring
+    const a=w*9*spread+j*.5*spread+spin*spread*(1+w*.25),o=mix(173+u*r,145-w*45+j*4,ease(clamp(b*1.6)));
+    (Math.sin(a)<0?back:front)[c]+=`M${(cx+o*Math.cos(a)).toFixed(1)} ${(cy+o*.3*Math.sin(a)+v*r*Math.sqrt(1-u*u)*(1-clamp(b*2))).toFixed(1)}h.01`;
+  }
+  const bits=l=>`<g fill="none" stroke-linecap="round" opacity="${clamp((b-.06)/.1)}">${l.map((p,c)=>p&&`<path d="${p}" stroke="${BIT[c][0]}" stroke-width="${BIT[c][1]}"/>`).join('')}</g>`;
+  const ring=f=>`<g transform="translate(${cx} ${cy}) scale(1 .3)" fill="none" opacity="${bands}">${RING.map(([o,w,c])=>`<path d="M${-o} 0A${o} ${o} 0 0 ${f} ${o} 0" stroke="${c}" stroke-width="${w}"/>`).join('')}</g>`;
+  $('mog').innerHTML=`<g transform="rotate(${-12*k} ${cx} ${cy})">
+  ${b?ring(1)+bits(back):`<path d="M${cx} ${cy}H${cx+far}" stroke="#6fd0c8" stroke-width="2" stroke-dasharray="3 8" opacity=".7"/>`}
+  <ellipse cx="${cx}" cy="${cy}" rx="${R*bulge}" ry="${R*1.06}" fill="#6fd0c8" opacity=".6"/>
+  <g transform="translate(${cx} ${cy}) scale(${R/100})" clip-path="url(#mc)"><circle r="100" fill="#2f8fb0"/><path d="M-78-62q40-34 74-8 16 26-12 40-10 24-32 26-28-6-30-58ZM-20 8q38-8 48 20-2 36-30 64-20-22-18-84ZM40-66q34-20 70 14v70q-34 8-42-24-34-18-28-60Z" fill="#69b36b"/><circle cx="-36" r="128" fill="none" stroke="#110610" stroke-width="56" opacity=".25"/></g>
+  ${whole>0?`<g transform="translate(${cx+far} ${cy}) scale(${r/20*(1+.7*clamp(b/.15))} ${r/20*(1-.2*clamp(b/.15))})" opacity="${whole}"><circle r="20" fill="#e3d3cf"/><g fill="#b9a3ad"><circle cx="-6" cy="-7" r="5"/><circle cx="7" cy="3" r="6"/><circle cx="-6" cy="9" r="3.5"/></g></g>`:''}
+  ${b?ring(0)+bits(front):''}</g>
+  ${today<640&&t>.01?`<circle cx="${today}" cy="${cy}" r="${r}" fill="none" stroke="#e0bfc0" stroke-width="2" stroke-dasharray="3 4"/>`:''}
+  ${today<540?`<text x="${today}" y="${cy+46}" text-anchor="middle">Moon today</text>`:''}
+  <text x="24" y="336">${b?b<.6?'The Moon breaks apart!':'Earth has rings!':`${d<.1?(30*d).toFixed(1):Math.round(30*d)} Earths away`}</text>
+  ${b?'':`<text x="576" y="336" text-anchor="end">Tides: ${Number((1/d**3).toPrecision(d<.4?1:2)).toLocaleString('en')}×</text>`}`;
+  const msg=b>=.6?'The pieces spread out all around Earth. Now we have rings like Saturn!':b?"Too close! Earth's gravity tears the Moon into pieces.":t>HALF+.02?'Closer and closer! The oceans bulge more and more.':t>HALF-.02?'Twice as close! The tides are 8 times stronger, but the Moon is still in one piece.':t>.03?'The Moon is coming closer. Its gravity pulls harder on the oceans.':'The Moon today: about 30 Earths would fit in the gap.';
+  if($('moo').textContent!==msg)$('moo').textContent=msg;
+};
+// One loop as [seconds, slider position]: pauses at today, at halfway and at the finished rings
+const MOVE=[[0,0],[1.5,0],[5.5,HALF],[9,HALF],[13,BREAK],[20,1],[26,1]];
+const at=s=>{const i=Math.max(1,MOVE.findIndex(m=>m[0]>s)),[a,p]=MOVE[i-1],[e,q]=MOVE[i];return mix(p,q,(s-a)/(e-a))};
+let moClock=0,moLast=0,moFrame=0,moWanted=wanted;
+const moTick=now=>{
+  moClock=(moClock+Math.min(.1,(now-moLast)/1000))%26;moLast=now;
+  const t=at(moClock);$('mor').value=t*100;drawMO(t,Math.max(0,moClock-13)*.5);
+  $('mog').setAttribute('opacity',clamp(Math.min(moClock/.6,(26-moClock)/.6)));
+  moFrame=requestAnimationFrame(moTick);
+};
+const moPlay=on=>{
+  cancelAnimationFrame(moFrame);moFrame=0;
+  if(on){moLast=performance.now();moFrame=requestAnimationFrame(moTick)}
+  $('mob').textContent=on?'Pause':'Play';
+};
+$('mob').addEventListener('click',()=>{moWanted=!moFrame;moPlay(moWanted)});
+$('mor').addEventListener('input',()=>{
+  moWanted=false;moPlay(false);$('mog').setAttribute('opacity',1);
+  const t=$('mor').value/100;
+  moClock=0;while(moClock<20&&at(moClock)<t)moClock+=.05; // Play carries on from here
+  drawMO(t,Math.max(0,moClock-13)*.5);
+});
+drawMO();
+new IntersectionObserver(([e])=>{if(moWanted)moPlay(e.isIntersecting)},{threshold:.35}).observe($('mo'));
 for(const[id,f]of[['bhr',drawBH],['ear',drawEA],['str',drawST]]){$(id).addEventListener('input',f);f()}
 }
 </script>
