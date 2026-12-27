@@ -26,15 +26,73 @@ header{position:relative;background:var(--deep);overflow:hidden}
 header .in{padding:clamp(28px,5vw,60px) 0 0}
 header h1{font-size:clamp(40px,8vw,52px);max-width:11em}
 header p{max-width:32em;margin:14px 0 0;color:var(--soft)}
-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-nav a{background:var(--coral);color:#2a0a10;font-weight:800;text-decoration:none;padding:10px 18px;border-radius:24px;min-height:44px}
+nav{margin-top:20px}
+.topics,.topic{display:flex;flex-wrap:wrap;gap:10px}
+.topic{margin-top:14px}.topic[hidden]{display:none}
+nav a,nav button{font:800 17px/1.55 Nunito,system-ui,sans-serif;padding:9px 18px;border-radius:24px;min-height:44px}
+nav button{border:0;background:var(--coral);color:#2a0a10;cursor:pointer}
+nav button::after{content:"";display:inline-block;width:8px;height:8px;margin:0 2px 4px 10px;border:solid;border-width:0 3px 3px 0;transform:rotate(45deg)}
+nav button[aria-expanded=true]{background:var(--teal);color:#0b2a2c}
+nav button[aria-expanded=true]::after{margin-bottom:-1px;transform:rotate(225deg)}
+nav a{background:var(--plum);color:var(--ink);text-decoration:none}
 header>svg{margin-top:-10px;min-height:260px}
 </style>
 <header>
 <div style="padding:0 max(5vw,16px)"><div class="in">
 <h1>What Happens When… Space</h1>
 <p>Big space questions. Drag the sliders and watch the answers happen.</p>
-<nav aria-label="Questions"><a href="#black-holes">Black holes collide</a><a href="#dark-earth">Earth goes dark</a><a href="#star-visitor">A star visits us</a><a href="#bright-saturn">Saturn gets brighter</a><a href="#close-moon">The Moon gets closer</a><a href="#big-asteroid">An asteroid hits Earth</a><a href="#drifting-moon">The Moon moves away</a><a href="#big-moon">The Moon gets bigger</a><a href="#mars-crash">Mars hits Earth</a><a href="#nebula-birth">A nebula forms</a><a href="#pulsar">A pulsar is born</a><a href="#huge-mars">Mars gets huge</a><a href="#black-hole-visit">A black hole visits us</a><a href="#brown-jupiter">Mars hits Jupiter</a><a href="#giant-star">A giant star eats a planet</a><a href="#earth-rings">Earth gets rings</a><a href="#fast-earth">Earth spins faster</a><a href="#sideways-earth">Earth tips over</a><a href="#two-moons">Earth gets two Moons</a><a href="#moon-ten-times-closer">The Moon gets 10 times closer</a><a href="#earth-stops-spinning">Earth stops spinning</a><a href="#blue-sun">The Sun turns blue</a><a href="#jupiter-moon">Jupiter replaces the Moon</a></nav>
+<!-- New section: add its link to one topic below. New topic: add one more div, and its button appears by itself. -->
+<nav aria-label="Questions">
+<div class="topic" data-topic="Earth">
+<a href="#dark-earth">Earth goes dark</a>
+<a href="#big-asteroid">An asteroid hits Earth</a>
+<a href="#earth-rings">Earth gets rings</a>
+<a href="#fast-earth">Earth spins faster</a>
+<a href="#sideways-earth">Earth tips over</a>
+<a href="#earth-stops-spinning">Earth stops spinning</a>
+</div>
+<div class="topic" data-topic="Moon">
+<a href="#close-moon">The Moon gets closer</a>
+<a href="#moon-ten-times-closer">The Moon gets 10 times closer</a>
+<a href="#drifting-moon">The Moon moves away</a>
+<a href="#big-moon">The Moon gets bigger</a>
+<a href="#two-moons">Earth gets two Moons</a>
+<a href="#jupiter-moon">Jupiter replaces the Moon</a>
+</div>
+<div class="topic" data-topic="Planets">
+<a href="#bright-saturn">Saturn gets brighter</a>
+<a href="#huge-mars">Mars gets huge</a>
+<a href="#mars-crash">Mars hits Earth</a>
+<a href="#brown-jupiter">Mars hits Jupiter</a>
+</div>
+<div class="topic" data-topic="Stars">
+<a href="#star-visitor">A star visits us</a>
+<a href="#nebula-birth">A nebula forms</a>
+<a href="#pulsar">A pulsar is born</a>
+<a href="#giant-star">A giant star eats a planet</a>
+<a href="#blue-sun">The Sun turns blue</a>
+</div>
+<div class="topic" data-topic="Black holes">
+<a href="#black-holes">Black holes collide</a>
+<a href="#black-hole-visit">A black hole visits us</a>
+</div>
+</nav>
+<script>
+// Each topic gets a button that opens its questions, one topic at a time. Without this script all the links just stay visible.
+{
+const nav=document.querySelector('nav'),bar=document.createElement('div'),topics=[...nav.querySelectorAll('.topic')];
+bar.className='topics';
+const buttons=topics.map((topic,i)=>{
+  const b=document.createElement('button');
+  b.type='button';b.textContent=topic.dataset.topic;
+  topic.id='topic-'+(i+1);b.setAttribute('aria-controls',topic.id);
+  b.addEventListener('click',()=>open(topic.hidden?i:-1));
+  return b;
+});
+const open=n=>topics.forEach((topic,i)=>{topic.hidden=i!==n;buttons[i].setAttribute('aria-expanded',i===n)});
+bar.append(...buttons);nav.prepend(bar);open(-1);
+}
+</script>
 </div></div>
 <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of a black hole with a glowing ring, and a small planet nearby">
 <defs><linearGradient id="d"><stop offset="0" stop-color="#d43d51"/><stop offset=".5" stop-color="#ffc49a"/><stop offset="1" stop-color="#ff7a59"/></linearGradient>
