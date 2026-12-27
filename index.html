@@ -854,7 +854,7 @@ const drawBS=(t=$('bsr').value/100)=>{
     if(gone>=1)return;
     const ball=i===2?`<g id="bse" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${r/100})" clip-path="url(#bsc)"><circle r="100" fill="${tint([47,143,176],[128,170,188],dark)}"/><path d="M-78-62q40-34 74-8 16 26-12 40-10 24-32 26-28-6-30-58ZM-20 8q38-8 48 20-2 36-30 64-20-22-18-84ZM40-66q34-20 70 14v70q-34 8-42-24-34-18-28-60Z" fill="${tint([105,179,107],[214,228,232],dark)}"/></g>`
       :`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c}" opacity="${1-gone}"/>${i===5?`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="17" ry="5" fill="none" stroke="#d9ab80" stroke-width="3"/>`:''}`;
-    (y<hy?back:front).push(ball+(i===2&&(s<0||s>torn+3)?`<text x="${x.toFixed(1)}" y="${(s<0?y-16:y+32).toFixed(1)}" text-anchor="middle">Earth</text>`:''));
+    (y<hy?back:front).push(ball+(i===2&&(s<0||s>torn+3)?`<text x="${x.toFixed(1)}" y="${(s<0||y<hy?y-16:y+32).toFixed(1)}" text-anchor="middle">Earth</text>`:''));
   });
   // While it comes apart, the Sun moves around the black hole and shrinks
   const age=s-torn,whole=1-clamp(age/PEEL),near=Math.hypot(sx-hx,sy-hy),stretch=age>0?1:clamp((95-near)/70),bits=['',''];
