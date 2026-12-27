@@ -534,7 +534,7 @@ const RED=Array.from({length:60},(_,i)=>({a:rnd(i+7100)*6.283,d:rnd(i+7300),v:.4
 const HOTBITS=Array.from({length:110},(_,i)=>({a:rnd(i+8100)*6.283,o:128+rnd(i+8300)*62,r:1.5+rnd(i+8500)*3.5,v:.5+rnd(i+8700)*.5}));
 const LAVA=Array.from({length:16},(_,i)=>{const a=rnd(i+9100)*6.283,o=80*Math.sqrt(rnd(i+9300));return{x:o*Math.cos(a),y:o*Math.sin(a),r:12+rnd(i+9500)*16,p:rnd(i+9700)*6.283}});
 const tint=(a,b,k)=>`rgb(${a.map((v,i)=>Math.round(mix(v,b[i],k))).join(' ')})`;
-$('ma').innerHTML=sky(1303)+`<defs><clipPath id="mc"><circle r="100"/></clipPath>
+$('ma').innerHTML=sky(1303)+`<defs><clipPath id="mk"><circle r="100"/></clipPath>
   <radialGradient id="mg"><stop offset="0" stop-color="#ffeee2"/><stop offset=".45" stop-color="#ffc49a" stop-opacity=".85"/><stop offset="1" stop-color="#ff7a59" stop-opacity="0"/></radialGradient></defs><g id="mag"></g>`;
 const drawMA=(t=$('mar').value/100,sec=0)=>{
   const fly=clamp(t/MEET),hit=t>=MEET,bare=ease(clamp((t-.1)/.22)),sink=ease(clamp((t-MEET)/.1)),boom=clamp((t-MEET)/.2);
@@ -551,7 +551,7 @@ const drawMA=(t=$('mar').value/100,sec=0)=>{
     const[mx,my]=spot(ma,165),k=clamp((born-.3)/.7);
     (Math.sin(ma)<0?back:front).push(`<g id="mam" transform="translate(${mx.toFixed(1)} ${my.toFixed(1)}) scale(${k.toFixed(2)})"><circle r="21" fill="${tint([255,150,100],[227,211,207],cool)}"/><g fill="#7d4a4a" opacity=".45"><circle cx="-6" cy="-7" r="5"/><circle cx="7" cy="3" r="6"/><circle cx="-6" cy="9" r="3.5"/></g></g>`);
   }
-  const mars=sink<1?`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${MR/100})" clip-path="url(#mc)" opacity="${1-clamp((sink-.6)/.4)}"><circle r="100" fill="${tint([207,90,58],[148,141,152],bare)}"/>
+  const mars=sink<1?`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${MR/100})" clip-path="url(#mk)" opacity="${1-clamp((sink-.6)/.4)}"><circle r="100" fill="${tint([207,90,58],[148,141,152],bare)}"/>
   <path d="M-96-34q46-34 92-8 38 20 88-12v34q-52 26-94 6-44-18-86 8ZM-60 42q42-22 74 4 30 18 62 0l-14 44q-60 30-104-6Z" fill="${tint([176,68,46],[133,84,158],bare)}"/>
   <g fill="${tint([152,56,42],[104,66,130],bare)}"><circle cx="-30" cy="-62" r="13"/><circle cx="38" cy="-58" r="9"/><circle cx="52" cy="22" r="15"/><circle cx="-54" cy="16" r="10"/></g>
   <ellipse cy="-98" rx="40" ry="14" fill="#ffeee2" opacity="${1-melt}"/><circle r="100" fill="#ff7a59" opacity="${melt*.8}"/><circle cx="-36" r="128" fill="none" stroke="#110610" stroke-width="56" opacity=".25"/></g>`:'';
@@ -563,7 +563,7 @@ const drawMA=(t=$('mar').value/100,sec=0)=>{
   else g+=`<circle cx="${EX}" cy="${EY}" r="${ER+6}" fill="#6fd0c8" opacity=".45"/>`;
   // Earth wobbles like a water balloon just after the crash
   const wob=hit?.09*(1-clamp((t-MEET)/.22))*Math.sin((t-MEET)*75):0;
-  g+=`<g id="mae" transform="translate(${EX} ${EY}) rotate(24) scale(${(ER/100*(1+wob)).toFixed(3)} ${(ER/100*(1-wob)).toFixed(3)})" clip-path="url(#mc)"><circle r="100" fill="#2f8fb0"/>
+  g+=`<g id="mae" transform="translate(${EX} ${EY}) rotate(24) scale(${(ER/100*(1+wob)).toFixed(3)} ${(ER/100*(1-wob)).toFixed(3)})" clip-path="url(#mk)"><circle r="100" fill="#2f8fb0"/>
   <path d="M-78-62q40-34 74-8 16 26-12 40-10 24-32 26-28-6-30-58ZM-20 8q38-8 48 20-2 36-30 64-20-22-18-84ZM40-66q34-20 70 14v70q-34 8-42-24-34-18-28-60Z" fill="#69b36b"/>`;
   if(melt>0)g+=`<g opacity="${melt}"><circle r="100" fill="${tint([240,96,58],[98,84,96],cool)}"/>${LAVA.map((l,i)=>`<circle cx="${(l.x+5*Math.sin(sec*.8+l.p)*(1-cool)).toFixed(1)}" cy="${(l.y+5*Math.cos(sec*.7+l.p)*(1-cool)).toFixed(1)}" r="${l.r.toFixed(1)}" fill="${i%3?tint([255,196,120],[122,106,120],cool):tint([190,52,44],[72,58,72],cool)}" opacity=".75"/>`).join('')}
   <path d="M-88-20l34 14 22-26 36 20 30-16 26 22 34-10M-40 84l10-34 30-14 18 24 38-8M-8-12l8 48" fill="none" stroke="#ff7a59" stroke-width="4" stroke-linejoin="round" opacity="${cool*.9}"/></g>`;
