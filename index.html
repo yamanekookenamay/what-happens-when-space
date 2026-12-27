@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What Happens When… Space</title>
-<meta name="claude:search" content="A space website for curious kids that answers big what-happens-when questions: black holes colliding, Earth going dark, a star passing through our solar system, Saturn getting 9 times brighter, the Moon coming twice as close, a big asteroid hitting Earth, the Moon slowly moving away, the Moon growing bigger than Earth, Mars crashing into Earth, and Mars growing huge. Readers drag a slider under each picture to watch it happen, and the Saturn, Moon, asteroid and Mars ones also play by themselves. Dark plum sky, coral and teal drawings.">
-<meta name="description" content="What happens when black holes collide? When Earth goes dark? When a star visits our solar system? When Saturn gets 9 times brighter? When the Moon gets twice as close? When a big asteroid hits Earth? When the Moon slowly moves away? When the Moon is bigger than Earth? When Mars crashes into Earth? When Mars gets huge? Drag the sliders and find out.">
+<meta name="claude:search" content="A space website for curious kids that answers big what-happens-when questions: black holes colliding, Earth going dark, a star passing through our solar system, Saturn getting 9 times brighter, the Moon coming twice as close, a big asteroid hitting Earth, the Moon slowly moving away, the Moon growing bigger than Earth, Mars crashing into Earth, a purple nebula forming, a pulsar being born, and Mars growing huge. Readers drag a slider under each picture to watch it happen, and the Saturn, Moon, asteroid, Mars, nebula and pulsar ones also play by themselves. Dark plum sky, coral and teal drawings.">
+<meta name="description" content="What happens when black holes collide? When Earth goes dark? When a star visits our solar system? When Saturn gets 9 times brighter? When the Moon gets twice as close? When a big asteroid hits Earth? When the Moon slowly moves away? When the Moon is bigger than Earth? When Mars crashes into Earth? When a nebula forms? When a pulsar is born? When Mars gets huge? Drag the sliders and find out.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#1b0b18;--deep:#110610;--plum:#3a1730;--ink:#ffeee2;--soft:#e0bfc0;--coral:#ff7a59;--teal:#6fd0c8}
@@ -34,7 +34,7 @@ header>svg{margin-top:-10px;min-height:260px}
 <div style="padding:0 max(5vw,16px)"><div class="in">
 <h1>What Happens When… Space</h1>
 <p>Big space questions. Drag the sliders and watch the answers happen.</p>
-<nav aria-label="Questions"><a href="#black-holes">Black holes collide</a><a href="#dark-earth">Earth goes dark</a><a href="#star-visitor">A star visits us</a><a href="#bright-saturn">Saturn gets brighter</a><a href="#close-moon">The Moon gets closer</a><a href="#big-asteroid">An asteroid hits Earth</a><a href="#drifting-moon">The Moon moves away</a><a href="#big-moon">The Moon gets bigger</a><a href="#mars-crash">Mars hits Earth</a><a href="#huge-mars">Mars gets huge</a></nav>
+<nav aria-label="Questions"><a href="#black-holes">Black holes collide</a><a href="#dark-earth">Earth goes dark</a><a href="#star-visitor">A star visits us</a><a href="#bright-saturn">Saturn gets brighter</a><a href="#close-moon">The Moon gets closer</a><a href="#big-asteroid">An asteroid hits Earth</a><a href="#drifting-moon">The Moon moves away</a><a href="#big-moon">The Moon gets bigger</a><a href="#mars-crash">Mars hits Earth</a><a href="#nebula-birth">A nebula forms</a><a href="#pulsar">A pulsar is born</a><a href="#huge-mars">Mars gets huge</a></nav>
 </div></div>
 <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of a black hole with a glowing ring, and a small planet nearby">
 <defs><linearGradient id="d"><stop offset="0" stop-color="#d43d51"/><stop offset=".5" stop-color="#ffc49a"/><stop offset="1" stop-color="#ff7a59"/></linearGradient>
@@ -185,6 +185,33 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--coral);curs
 <p>Something like this probably happened 4.5 billion years ago. A planet as big as Mars, called <b>Theia</b>, hit the young Earth. Scientists think that's how we got our Moon.</p>
 <p class="wow">Don't worry: Mars stays on its own path around the Sun. Scientists used a computer to test the next 5 billion years more than 2,500 times. In about 99 of every 100 tests, no planets crashed at all.</p></div>
 </div></section>
+<section class="band q" id="nebula-birth"><div class="in">
+<div class="pic"><svg id="ne" viewBox="0 0 600 360" role="img" aria-label="A giant old star explodes and throws out its gas. The gas and dust slowly gather into a dark cloud. A magnifying glass shows what is inside: lots of hydrogen, some helium and a little dust. Then new stars light up in the cloud, and the whole nebula glows purple."></svg>
+<div class="ctl"><div class="row"><label for="ner">Drag to grow a nebula</label><button id="neb" type="button">Play</button></div><input id="ner" type="range" min="0" max="100" step="0.1" value="0"><output for="ner" id="neo"></output></div></div>
+<div><h2>What happens when a nebula forms? What is inside?</h2>
+<p>A nebula is a giant cloud in space. Light is the fastest thing there is, and it still needs more than 20 years to cross the Orion Nebula!</p>
+<p>It starts with bits of gas and dust floating between the stars. Old stars add more: a giant star can explode and throw its gas far into space. Then gravity slowly pulls the bits together, and a cloud grows.</p>
+<p><b>What is inside?</b> Mostly <b>hydrogen</b>, the lightest gas of all, and <b>helium</b>, the gas in party balloons. There is a little <b>dust</b> too. It's all so spread out that a nebula is much, much emptier than the air around you.</p>
+<div class="big">Red + blue = purple</div>
+<p><b>Our explorer's wish:</b> make the nebula purple. Purple nebulas are real! In photos of the <b>Flaming Star Nebula</b>, hydrogen gas glows red, and dust shines blue in the light of a hot star. Together they look purple.</p>
+<p>Not every nebula is purple. Many glow red or pink, and some are blue. Their light is so faint that our eyes see mostly gray, but a camera can collect it for hours and show the colors.</p>
+<p class="wow">Some nebulas are star nurseries! Gravity squeezes a clump of gas until its middle gets super hot, and a <b>new star</b> lights up. The Hubble telescope found about 3,000 stars in the Orion Nebula. Our Sun was born in a cloud like that, too.</p></div>
+</div></section>
+
+<section class="band q" id="pulsar"><div class="in">
+<div class="pic"><svg id="pu" viewBox="0 0 600 360" role="img" aria-label="A giant red star with a glowing core. The core shrinks, the star explodes, and a tiny star as wide as a city stays behind. It spins faster and faster, and its two beams of light sweep around. Earth sees a blink each time a beam points at it."></svg>
+<div class="ctl"><div class="row"><label for="pur">Drag to make a pulsar</label><button id="pub" type="button">Play</button></div><input id="pur" type="range" min="0" max="100" step="0.1" value="0"><output for="pur" id="puo"></output></div></div>
+<div><h2>What happens when a pulsar is born?</h2>
+<p>A <b>pulsar</b> is a tiny star that spins and blinks, like a lighthouse in space. But it starts out as part of a giant star, much heavier than our Sun.</p>
+<p>One day the giant runs out of fuel. Its middle, called the <b>core</b>, can't hold itself up anymore, so it falls in. That takes less than one second! The rest of the star blows away in a huge explosion, a <b>supernova</b>.</p>
+<div class="big">From Earth-sized to city-sized</div>
+<p>That's how much the core shrinks. It is packed so tightly that a piece as big as a sugar cube would weigh as much as a mountain!</p>
+<p>Why does it spin so fast? Spinning things speed up when they get smaller. Try it on a spinning chair: hold your arms out, then pull them in.</p>
+<p>Two beams shoot out of the little star and sweep around as it spins. Each time a beam points at Earth, we catch a blink.</p>
+<p>We slowed our picture down. The pulsar in the Crab Nebula spins <b>30 times every second</b>! It was born in an explosion that people in China saw in the year 1054.</p>
+<p><b>Bonus:</b> a student named Jocelyn Bell found the first pulsar in 1967. Its blinks were so regular that it got a joke name: LGM, for "little green men"!</p>
+<p class="wow">Don't worry: our Sun is too small to explode like this. It will never become a pulsar.</p></div>
+</div></section>
 
 <section class="band q" id="huge-mars"><div class="in">
 <div class="pic"><svg id="hu" viewBox="0 0 600 360" role="img" aria-label="Earth with its Moon and Mars go around the Sun. Mars puffs up like a balloon and swallows its two little moons, but Earth's path stays the same. Then Mars gets very heavy, and Earth's path stretches into an oval. The Moon stays with Earth."></svg>
@@ -206,7 +233,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--coral);curs
 <footer class="band"><div class="in">
 <h2>More questions coming soon</h2>
 <p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
-<p>Where the facts come from: <a href="https://ligo.org/science-summaries/gw150914/">LIGO, black hole crash</a> · <a href="https://www.popsci.com/science/article/2013-07/if-sun-went-out-how-long-could-life-earth-survive/">Popular Science, Sun going out</a> · <a href="https://www.esa.int/Science_Exploration/Space_Science/Gaia/Close_encounters_of_the_stellar_kind">ESA, visiting stars</a> · <a href="https://en.wikipedia.org/wiki/Apparent_magnitude">Wikipedia, how bright planets and stars look</a> · <a href="https://earthsky.org/astronomy-essentials/viewing-saturns-rings-tips-for-beginners">EarthSky, Saturn's rings</a> · <a href="https://www.space.com/what-if-moon-closer-to-earth">Space.com, a closer Moon</a> · <a href="https://www.universetoday.com/articles/close-can-moons-orbit">Universe Today, how close moons can get</a> · <a href="https://www.space.com/astronomy/moon/the-moon-is-getting-slightly-farther-away-from-the-earth-each-year-a-physicist-explains-why">Space.com, the Moon moving away</a> · <a href="https://www.livescience.com/space/the-moon/will-earth-ever-lose-its-moon">Live Science, will Earth lose the Moon?</a> · <a href="https://www.space.com/37627-total-solar-eclipse-earth-moon-alignment-future.html">Space.com, the last total eclipse</a> · <a href="https://spaceplace.nasa.gov/barycenter/en">NASA Space Place, the balance point</a> · <a href="https://airandspace.si.edu/stories/editorial/can-two-planets-orbit-each-other">Smithsonian, Pluto and Charon</a> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html">NASA, the Moon and Earth in numbers</a> · <a href="https://science.nasa.gov/mars/facts/">NASA, Mars in numbers</a> · <a href="https://www.space.com/35161-curiosity-rover-spots-purple-rocks-mars.html">Space.com, purple rocks on Mars</a> · <a href="https://www.space.com/19932-mars-color-gray-curiosity-rover.html">Space.com, gray Mars under the red</a> · <a href="https://science.nasa.gov/moon/formation">NASA, how the Moon formed</a> · <a href="https://projects.research-and-innovation.ec.europa.eu/en/horizon-magazine/how-scientists-are-piecing-together-history-moon">EU Horizon Magazine, two planets become lava</a> · <a href="https://perso.imcce.fr/jacques-laskar/obs-press-colli/colli.en.shtml">Paris Observatory, can planets crash?</a> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/planet_table_ratio.html">NASA, the planets next to Earth</a> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html">NASA, Mars and its moons in numbers</a> · <a href="https://arxiv.org/abs/2512.02108">Kane and others, a heavier Mars and Earth's tilt</a> · <a href="https://www.universetoday.com/articles/how-mars-controls-earths-climate">Universe Today, Mars and the ice ages</a> · <a href="https://www.imperial.ac.uk/stories/extinction-day">Imperial College London, the dinosaur asteroid</a> · <a href="https://www.nsf.gov/science-matters/moment-changed-earth">NSF, the day it hit</a> · <a href="https://www.space.com/asteroid-how-big-threat-planetary-defense">Space.com, are we safe from asteroids?</a> · <a href="https://science.nasa.gov/open-science/planetary-defense-asteroids">NASA, DART</a></p>
+<p>Where the facts come from: <a href="https://ligo.org/science-summaries/gw150914/">LIGO, black hole crash</a> · <a href="https://www.popsci.com/science/article/2013-07/if-sun-went-out-how-long-could-life-earth-survive/">Popular Science, Sun going out</a> · <a href="https://www.esa.int/Science_Exploration/Space_Science/Gaia/Close_encounters_of_the_stellar_kind">ESA, visiting stars</a> · <a href="https://en.wikipedia.org/wiki/Apparent_magnitude">Wikipedia, how bright planets and stars look</a> · <a href="https://earthsky.org/astronomy-essentials/viewing-saturns-rings-tips-for-beginners">EarthSky, Saturn's rings</a> · <a href="https://www.space.com/what-if-moon-closer-to-earth">Space.com, a closer Moon</a> · <a href="https://www.universetoday.com/articles/close-can-moons-orbit">Universe Today, how close moons can get</a> · <a href="https://www.space.com/astronomy/moon/the-moon-is-getting-slightly-farther-away-from-the-earth-each-year-a-physicist-explains-why">Space.com, the Moon moving away</a> · <a href="https://www.livescience.com/space/the-moon/will-earth-ever-lose-its-moon">Live Science, will Earth lose the Moon?</a> · <a href="https://www.space.com/37627-total-solar-eclipse-earth-moon-alignment-future.html">Space.com, the last total eclipse</a> · <a href="https://spaceplace.nasa.gov/barycenter/en">NASA Space Place, the balance point</a> · <a href="https://airandspace.si.edu/stories/editorial/can-two-planets-orbit-each-other">Smithsonian, Pluto and Charon</a> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html">NASA, the Moon and Earth in numbers</a> · <a href="https://science.nasa.gov/mars/facts/">NASA, Mars in numbers</a> · <a href="https://www.space.com/35161-curiosity-rover-spots-purple-rocks-mars.html">Space.com, purple rocks on Mars</a> · <a href="https://www.space.com/19932-mars-color-gray-curiosity-rover.html">Space.com, gray Mars under the red</a> · <a href="https://science.nasa.gov/moon/formation">NASA, how the Moon formed</a> · <a href="https://projects.research-and-innovation.ec.europa.eu/en/horizon-magazine/how-scientists-are-piecing-together-history-moon">EU Horizon Magazine, two planets become lava</a> · <a href="https://perso.imcce.fr/jacques-laskar/obs-press-colli/colli.en.shtml">Paris Observatory, can planets crash?</a> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/planet_table_ratio.html">NASA, the planets next to Earth</a> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html">NASA, Mars and its moons in numbers</a> · <a href="https://arxiv.org/abs/2512.02108">Kane and others, a heavier Mars and Earth's tilt</a> · <a href="https://www.universetoday.com/articles/how-mars-controls-earths-climate">Universe Today, Mars and the ice ages</a> · <a href="https://spaceplace.nasa.gov/nebula/en">NASA Space Place, what a nebula is</a> · <a href="https://science.nasa.gov/image-article/apod-2006-february-28-the-flaming-star-nebula-from-cfht/">NASA, the red and purple Flaming Star Nebula</a> · <a href="https://www.astronomy.com/science/strange-universe-space-colors/">Astronomy, colors in space</a> · <a href="https://www.scientificamerican.com/article/is-there-any-sound-in-space/">Scientific American, how empty a nebula is</a> · <a href="https://www.pbs.org/seeinginthedark/astronomy-topics/orion-nebula.html">PBS, the Orion Nebula</a> · <a href="https://science.nasa.gov/missions/hubble/hubble-panoramic-view-of-orion-nebula-reveals-thousands-of-stars">NASA, 3,000 stars in Orion</a> · <a href="https://science.nasa.gov/universe/stories/quick-reads/neutron-stars-are-weird/">NASA, neutron stars</a> · <a href="https://imagine.gsfc.nasa.gov/science/objects/pulsars1.html">NASA, how pulsars blink</a> · <a href="https://pressbooks.online.ucf.edu/astronomybc/chapter/23-2-evolution-of-massive-stars-an-explosive-finish/">OpenStax Astronomy, how giant stars explode</a> · <a href="https://pressbooks.online.ucf.edu/astronomybc/chapter/23-4-pulsars-and-the-discovery-of-neutron-stars/">OpenStax Astronomy, why pulsars spin</a> · <a href="https://science.nasa.gov/missions/hubble/hubble-astronomers-unveil-crab-nebula-the-movie">NASA, the Crab pulsar</a> · <a href="https://www.space.com/38916-pulsar-discovery-little-green-men.html">Space.com, little green men</a> · <a href="https://www.nasa.gov/image-article/why-sun-wont-become-black-hole">NASA, the future of our Sun</a> · <a href="https://www.imperial.ac.uk/stories/extinction-day">Imperial College London, the dinosaur asteroid</a> · <a href="https://www.nsf.gov/science-matters/moment-changed-earth">NSF, the day it hit</a> · <a href="https://www.space.com/asteroid-how-big-threat-planetary-defense">Space.com, are we safe from asteroids?</a> · <a href="https://science.nasa.gov/open-science/planetary-defense-asteroids">NASA, DART</a></p>
 </div></footer>
 <script>
 {
@@ -616,6 +643,163 @@ $('mar').addEventListener('input',()=>{
 });
 drawMA();
 new IntersectionObserver(([e])=>{if(maWanted)maPlay(e.isIntersecting)},{threshold:.35}).observe($('ma'));
+// Nebula: the slider runs through the old star, its explosion (BANG), the gas gathering into a cloud, a look inside, and new stars that light it up (1)
+const BANG=.16,OX=112,OY=104; // OX, OY: the old star
+const LUMPS=[[300,186,62],[232,164,50],[366,204,54],[172,196,38],[428,172,46],[268,232,42],[336,136,46],[486,206,34],[122,170,24],[404,244,34],[212,112,28],[398,112,30],[532,170,20],[190,248,24]]; // the shape of the cloud: x, y, size
+const BABIES=[[300,178,9,.78],[372,206,7,.82],[236,160,7,.85],[424,164,6,.88],[336,132,5,.9],[270,230,5,.92],[182,196,5,.94],[474,208,4,.95]]; // new stars: x, y, size, when they light up
+// Each lump is a bunch of puffs. The gas starts far apart, and a third of it comes out of the old star
+const PUFFS=LUMPS.flatMap(([x,y,r],i)=>Array.from({length:7},(_,j)=>{
+  const n=i*7+j,a=j*1.047+rnd(n+10100),o=j?r*.72:0;
+  return{x:x+o*Math.cos(a)*1.15,y:y+o*Math.sin(a),r:j?r*(.36+rnd(n+10300)*.24):r*.86,star:n%3===0,sx:rnd(n+10500)*640-20,sy:rnd(n+10700)*380-10,a:rnd(n+10900)*6.283,v:90+rnd(n+11100)*150,p:rnd(n+11300)*6.283,d:rnd(n+11500)};
+}));
+const GRAINS=Array.from({length:130},(_,i)=>({...PUFFS[i%PUFFS.length],star:i%2===0,sx:rnd(i+11700)*600,sy:rnd(i+11900)*360,a:rnd(i+12100)*6.283,v:60+rnd(i+12300)*220,p:rnd(i+12500)*6.283,d:rnd(i+12700)*.8,s:1.1+rnd(i+12900)*1.9}));
+const WISPS=['M124 178Q166 152 212 174T330 206 500 182','M168 232Q226 190 286 206T398 236 498 214','M206 104Q262 136 330 118T424 126'];
+const LENS=Array.from({length:32},(_,i)=>{const a=i*2.4,o=88*Math.sqrt((i+.5)/32);return{x:o*Math.cos(a),y:o*Math.sin(a),p:rnd(i+13100)*6.283,k:[6,17,31].includes(i)?'dust':[1,8,11,14,20,24,27].includes(i)?'he':'h'}});
+const BITOF={h:'<circle r="7" fill="#ff8fb4"/><circle cx="-2" cy="-2" r="2.2" fill="#ffeee2"/>',he:'<circle r="11" fill="#ffd98a"/><circle cx="-3.5" cy="-3.5" r="3" fill="#ffeee2"/>',dust:'<path d="M-12-3l7-9 11 3 6 9-6 10-12 1Z" fill="#a5754f"/><path d="M-5-4l6 3 5-3" fill="none" stroke="#6d4630" stroke-width="2.5"/>'};
+$('ne').innerHTML=sky(1709)+`<defs><clipPath id="nl"><circle r="98"/></clipPath>
+  <radialGradient id="nf"><stop offset="0" stop-color="#ffeee2"/><stop offset=".4" stop-color="#ffc49a" stop-opacity=".85"/><stop offset="1" stop-color="#ff7a59" stop-opacity="0"/></radialGradient>
+  <radialGradient id="nh"><stop offset="0" stop-color="#b45cf0" stop-opacity=".6"/><stop offset="1" stop-color="#7a35c8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="nr"><stop offset="0" stop-color="#ff7fc0" stop-opacity=".85"/><stop offset="1" stop-color="#ff5fa8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="nb"><stop offset="0" stop-color="#8fb4ff" stop-opacity=".85"/><stop offset="1" stop-color="#6a7dff" stop-opacity="0"/></radialGradient></defs><g id="neg"></g>`;
+const drawNE=(t=$('ner').value/100,sec=0)=>{
+  const f=v=>v.toFixed(1),bang=t>=BANG,boom=clamp((t-BANG)/.2),out=1-(1-boom)**3,lit=ease(clamp((t-.76)/.2)),look=ease(clamp(Math.min((t-.53)/.04,(.75-t)/.04)));
+  // Where a bit of gas is now: thrown out by the star or just floating, then pulled into its place in the cloud
+  const place=b=>{
+    const k=ease(clamp((t-.24-b.d*.1)/.2)),sx=b.star?OX+Math.cos(b.a)*b.v*out:b.sx,sy=b.star?OY+Math.sin(b.a)*b.v*out:b.sy;
+    return[mix(sx,b.x,k)+3*Math.sin(sec*.5+b.p),mix(sy,b.y,k)+3*Math.cos(sec*.4+b.p),k];
+  };
+  const puffs=PUFFS.map(b=>[...place(b),b.r]);
+  const layer=(size,dy,color,op)=>`<g fill="${color}" opacity="${op.toFixed(2)}">${puffs.map(([x,y,k,r])=>k>0&&r*size*k>1.5?`<circle cx="${f(mix(x,305,1-size>.3?.12:0))}" cy="${f(y+dy*k)}" r="${f(Math.max(0,r*k*size-(1-size)*9))}"/>`:'').join('')}</g>`;
+  let g='';
+  if(lit>0)g+=`<ellipse cx="310" cy="182" rx="330" ry="215" fill="url(#nh)" opacity="${lit.toFixed(2)}"/>`;
+  const there=clamp((t-.24)/.1);
+  if(there>0){
+    // Cold and dark at first; the new stars turn it purple
+    g+=layer(1.12,0,tint([52,34,66],[88,38,140],lit),there*.9)+layer(.9,-3,tint([66,46,82],[126,58,188],lit),there)+layer(.62,-6,tint([80,58,96],[170,88,226],lit),there);
+    if(lit>0)g+=BABIES.map(([x,y,r,s],i)=>{const k=ease(clamp((t-s)/.05));return k>0?`<circle cx="${x}" cy="${y}" r="${f((58+r*6)*k)}" fill="url(#${i%2?'nb':'nr'})" opacity="${(.62*k).toFixed(2)}"/>`:''}).join('');
+    const shape=ease(clamp((t-.42)/.1));
+    g+=`<g fill="none" stroke-linecap="round" opacity="${shape.toFixed(2)}">${WISPS.map((d,i)=>`<path d="${d}" transform="translate(${f(4*Math.sin(sec*.3+i))} ${f(3*Math.cos(sec*.25+i))})" stroke="${tint([40,24,52],[62,22,104],lit)}" stroke-width="${[9,7,6][i]}" opacity=".55"/><path d="${d}" transform="translate(${f(6*Math.sin(sec*.3+i))} ${f(-11+3*Math.cos(sec*.2+i))})" stroke="${tint([104,80,120],[240,176,255],lit)}" stroke-width="2.5" opacity=".6"/>`).join('')}</g>`;
+  }
+  g+=`<g fill="${tint([196,170,190],[255,206,246],lit)}">${GRAINS.map(b=>{if(b.star&&!bang)return'';const[x,y]=place(b);return`<circle cx="${f(x)}" cy="${f(y)}" r="${f(b.s)}" opacity="${b.star?.85:.6}"/>`}).join('')}</g>`;
+  for(const[x,y,r,s]of BABIES){
+    const k=ease(clamp((t-s)/.05))*(1+.08*Math.sin(sec*3+x));
+    if(k>0)g+=`<g transform="translate(${x} ${y}) scale(${k.toFixed(3)})"><path d="M0${-r*3.2}Q${r*.35}${-r*.35} ${r*3.2} 0Q${r*.35} ${r*.35} 0 ${r*3.2}Q${-r*.35} ${r*.35} ${-r*3.2} 0Q${-r*.35}${-r*.35} 0${-r*3.2}Z" fill="#fff" opacity=".85"/><circle r="${r}" fill="#fff"/></g>`;
+  }
+  if(!bang){
+    const r=38+22*(t/BANG)**2+1.5*Math.sin(sec*4);
+    g+=`<circle cx="${OX}" cy="${OY}" r="${f(r*1.8)}" fill="url(#nf)" opacity=".6"/><circle cx="${OX}" cy="${OY}" r="${f(r)}" fill="#ff7a59"/><circle cx="${OX-r*.12}" cy="${OY-r*.12}" r="${f(r*.72)}" fill="#ffa074"/>`;
+  }else if(boom<1)g+=`<circle cx="${OX}" cy="${OY}" r="${f(30+300*out)}" fill="none" stroke="#ffc49a" stroke-width="${f(16*(1-boom))}" opacity="${(1-boom).toFixed(2)}"/><circle cx="${OX}" cy="${OY}" r="${f(60+190*out)}" fill="url(#nf)" opacity="${((1-boom)**1.5).toFixed(2)}"/>`;
+  if(look>0)g+=`<g id="nez" opacity="${look.toFixed(2)}"><g transform="translate(404 158) scale(${mix(.7,1,look).toFixed(3)})"><path d="M74 74l52 52" stroke="#ffc49a" stroke-width="20" stroke-linecap="round"/><circle r="104" fill="#ffc49a"/><g clip-path="url(#nl)"><circle r="98" fill="#2a1040"/>${LENS.map(b=>`<g transform="translate(${f(b.x+6*Math.sin(sec*.9+b.p))} ${f(b.y+6*Math.cos(sec*.8+b.p))})">${BITOF[b.k]}</g>`).join('')}</g></g>
+  <g id="nek"><rect x="28" y="78" width="232" height="158" rx="20" fill="#110610" opacity=".86"/><g transform="translate(58 112)">${BITOF.h}<text x="24" y="8">Hydrogen: lots</text></g><g transform="translate(58 158)">${BITOF.he}<text x="24" y="8">Helium: some</text></g><g transform="translate(58 204)">${BITOF.dust}<text x="24" y="8">Dust: a little</text></g></g></g>`;
+  if(!bang)g+='<text x="190" y="62">Old giant star</text>';
+  g+=`<text x="24" y="338">${!bang?'Bits of gas float in space':t<.34?'Boom! The star explodes':t<.53?'Gravity gathers the gas':t<.75?'What is inside?':lit<.95?'New stars light up':'A purple nebula!'}</text>`;
+  $('neg').innerHTML=g;
+  const msg=!bang?'A giant star is very old. It grows bigger and bigger…':t<.34?'It explodes! Its gas flies out and joins the gas and dust that were already there.':t<.53?'Gravity slowly pulls the gas and dust together. This takes millions of years.':t<.75?'Look closer: mostly hydrogen, some helium and a little dust. The real bits are much too small to see.':lit<.95?'Clumps of gas squeeze together and get super hot. New stars light up!':'Gas glows red, dust shines blue, and together the nebula looks purple.';
+  if($('neo').textContent!==msg)$('neo').textContent=msg;
+};
+// One loop as [seconds, slider position]
+const NMOVE=[[0,0],[3,.12],[4,BANG],[7,.32],[11,.53],[12,.6],[17,.7],[18.5,.76],[24,1],[29,1]];
+const neAt=s=>{const i=Math.max(1,NMOVE.findIndex(m=>m[0]>s)),[a,p]=NMOVE[i-1],[e,q]=NMOVE[i];return mix(p,q,(s-a)/(e-a))};
+let neClock=0,neLast=0,neFrame=0,neWanted=wanted;
+const neTick=now=>{
+  neClock=(neClock+Math.min(.1,(now-neLast)/1000))%29;neLast=now;
+  const t=neAt(neClock);$('ner').value=t*100;drawNE(t,neClock);
+  $('neg').setAttribute('opacity',clamp(Math.min(neClock/.6,(29-neClock)/.6)));
+  neFrame=requestAnimationFrame(neTick);
+};
+const nePlay=on=>{
+  cancelAnimationFrame(neFrame);neFrame=0;
+  if(on){neLast=performance.now();neFrame=requestAnimationFrame(neTick)}
+  $('neb').textContent=on?'Pause':'Play';
+};
+$('neb').addEventListener('click',()=>{neWanted=!neFrame;nePlay(neWanted)});
+$('ner').addEventListener('input',()=>{
+  neWanted=false;nePlay(false);$('neg').setAttribute('opacity',1);
+  const t=$('ner').value/100;
+  neClock=0;while(neClock<24&&neAt(neClock)<t)neClock+=.05; // Play carries on from here
+  drawNE(t,neClock);
+});
+drawNE();
+new IntersectionObserver(([e])=>{if(neWanted)nePlay(e.isIntersecting)},{threshold:.35}).observe($('ne'));
+// Pulsar: the slider runs through the giant star, its core falling in (FALL), the supernova (BOOM), zooming in on the tiny star, spinning up, and the beams
+const FALL=.3,BOOM=.38,PX=300,PY=158,PR=34; // PX, PY, PR: the pulsar after zooming in
+const LEAN=62*Math.PI/180; // angle between the spin axis, which points up, and the beams
+const PEX=PX+232*Math.sin(LEAN),PEY=PY+232*Math.cos(LEAN); // Earth sits right where the lower beam passes
+const FIZZ=Array.from({length:18},(_,i)=>{const a=rnd(i+10100)*6.283,o=88*Math.sqrt(rnd(i+10300));return{x:o*Math.cos(a),y:o*Math.sin(a),r:9+rnd(i+10500)*15,p:rnd(i+10700)*6.283}});
+const GUSTS=Array.from({length:30},(_,i)=>({a:i*2.4+rnd(i+11100),o:70+rnd(i+11300)*130,r:38+rnd(i+11500)*44,c:'rst'[i%3]}));
+const SPARKS=Array.from({length:120},(_,i)=>({a:rnd(i+12100)*6.283,o:60+rnd(i+12300)*230,r:1.2+rnd(i+12500)*3.2,c:['#ffc49a','#ff7a59','#6fd0c8','#ffeee2'][i%4]}));
+const SPOTS=[[.45,.3,8],[-.35,1.9,10],[.1,3.4,7],[-.6,4.6,6],[.62,5.3,7]]; // height, angle around the star, size
+const glow=(id,...c)=>`<radialGradient id="${id}">${c.map(([o,k,a=1])=>`<stop offset="${o}" stop-color="${k}" stop-opacity="${a}"/>`).join('')}</radialGradient>`;
+$('pu').innerHTML=sky(1404)+`<defs>${glow('pus',[0,'#ffe0a8'],[.35,'#ffab6b'],[.8,'#ee6a48'],[1,'#c43d45'])}${glow('puh',[0,'#ff7a59',.6],[.6,'#ff7a59',.3],[1,'#ff7a59',0])}
+  ${glow('puf',[0,'#ffffff'],[.4,'#ffe0c0',.9],[1,'#ff7a59',0])}${glow('pun',[0,'#ffffff'],[.6,'#d5f6f2'],[1,'#7fcfd0'])}${glow('puw',[0,'#a8efe8',.8],[1,'#6fd0c8',0])}
+  ${glow('pur0',[0,'#ff7a59',.5],[1,'#ff7a59',0])}${glow('pus0',[0,'#9a5fc0',.55],[1,'#9a5fc0',0])}${glow('put0',[0,'#3f9c9b',.5],[1,'#3f9c9b',0])}
+  <linearGradient id="pul"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#b9f3ec" stop-opacity=".8"/><stop offset="1" stop-color="#6fd0c8" stop-opacity="0"/></linearGradient></defs><g id="pug"></g>`;
+// turn: how far the little star has spun, in radians. The slider ends with a beam pointing at Earth
+const drawPU=(t=$('pur').value/100,sec=0,turn=t*13*Math.PI)=>{
+  const fall=ease(clamp((t-FALL)/(BOOM-FALL))),boom=clamp((t-BOOM)/.2),out=1-(1-boom)**3,near=ease(clamp((t-.57)/.1)),lit=ease(clamp((t-.76)/.08));
+  let g='';
+  if(t<BOOM){
+    const R=mix(mix(104,120,ease(clamp(t/FALL))),102,fall)+1.5*Math.sin(sec*2),core=mix(30,5,fall);
+    g+=`<circle cx="${PX}" cy="${PY}" r="${(R*1.35).toFixed(1)}" fill="url(#puh)"/><g transform="translate(${PX} ${PY}) scale(${(R/100).toFixed(3)})"><circle r="100" fill="url(#pus)"/>
+    ${FIZZ.map((f,i)=>`<circle cx="${(f.x*.85+4*Math.sin(sec*.9+f.p)).toFixed(1)}" cy="${(f.y*.85+4*Math.cos(sec*.8+f.p)).toFixed(1)}" r="${f.r.toFixed(1)}" fill="${i%2?'#ffc07a':'#d64c46'}" opacity=".3"/>`).join('')}</g>
+    <circle cx="${PX}" cy="${PY}" r="${(core*1.9).toFixed(1)}" fill="url(#puf)"/><circle cx="${PX}" cy="${PY}" r="${core.toFixed(1)}" fill="#fffaf0" stroke="#c43d45" stroke-width="3"/>`;
+    if(fall>0)g+=`<g fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="${(4*fall*(1-fall)).toFixed(2)}">${[45,135,225,315].map(a=>`<path transform="translate(${PX} ${PY}) rotate(${a}) translate(${mix(72,44,fall).toFixed(1)})" d="M22 0H0M9-8L0 0L9 8"/>`).join('')}</g>`;
+    else g+=`<path d="M${PX+34} ${PY-12}L444 96" stroke="#ffeee2" stroke-width="3"/><text x="450" y="98">core</text>`;
+    if(t<.1)g+='<text x="24" y="42">Giant star</text>';
+  }else{
+    // The outside of the star flies away. Zooming in on the middle pushes the cloud farther out and dims it
+    const wide=out*(1+near*.55),dim=1-near*.5;
+    g+=`<g opacity="${dim.toFixed(2)}">${GUSTS.map(p=>{const o=p.o*wide,a=p.a+sec*.01;return`<circle cx="${(PX+o*1.2*Math.cos(a)).toFixed(1)}" cy="${(PY+o*.85*Math.sin(a)).toFixed(1)}" r="${(p.r*(.5+.6*wide)).toFixed(1)}" fill="url(#pu${p.c}0)"/>`}).join('')}
+    ${SPARKS.map(p=>`<circle cx="${(PX+p.o*wide*1.2*Math.cos(p.a)).toFixed(1)}" cy="${(PY+p.o*wide*.85*Math.sin(p.a)).toFixed(1)}" r="${p.r.toFixed(1)}" fill="${p.c}" opacity=".85"/>`).join('')}</g>`;
+    // A beam points left or right, toward us or away: its length on the picture and its place in front of or behind the star follow
+    const beam=(a,up)=>{
+      const x=Math.sin(LEAN)*Math.cos(a),y=up*Math.cos(LEAN);
+      return`<path transform="translate(${PX} ${PY}) rotate(${(Math.atan2(y,x)*57.296).toFixed(1)}) scale(${Math.hypot(x,y).toFixed(3)} 1)" d="M0-5L430-50Q450 0 430 50L0 5Z" fill="url(#pul)" opacity="${(lit*.9).toFixed(2)}"/>`;
+    };
+    const r=mix(4,PR,near),upper=beam(turn,-1),lower=beam(turn+Math.PI,1),upFront=Math.sin(turn)>0;
+    if(lit>0)g+=upFront?lower:upper;
+    g+=`<circle cx="${PX}" cy="${PY}" r="${(r*2.1).toFixed(1)}" fill="url(#puw)"/><g id="pus1" transform="translate(${PX} ${PY}) scale(${(r/34).toFixed(3)})"><circle r="34" fill="url(#pun)"/>
+    ${SPOTS.map(([h,a,s])=>{const w=Math.sqrt(1-h*h),z=Math.sin(a+turn);return z>0?`<ellipse cx="${(30*w*Math.cos(a+turn)).toFixed(1)}" cy="${(h*30).toFixed(1)}" rx="${(s*(.25+.6*z)).toFixed(1)}" ry="${(s*.7).toFixed(1)}" fill="#3f9c9b" opacity="${(z*.7).toFixed(2)}"/>`:''}).join('')}</g>`;
+    if(lit>0)g+=upFront?upper:lower;
+    if(boom<1)g+=`<circle cx="${PX}" cy="${PY}" r="${(100+230*out).toFixed(1)}" fill="url(#puf)" opacity="${((1-boom)**1.6).toFixed(2)}"/>`;
+    const town=near*(1-ease(clamp((t-.73)/.04)));
+    if(town>0)g+=`<g opacity="${town.toFixed(2)}"><path transform="translate(116 ${PY+PR})" d="M0 0V-20H9V-34H19V-14H25V-46H29V-56H32V-46H37V-24H44V-38H54V-18H60V-28H68V0Z" fill="#ffc49a"/><path d="M116 ${PY+PR+9}H184M${PX-PR} ${PY+PR+9}H${PX+PR}" stroke="#ffeee2" stroke-width="4" stroke-linecap="round"/><text x="150" y="${PY+PR+38}" text-anchor="middle">City</text></g>`;
+    if(lit>0){
+      const blink=ease(clamp((-Math.cos(turn)-.8)/.18))*lit;
+      g+=`<g opacity="${lit.toFixed(2)}"><circle cx="${PEX}" cy="${PEY}" r="${(24+16*blink).toFixed(1)}" fill="#ffeee2" opacity="${(.15+.5*blink).toFixed(2)}"/><circle cx="${PEX}" cy="${PEY}" r="18" fill="#2f8fb0"/><path transform="translate(${PEX} ${PEY})" d="M-13-9q8-7 14-2 2 6-4 8-4 5-8 4-3-4-2-10ZM2 3q8-2 11 4-2 7-8 9-5-5-3-13Z" fill="#69b36b"/><text x="${PEX}" y="${PEY+50}" text-anchor="middle">Earth</text></g>
+      <text x="${PEX}" y="${PEY-46}" text-anchor="middle" opacity="${blink.toFixed(2)}">Blink!</text>`;
+    }
+  }
+  g+=`<text x="24" y="336">${t<FALL?'It runs out of fuel':t<BOOM?'The core falls in!':t<.57?'Supernova!':t<.67?'A tiny star is left':lit<.5?'It spins faster and faster':'A pulsar!'}</text>`;
+  $('pug').innerHTML=g;
+  const msg=t<FALL?'A giant star burns its fuel in the core, until there is none left.':t<BOOM?'The core falls in and gets squashed, in less than one second.':t<.57?'Boom! The outside of the star flies away into space.':t<.67?'Let\'s zoom in. The squashed core is only as wide as a city!':lit<.5?'It got much smaller, so now it spins much faster.':'Two beams sweep around. Each time one points at Earth, we catch a blink!';
+  if($('puo').textContent!==msg)$('puo').textContent=msg;
+};
+// One loop as [seconds, slider position]
+const PMOVE=[[0,0],[1,0],[4.5,FALL],[6.5,BOOM],[10.5,.57],[13.5,.67],[16.5,.76],[18.5,.84],[28,1]];
+const puAt=s=>{const i=Math.max(1,PMOVE.findIndex(m=>m[0]>s)),[a,p]=PMOVE[i-1],[e,q]=PMOVE[i];return mix(p,q,(s-a)/(e-a))};
+const puSpeed=t=>mix(.5,4.2,ease(clamp((t-.65)/.13))); // radians a second: slow enough that the blinks are gentle on the eyes
+let puClock=0,puTurn=0,puLast=0,puFrame=0,puWanted=wanted;
+const puTick=now=>{
+  const dt=Math.min(.1,(now-puLast)/1000);puClock=(puClock+dt)%28;puLast=now;
+  const t=puAt(puClock);puTurn+=dt*puSpeed(t);$('pur').value=t*100;drawPU(t,puClock,puTurn);
+  $('pug').setAttribute('opacity',clamp(Math.min(puClock/.6,(28-puClock)/.6)));
+  puFrame=requestAnimationFrame(puTick);
+};
+const puPlay=on=>{
+  cancelAnimationFrame(puFrame);puFrame=0;
+  if(on){puLast=performance.now();puFrame=requestAnimationFrame(puTick)}
+  $('pub').textContent=on?'Pause':'Play';
+};
+$('pub').addEventListener('click',()=>{puWanted=!puFrame;puPlay(puWanted)});
+$('pur').addEventListener('input',()=>{
+  puWanted=false;puPlay(false);$('pug').setAttribute('opacity',1);
+  const t=$('pur').value/100;
+  puClock=0;while(puClock<27&&puAt(puClock)<t)puClock+=.05; // Play carries on from here
+  puTurn=t*13*Math.PI;drawPU(t,puClock,puTurn);
+});
+drawPU();
+new IntersectionObserver(([e])=>{if(puWanted)puPlay(e.isIntersecting)},{threshold:.35}).observe($('pu'));
 // Huge Mars: the slider puffs Mars up to Jupiter's width at the same weight (PUFF), then fills it to Jupiter's weight (1)
 const PUFF=.45,FILL=.55,WIDE=21,HEAVY=3000; // Between PUFF and FILL nothing changes. WIDE, HEAVY: how many times wider and heavier Mars gets
 const HX=300,HY=165,FLAT=.48,HE=100,HM=236; // HX, HY: the Sun; FLAT: how tilted the paths look; HE, HM: sizes of Earth's and Mars's paths
