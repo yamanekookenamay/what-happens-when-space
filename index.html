@@ -621,7 +621,7 @@ const FALL=.3,BOOM=.38,PX=300,PY=158,PR=34; // PX, PY, PR: the pulsar after zoom
 const LEAN=62*Math.PI/180; // angle between the spin axis, which points up, and the beams
 const PEX=PX+232*Math.sin(LEAN),PEY=PY+232*Math.cos(LEAN); // Earth sits right where the lower beam passes
 const FIZZ=Array.from({length:18},(_,i)=>{const a=rnd(i+10100)*6.283,o=88*Math.sqrt(rnd(i+10300));return{x:o*Math.cos(a),y:o*Math.sin(a),r:9+rnd(i+10500)*15,p:rnd(i+10700)*6.283}});
-const PUFFS=Array.from({length:30},(_,i)=>({a:i*2.4+rnd(i+11100),o:70+rnd(i+11300)*130,r:38+rnd(i+11500)*44,c:'rst'[i%3]}));
+const GUSTS=Array.from({length:30},(_,i)=>({a:i*2.4+rnd(i+11100),o:70+rnd(i+11300)*130,r:38+rnd(i+11500)*44,c:'rst'[i%3]}));
 const SPARKS=Array.from({length:120},(_,i)=>({a:rnd(i+12100)*6.283,o:60+rnd(i+12300)*230,r:1.2+rnd(i+12500)*3.2,c:['#ffc49a','#ff7a59','#6fd0c8','#ffeee2'][i%4]}));
 const SPOTS=[[.45,.3,8],[-.35,1.9,10],[.1,3.4,7],[-.6,4.6,6],[.62,5.3,7]]; // height, angle around the star, size
 const glow=(id,...c)=>`<radialGradient id="${id}">${c.map(([o,k,a=1])=>`<stop offset="${o}" stop-color="${k}" stop-opacity="${a}"/>`).join('')}</radialGradient>`;
@@ -644,7 +644,7 @@ const drawPU=(t=$('pur').value/100,sec=0,turn=t*13*Math.PI)=>{
   }else{
     // The outside of the star flies away. Zooming in on the middle pushes the cloud farther out and dims it
     const wide=out*(1+near*.55),dim=1-near*.5;
-    g+=`<g opacity="${dim.toFixed(2)}">${PUFFS.map(p=>{const o=p.o*wide,a=p.a+sec*.01;return`<circle cx="${(PX+o*1.2*Math.cos(a)).toFixed(1)}" cy="${(PY+o*.85*Math.sin(a)).toFixed(1)}" r="${(p.r*(.5+.6*wide)).toFixed(1)}" fill="url(#pu${p.c}0)"/>`}).join('')}
+    g+=`<g opacity="${dim.toFixed(2)}">${GUSTS.map(p=>{const o=p.o*wide,a=p.a+sec*.01;return`<circle cx="${(PX+o*1.2*Math.cos(a)).toFixed(1)}" cy="${(PY+o*.85*Math.sin(a)).toFixed(1)}" r="${(p.r*(.5+.6*wide)).toFixed(1)}" fill="url(#pu${p.c}0)"/>`}).join('')}
     ${SPARKS.map(p=>`<circle cx="${(PX+p.o*wide*1.2*Math.cos(p.a)).toFixed(1)}" cy="${(PY+p.o*wide*.85*Math.sin(p.a)).toFixed(1)}" r="${p.r.toFixed(1)}" fill="${p.c}" opacity=".85"/>`).join('')}</g>`;
     // A beam points left or right, toward us or away: its length on the picture and its place in front of or behind the star follow
     const beam=(a,up)=>{
