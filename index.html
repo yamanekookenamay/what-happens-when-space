@@ -876,7 +876,7 @@ drawHU();
 new IntersectionObserver(([e])=>{if(huWanted)huPlay(e.isIntersecting)},{threshold:.35}).observe($('hu'));
 // Black hole visit: the slider is time, from before the black hole arrives (START) to the calm afterwards (STOP)
 // The planets move by the real gravity of the Sun and the black hole, only with the distances squeezed to fit. The Sun's gas is drawn by hand
-const START=-2,STOP=14,STEP=.004,EVERY=5,PULL=108000,HEAVY=10,SUNR=14; // PULL: the Sun's gravity; HEAVY: the black hole's weight in Suns
+const START=-2,STOP=14,STEP=.004,EVERY=5,PULL=108000,HOLEW=10,SUNR=14; // PULL: the Sun's gravity; HOLEW: the black hole's weight in Suns
 // Planets: distance from the Sun, starting angle, size, color. The third one is Earth
 const WORLDS=[[28,0,3.5,'#c9b0a8'],[40,4.712,5.5,'#ffd98a'],[54,2.618,9,'#2f8fb0'],[68,2.618,4.5,'#e0704a'],[94,1.047,11,'#f2bd7d'],[120,.785,9.5,'#ffe0b5'],[144,2.618,7.5,'#9fe0dc'],[166,2.094,7.5,'#5f8fe0']];
 const runBS=()=>{
@@ -886,14 +886,14 @@ const runBS=()=>{
   const pull=(o,q,m)=>{const x=q.x-o.x,y=q.y-o.y,d=x*x+y*y,k=PULL*m*STEP/(d*Math.sqrt(d));o.vx+=x*k;o.vy+=y*k;return d};
   const move=o=>{o.x+=o.vx*STEP;o.y+=o.vy*STEP};
   const out={sun:[],hole:[],worlds,torn:0};
-  let m=HEAVY;
+  let m=HOLEW;
   for(let i=0;i<=n;i++){
     if(!out.torn){
-      pull(sun,hole,HEAVY);
+      pull(sun,hole,HOLEW);
       if(pull(hole,sun,1)<900){
         // Too close: the Sun comes apart, and part of it joins the black hole
-        out.torn=i*STEP;m=HEAVY+.5;
-        hole.vx=(hole.vx*HEAVY+sun.vx*.5)/m;hole.vy=(hole.vy*HEAVY+sun.vy*.5)/m;
+        out.torn=i*STEP;m=HOLEW+.5;
+        hole.vx=(hole.vx*HOLEW+sun.vx*.5)/m;hole.vy=(hole.vy*HOLEW+sun.vy*.5)/m;
       }
     }
     for(const w of worlds)if(!w.eaten){if(!out.torn)pull(w,sun,1);if(pull(w,hole,m)<30)w.eaten=i*STEP}
