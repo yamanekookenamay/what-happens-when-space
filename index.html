@@ -1661,6 +1661,23 @@ player('jm',[[0,0],[2.5,.05],[8,.29],[13,ALOFT],[22,NEARBY],[25,.93],[29,1],[30,
 
 for(const[id,f]of[['bhr',drawBH],['ear',drawEA],['str',drawST]]){$(id).addEventListener('input',f);f()}
 }
+
+// Web fonts load after the browser has already jumped to a #section, and they change the height of everything above it.
+// So a visitor who opens a direct link is taken to the section once more, unless they have already started moving around.
+{
+const target=document.getElementById(location.hash.slice(1));
+if(target&&performance.getEntriesByType('navigation')[0]?.type==='navigate'){
+  const root=document.documentElement;
+  let moved=false;
+  root.style.scrollBehavior='auto'; // a smooth scroll still under way would carry on past the section
+  for(const type of ['wheel','touchstart','pointerdown','keydown'])addEventListener(type,()=>{moved=true},{once:true,passive:true});
+  addEventListener('load',async()=>{
+    await document.fonts.ready;
+    if(!moved)target.scrollIntoView();
+    root.style.scrollBehavior='';
+  });
+}
+}
 </script>
 </body>
 </html>
