@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Earth gets as windy as Neptune? · What Happens When… Space</title>
+<meta name="description" content="Neptune is the windiest planet in our solar system. Its winds can blow at more than 2,000 km/h! That's faster than sound travels in our air.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../earth.html">Earth</a></nav>
+<main>
+<section class="band q" id="windy-earth"><div class="in">
+<div class="pic"><svg id="wn" viewBox="0 0 600 360" role="img" aria-label="A house by the sea. The wind grows from a breeze to 2,000 km/h. The house rides a lift down into a cozy shelter, a tree flies away, waves grow and the sky fills with dust. Then a balloon flies around the whole Earth in 20 hours. At the end the wind on Earth slows down, but on Neptune it keeps blowing."></svg>
+<div class="ctl"><div class="row"><label for="wnr">Drag to turn up the wind</label><button id="wnb" type="button">Play</button></div><input id="wnr" type="range" min="0" max="100" step="0.1" value="0"><output for="wnr" id="wno"></output></div></div>
+<div><h1>What happens when Earth gets as windy as Neptune?</h1>
+<p>Neptune is the windiest planet in our solar system. Its winds can blow at more than 2,000 km/h! That's faster than sound travels in our air.</p>
+<p>The strongest gust ever measured on Earth outside a tornado was 408 km/h, in Australia in 1996. Neptune's wind is 5 times faster. But how much harder does it push?</p>
+<div class="big">5 × 5 = 25 times harder!</div>
+<p><b>What would happen to Earth?</b> Trees and houses couldn't stand up to it. Sand and dust would fill the sky, and the sea would have giant waves. A balloon could fly around the whole world in 20 hours!</p>
+<p>Here is a surprise: the wind would even be <b>hot</b>. When air this fast hits a wall, it gets squeezed. By our calculation it heats up by about 150 °C, almost enough to bake cookies!</p>
+<p><b>Where would people live?</b> Our idea: deep underground, or in houses at the bottom of the sea. The wind can't reach you there.</p>
+<p><b>Would the wind last?</b> Not on Earth! Here the wind rubs against the ground, mountains and seas. We think that would slow it down to half its speed within hours. The rubbing would warm up the air a lot, too. Neptune has no solid ground, and that helps its winds stay fast.</p>
+<p class="wow">Neptune gets about 900 times less sunlight than Earth, and still it has the wildest wind. Scientists are still working out how it does that! Don't worry: Earth can't get winds like these all by itself.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://science.nasa.gov/neptune/neptune-facts/">NASA, Neptune and its winds</a> · <a href="https://www.livescience.com/planet-earth/weather/whats-the-fastest-recorded-wind-speed">Live Science, Earth's strongest winds</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Earth with Neptune's wind: on the ground (until ALOFT2), once around the world (until RUB), then why the wind dies down on Earth but not on Neptune
+const ALOFT2=.56,RUB=.8,WMARKS=[408,900,1235,2000]; // record gust outside a tornado, airliner, sound, Neptune (km/h)
+const STREAK=Array.from({length:26},(_,i)=>({x:rnd(i+23100),y:rnd(i+23300),v:.7+.6*rnd(i+23500),w:1.5+2*rnd(i+23700)}));
+$('wn').innerHTML=sky(5601)+`<defs><clipPath id="wnk"><rect width="600" height="360"/></clipPath><clipPath id="wnq"><circle r="100"/></clipPath></defs><g id="wng"></g>`;
+const wnGround=(t,sec)=>{
+  const v=mix(20,2000,clamp((t-.04)/.44)),w=v/2000,dust=ease(clamp((v-250)/1300)),down=ease(clamp((v-130)/220)),bend=66*clamp(v/330),fly=clamp((v-360)/260),hot=clamp((v-1235)/600),G=214;
+  const air=tint([111,184,214],[188,128,96],dust),sea=G+14,amp=mix(3,26,Math.sqrt(w)),lift=G-2+down*122;
+  const wave=(h,p,a)=>`M-10 ${h}L${Array.from({length:33},(_,i)=>{const X=i*8,q=X*.05-sec*(1.5+3*w)+p;return`${X} ${(h-a*(.5+.5*Math.sin(q))**2*(1-clamp((X-150)/60))).toFixed(1)}`}).join('L')}V370H-10Z`;
+  const lines=STREAK.map((s,i)=>{const X=(s.x*900+sec*(50+v*.8)*s.v)%900-200,L=12+150*w*s.v;return`<path d="M${X.toFixed(0)} ${(74+s.y*132).toFixed(0)}h${L.toFixed(0)}" stroke="${i%3?'#fff':'#ffe2c0'}" stroke-width="${s.w.toFixed(1)}"/>`}).join('');
+  const spray=Array.from({length:14},(_,i)=>{const f=(sec*(.5+w)+i*.071)%1;return`<circle cx="${(20+rnd(i+23900)*130+f*170).toFixed(0)}" cy="${(sea-amp-f*50*rnd(i+24000)).toFixed(0)}" r="${(1.5+3*rnd(i+24100)).toFixed(1)}" fill="#fff" opacity="${(clamp(w*3-.4)*(1-f)).toFixed(2)}"/>`}).join('');
+  const name=v<118?'A breeze':v<408?'A big storm':v<900?'Over the record!':v<1235?'Faster than a jet!':v<1960?'Faster than sound!':'As on Neptune!',px=X=>40+520*X/2000;
+  return`<g clip-path="url(#wnk)"><rect width="600" height="360" fill="${air}"/><g stroke-linecap="round" opacity="${mix(.35,.8,w).toFixed(2)}">${lines}</g>
+  <path d="${wave(sea+2,1.3,amp*1.3)}" fill="#2582a6"/><path d="${wave(sea+14,0,amp)}" fill="#2f8fb0"/>${spray}
+  <path d="M96 360Q150 ${G+34} 196 ${G+10}Q240 ${G-6} 300 ${G}H600V360Z" fill="#7a4d3c"/><path d="M196 ${G+10}Q240 ${G-6} 300 ${G}H600V${G+10}H300Q240 ${G+4} 182 ${G+19}Z" fill="${tint([105,179,107],[176,132,88],dust)}"/>
+  <path d="M340 ${G}h76v40h126q16 0 16 16v74H340Z" fill="#3a2028"/><path d="M340 340h218" stroke="#a8705a" stroke-width="5"/>
+  <circle cx="478" cy="272" r="26" fill="#ffd98a" opacity=".22"/><path d="M478 254v12" stroke="#ffeee2" stroke-width="2"/><circle cx="478" cy="272" r="7" fill="#ffd98a"/>
+  <g transform="translate(456 337)"><circle cy="-32" r="8" fill="#ffd2b0"/><path d="M-9 0v-15q0-9 9-9t9 9v15Z" fill="#ff7a59"/><path d="M-4-31q4 5 8 0" fill="none" stroke="#2a0a10" stroke-width="1.6" stroke-linecap="round"/></g>
+  <g transform="translate(508 337)" fill="#ffeee2"><ellipse cy="-8" rx="15" ry="8"/><circle cx="14" cy="-17" r="7"/><path d="M8-21l2-8 5 5ZM15-24l5-5 1 8Z"/><path d="M-14-9q-12-6-8-17" fill="none" stroke="#ffeee2" stroke-width="3.5" stroke-linecap="round"/></g>
+  <g transform="translate(378 ${lift.toFixed(1)})"><rect x="-26" y="-34" width="52" height="34" fill="#ffeee2"/><path d="M-33-32L0-58 33-32Z" fill="#ff7a59"/><rect x="-7" y="-20" width="14" height="20" fill="#8c3d3a"/><rect x="-21" y="-26" width="10" height="10" fill="#ffd98a"/><rect x="11" y="-26" width="10" height="10" fill="#ffd98a"/></g>
+  <path d="M${(340-80*(1-clamp((v-330)/60))).toFixed(1)} ${G}h80v8h-80Z" fill="#8a8f9c" opacity="${v>330?1:0}"/>
+  <g transform="translate(${(272+fly*420).toFixed(1)} ${(G-fly*110).toFixed(1)}) rotate(${(fly*300).toFixed(0)})"><path d="M0 2Q${(bend*.12).toFixed(1)}-24 ${(bend*.5).toFixed(1)}-${(46-bend*.2).toFixed(1)}" fill="none" stroke="#5a3428" stroke-width="7" stroke-linecap="round"/><ellipse cx="${(bend*.72).toFixed(1)}" cy="${(-60+bend*.42).toFixed(1)}" rx="${(22+bend*.12).toFixed(1)}" ry="${(25-bend*.12).toFixed(1)}" fill="#3f8a55" transform="rotate(${bend.toFixed(0)} ${(bend*.72).toFixed(1)} ${(-60+bend*.42).toFixed(1)})"/></g>
+  <g transform="translate(560 ${G})"><path d="M-22 2l8-48 14-20 16 12 24 6v50Z" fill="${tint([140,120,124],[150,96,78],dust)}"/><path d="M-22 2l8-48 14-20" fill="none" stroke="#ff7a59" stroke-width="${(3+9*hot).toFixed(1)}" stroke-linejoin="round" stroke-linecap="round" opacity="${hot.toFixed(2)}"/><path d="M-22 2l8-48 14-20" fill="none" stroke="#ffe08a" stroke-width="${(1+3*hot).toFixed(1)}" stroke-linejoin="round" stroke-linecap="round" opacity="${hot.toFixed(2)}"/></g>
+  ${hot>.3?`<text x="530" y="${G-42}" text-anchor="end" style="fill:#fff" opacity="${clamp(hot*3-.9).toFixed(2)}">Hot!</text>`:''}
+  <g class="gauge"><rect width="600" height="66" fill="#110610" opacity=".82"/><rect x="40" y="12" width="520" height="10" rx="5" fill="#3a1730"/><rect x="40" y="12" width="${(520*w).toFixed(1)}" height="10" rx="5" fill="#ff7a59"/>${WMARKS.map(m=>`<circle cx="${px(m).toFixed(1)}" cy="17" r="7" fill="${v>=m-1?'#ffd98a':'#e0bfc0'}"/>`).join('')}
+  <text x="40" y="52">${(Math.round(v/10)*10).toLocaleString('en-US')} km/h</text><text x="560" y="52" text-anchor="end">${name}</text></g></g>`;
+};
+const NLATS=[-58,-42,-27,-12,4,19,35,50,64];
+const wnWorld=(t,sec)=>{
+  const x=300,y=162,r=112,o={x,y,r,spin:.4,nod:.25},h=20*clamp((t-ALOFT2-.02)/(RUB-ALOFT2-.06)),A=(-62+18*h)*DEG,ahead=Math.cos(A)*Math.cos(o.nod),bx=x+(r+7)*Math.sin(A),by=y+(r+7)*Math.cos(A)*Math.sin(o.nod);
+  const kite=`<g transform="translate(${bx.toFixed(1)} ${by.toFixed(1)}) rotate(14)"><path d="M0 14l-5-9h10Z" fill="#ffd98a"/><circle cy="-6" r="14" fill="#ff7a59"/><circle cx="-5" cy="-11" r="3.5" fill="#fff" opacity=".7"/></g>`;
+  return`${ahead<0?kite:''}<circle cx="${x}" cy="${y}" r="${r+7}" fill="#e0a37a" opacity=".3"/><circle cx="${x}" cy="${y}" r="${r}" fill="#2f8fb0"/>${landOn(o)}<circle cx="${x}" cy="${y}" r="${r}" fill="#c98a5e" opacity=".34"/>${windy(o,sec*75,NLATS,46,'#ffeee2')}${ahead<0?'':kite}
+  <text x="300" y="342" text-anchor="middle">Around the world: ${Math.round(h)} ${Math.round(h)===1?'hour':'hours'}</text>`;
+};
+const wnWhy=(t,sec)=>{
+  const u=clamp((t-RUB-.03)/.14),v=2000/(1+19*u),run=60*Math.log(1+19*u)+sec*6,e={x:150,y:160,r:88,spin:-.3,nod:.2},n={x:0,y:0,r:100,spin:0,nod:-.2};
+  return`<circle cx="150" cy="160" r="88" fill="#2f8fb0"/>${landOn(e)}${windy(e,run*3,[-50,-22,6,30,54],mix(46,16,Math.sqrt(u)),'#ffeee2')}
+  <g transform="translate(440 160) scale(1.05)"><circle r="100" fill="#3f7fd0"/><g clip-path="url(#wnq)"><path d="M-104-46q104 22 208 0M-104 34q104 26 208 0" fill="none" stroke="#2f62b4" stroke-width="20"/></g>${windy(n,sec*75,NLATS,50,'#d8ecff',2)}</g>
+  <text x="150" y="36" text-anchor="middle">Earth</text><text x="440" y="36" text-anchor="middle">Neptune</text>
+  <text x="150" y="304" text-anchor="middle">Ground slows it</text><text x="440" y="304" text-anchor="middle">No solid ground</text>
+  <text x="150" y="338" text-anchor="middle" style="fill:#6fd0c8">${(Math.round(v/50)*50).toLocaleString('en-US')} km/h</text><text x="440" y="338" text-anchor="middle" style="fill:#6fd0c8">2,000 km/h</text>`;
+};
+const drawWN=(t=$('wnr').value/100,sec=0)=>{
+  const up=clamp((t-ALOFT2+.015)/.03),why=clamp((t-RUB+.015)/.03),show=(k,s)=>k>0?`<g opacity="${k.toFixed(2)}">${s()}</g>`:'',v=mix(20,2000,clamp((t-.04)/.44));
+  $('wng').innerHTML=show(1-up,()=>wnGround(t,sec))+show(Math.min(up,1-why),()=>wnWorld(t,sec))+show(why,()=>wnWhy(t,sec));
+  tell('wno',t<.05?'A nice day on Earth, with a light breeze.':v<408?'The wind gets stronger. Time to ride the lift down to the shelter!':v<1235?'Now it blows harder than the strongest gust ever measured outside a tornado. The sky fills with dust.':t<ALOFT2?'Faster than sound! Where the wind hits a rock, the air gets hot. Underground it stays calm and cozy.':t<RUB?'With this wind, a balloon could fly all the way around Earth in 20 hours.':'On Earth, the ground, mountains and seas slow the wind down. Neptune has no solid ground to stop it.');
+};
+player('wn',[[0,0],[2,.04],[13,.48],[16.5,ALOFT2],[23,.77],[24.5,RUB+.03],[30,.97],[31.5,1],[32.5,1]],drawWN);
+}
+</script>
+</body>
+</html>

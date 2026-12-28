@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when black holes collide? · What Happens When… Space</title>
+<meta name="description" content="They circle each other, faster and faster. Then they join and become one bigger black hole. The crash shakes space itself.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../black-holes.html">Black holes</a></nav>
+<main>
+<section class="band q" id="black-holes"><div class="in">
+<div class="pic"><svg id="bh" viewBox="0 0 600 360" role="img" aria-label="Two black holes spiral together and become one"></svg>
+<div class="ctl"><label for="bhr">Drag to crash them</label><input id="bhr" type="range" min="0" max="100" value="35"><output for="bhr" id="bho"></output>
+<a class="video" href="https://www.youtube.com/shorts/yce2ssxmlKU" target="_blank" rel="noopener">Watch the video on YouTube</a></div></div>
+<div><h1>What happens when black holes collide?</h1>
+<p>They circle each other, faster and faster. Then they join and become one bigger black hole.</p>
+<p>The crash shakes space itself. The shakes are called <b>gravitational waves</b>, and they spread out like ripples on a pond.</p>
+<div class="big">36 + 29 = 62?</div>
+<p>In 2015, scientists caught ripples from a real crash. One black hole weighed about 36 Suns and the other about 29. The new one weighed only 62. The missing 3 Suns had turned into ripples!</p>
+<p class="wow">That crash happened 1.3 billion light-years away. When its ripples reached Earth, they were far too small for anyone to feel.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://ligo.org/science-summaries/gw150914/">LIGO, black hole crash</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+const drawBH=()=>{
+  const t=$('bhr').value/100,m=t>=.8,d=m?0:150*Math.sqrt(1-t/.8),a=.4+16*t*t;
+  const n=Math.floor(t*7);
+  let s=sky(11);
+  for(let i=1;i<=n;i++)s+=`<circle cx="300" cy="180" r="${50+i*38+(t*7-n)*38}" fill="none" stroke="#6fd0c8" stroke-width="${m?5:2.5}" opacity="${(.85-i*.09).toFixed(2)}"/>`;
+  s+=m?hole(300,180,56):hole(300+d*Math.cos(a),180+d*Math.sin(a)*.75,38)+hole(300-d*Math.cos(a),180-d*Math.sin(a)*.75,31);
+  $('bh').innerHTML=s;
+  $('bho').textContent=m?'Crash! Now there is one bigger black hole, and huge ripples race away at the speed of light.':t>.5?'Very close now. They whirl around each other and the ripples get stronger.':'Two black holes circle each other. Tiny ripples carry energy away, so they slowly get closer.';
+};
+$('bhr').addEventListener('input',drawBH);
+drawBH();
+}
+</script>
+</body>
+</html>

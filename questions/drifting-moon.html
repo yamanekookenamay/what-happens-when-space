@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when the Moon slowly moves away? · What Happens When… Space</title>
+<meta name="description" content="It's happening right now! Every year the Moon gets about 4&nbsp;cm farther from Earth. The tides do it. The Moon pulls up a bulge of water in our oceans.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../moon.html">Moon</a></nav>
+<main>
+<section class="band q" id="drifting-moon"><div class="in">
+<div class="pic"><svg id="dm" viewBox="0 0 600 360" role="img" aria-label="The Moon circles Earth on a path that slowly gets wider. A round view shows a solar eclipse from Earth: the Moon looks smaller and smaller, until it can't cover the Sun. In the end the Sun turns into a red giant, and the Moon is still circling Earth."></svg>
+<div class="ctl"><div class="row"><label for="dmr">Drag to travel into the future</label><button id="dmb" type="button">Play</button></div><input id="dmr" type="range" min="0" max="100" step="0.1" value="0"><output for="dmr" id="dmo"></output></div></div>
+<div><h1>What happens when the Moon slowly moves away?</h1>
+<p>It's happening right now! Every year the Moon gets about 4&nbsp;cm farther from Earth.</p>
+<p>The <b>tides</b> do it. The Moon pulls up a bulge of water in our oceans. Earth spins and carries the bulge a little ahead of the Moon, and the bulge tugs the Moon forward onto a wider path.</p>
+<div class="big">4 cm × 100 years = 4 m</div>
+<p>So in 100 years, the Moon moves away by only about the length of a car!</p>
+<p><b>Our explorer's guess:</b> the Moon will leave its orbit and Earth will lose the Moon. It really is moving away! But scientists think it won't escape. Even in 5 billion years, it would still be circling us. Around then the Sun will turn into a <b>red giant</b>, a huge red star that may swallow both Earth and the Moon.</p>
+<p>One thing we will lose: total solar eclipses. In about 600 million years, the Moon will look too small to cover the whole Sun.</p>
+<p class="wow">How do we know? Astronauts left special mirrors on the Moon. Scientists bounce lasers off them to measure how far away it is!</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.space.com/astronomy/moon/the-moon-is-getting-slightly-farther-away-from-the-earth-each-year-a-physicist-explains-why">Space.com, the Moon moving away</a> · <a href="https://www.livescience.com/space/the-moon/will-earth-ever-lose-its-moon">Live Science, will Earth lose the Moon?</a> · <a href="https://www.space.com/37627-total-solar-eclipse-earth-moon-alignment-future.html">Space.com, the last total eclipse</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Drifting Moon: the slider runs from today to the last total eclipse (LAST), to 5 billion years (FAR), to the red giant Sun (1)
+const LAST=.4,FAR=.8,DX=180,DY=160,PATH=104; // DX, DY: Earth; PATH: how wide the Moon's path is today
+const mixC=(a,b,k)=>`rgb(${a.map((v,i)=>Math.round(mix(v,b[i],k)))})`;
+$('dm').innerHTML=sky(907)+`<defs><clipPath id="dc"><circle r="100"/></clipPath><clipPath id="de"><circle cx="485" cy="130" r="92"/></clipPath>
+  <radialGradient id="dg"><stop offset=".4" stop-color="#ffeee2"/><stop offset=".6" stop-color="#ffd2b0" stop-opacity=".45"/><stop offset="1" stop-color="#ffc49a" stop-opacity="0"/></radialGradient></defs><g id="dmg"></g>`;
+const drawDM=(t=$('dmr').value/100,sec=0)=>{
+  const yrs=t<LAST?.6*t/LAST:mix(.6,5,clamp((t-LAST)/(FAR-LAST))),giant=ease(clamp((t-FAR)/(1-FAR))); // yrs: billions of years
+  const gone=yrs*38000,far=1+gone/384400,o=PATH*far,a=.6-sec*.9,x=DX+o*Math.cos(a),y=DY+o*.42*Math.sin(a);
+  const dry=ease(clamp((yrs-.8)/1.2)),lead=Math.atan2(Math.sin(a)*.42,Math.cos(a))*57.3-12; // lead: the bulge runs a little ahead of the Moon
+  // In the round view the Moon exactly covers the Sun at LAST, and looks smaller after that
+  const sun=mix(42,130,giant),disc=42*(1+.6*.038/.3844)/far,total=clamp((disc-41.7)/.3);
+  const moon=`<g transform="translate(${x} ${y}) scale(.6)"><circle r="20" fill="#e3d3cf"/><g fill="#b9a3ad"><circle cx="-6" cy="-7" r="5"/><circle cx="7" cy="3" r="6"/><circle cx="-6" cy="9" r="3.5"/></g></g>`;
+  const path=(r,f,css)=>`<path d="M${DX-r} ${DY}A${r} ${r*.42} 0 0 ${f} ${DX+r} ${DY}" fill="none" ${css}/>`;
+  const paths=f=>path(PATH,f,'stroke="#e0bfc0" stroke-width="2" stroke-dasharray="3 7" opacity=".7"')+path(o,f,'stroke="#6fd0c8" stroke-width="3"');
+  const back=Math.sin(a)<0,big=yrs>=.995?`${Number(yrs.toFixed(1))} billion years from now`:`${Math.round(yrs*100)*10} million years from now`;
+  const msg=giant>.15?'The Sun grows into a red giant. The Moon never got away from Earth!':t>LAST+.22?'Earth gets hot and dry as the Sun gets brighter. The Moon is still circling us.':t>LAST+.02?"The Moon looks too small to cover the Sun. A bright ring shines around it.":t>LAST-.03?'The last total eclipse! The Moon only just covers the Sun.':t>.03?'Very slowly, the path gets wider, and the Moon looks a little smaller.':'Today the Moon can cover the whole Sun. That is a total solar eclipse!';
+  $('dmg').innerHTML=`${paths(1)}${back?moon:''}
+  <ellipse cx="${DX}" cy="${DY}" rx="45" ry="36" transform="rotate(${lead} ${DX} ${DY})" fill="#6fd0c8" opacity="${.6*(1-dry)}"/>
+  <g transform="translate(${DX} ${DY}) scale(.35)" clip-path="url(#dc)"><circle r="100" fill="${mixC([47,143,176],[176,128,96],dry)}"/><path d="M-78-62q40-34 74-8 16 26-12 40-10 24-32 26-28-6-30-58ZM-20 8q38-8 48 20-2 36-30 64-20-22-18-84ZM40-66q34-20 70 14v70q-34 8-42-24-34-18-28-60Z" fill="${mixC([105,179,107],[141,96,76],dry)}"/><circle cx="-36" r="128" fill="none" stroke="#110610" stroke-width="56" opacity=".25"/></g>
+  ${paths(0)}${back?'':moon}
+  <circle cx="485" cy="130" r="92" fill="${mixC([84,48,82],[13,5,14],total)}"/>
+  <g clip-path="url(#de)"><circle cx="485" cy="130" r="${sun*2.1}" fill="url(#dg)" opacity="${.55+.45*total}"/><circle cx="485" cy="130" r="${sun}" fill="${mixC([255,226,160],[232,84,58],giant)}"/><circle cx="485" cy="130" r="${disc}" fill="#1b0b18"/></g>
+  <circle cx="485" cy="130" r="92" fill="none" stroke="#6fd0c8" stroke-width="5"/>
+  <text x="485" y="254" text-anchor="middle">Seen from Earth</text>
+  <text x="24" y="336">${yrs<.005?'Today':big}</text>
+  ${yrs<.005?'':`<text x="576" y="336" text-anchor="end">${yrs>1?'up to ':''}+${(Math.round(gone/1000)*1000).toLocaleString('en')} km</text>`}`;
+  if($('dmo').textContent!==msg)$('dmo').textContent=msg;
+};
+// One loop as [seconds, slider position]
+const DMOVE=[[0,0],[3,0],[8,LAST],[11,LAST],[17,FAR],[18.5,FAR],[21.5,1],[25,1]];
+const dmAt=s=>{const i=Math.max(1,DMOVE.findIndex(m=>m[0]>s)),[a,p]=DMOVE[i-1],[e,q]=DMOVE[i];return mix(p,q,(s-a)/(e-a))};
+let dmClock=0,dmLast=0,dmFrame=0,dmWanted=wanted;
+const dmTick=now=>{
+  dmClock=(dmClock+Math.min(.1,(now-dmLast)/1000))%25;dmLast=now;
+  const t=dmAt(dmClock);$('dmr').value=t*100;drawDM(t,dmClock);
+  $('dmg').setAttribute('opacity',clamp(Math.min(dmClock/.6,(25-dmClock)/.6)));
+  dmFrame=requestAnimationFrame(dmTick);
+};
+const dmPlay=on=>{
+  cancelAnimationFrame(dmFrame);dmFrame=0;
+  if(on){dmLast=performance.now();dmFrame=requestAnimationFrame(dmTick)}
+  $('dmb').textContent=on?'Pause':'Play';
+};
+$('dmb').addEventListener('click',()=>{dmWanted=!dmFrame;dmPlay(dmWanted)});
+$('dmr').addEventListener('input',()=>{
+  dmWanted=false;dmPlay(false);$('dmg').setAttribute('opacity',1);
+  const t=$('dmr').value/100;
+  dmClock=0;while(dmClock<21.5&&dmAt(dmClock)<t)dmClock+=.05; // Play carries on from here
+  drawDM(t,dmClock);
+});
+drawDM();
+new IntersectionObserver(([e])=>{if(dmWanted)dmPlay(e.isIntersecting)},{threshold:.35}).observe($('dm'));
+}
+</script>
+</body>
+</html>

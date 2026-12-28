@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when the Sun doubles in size? · What Happens When… Space</title>
+<meta name="description" content="Our Sun is already 109 times wider than Earth. Let's make it twice as wide, but keep it just as hot and just as heavy.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../stars.html">Stars</a></nav>
+<main>
+<section class="band q" id="big-sun"><div class="in">
+<div class="pic"><svg id="xs" viewBox="0 0 600 360" role="img" aria-label="The Sun grows twice as wide and sends 4 times more light to Earth. Today the Moon can cover the whole Sun, but the big Sun leaves a bright ring around the Moon. Earth steams, then moves twice as far away, past Mars, and turns blue again. At the end a twice as heavy white Sun burns out much faster than ours."></svg>
+<div class="ctl"><div class="row"><label for="xsr">Drag to make the Sun bigger</label><button id="xsb" type="button">Play</button></div><input id="xsr" type="range" min="0" max="100" step="0.1" value="0"><output for="xsr" id="xso"></output></div></div>
+<div><h1>What happens when the Sun doubles in size?</h1>
+<p>Our Sun is already 109 times wider than Earth. Let's make it twice as wide, but keep it just as hot and just as heavy. What's your guess: how much more light would we get?</p>
+<div class="big">2 × 2 = 4 times more light</div>
+<p>That's because the Sun would be twice as wide <b>and</b> twice as tall in our sky. And it would have so much room inside that 8 Suns of today would fit!</p>
+<p><b>What would happen to Earth?</b> It would get much too hot. The oceans would boil away and fill the air with steam. But Earth would stay on its path, because the Sun would pull just as hard as before.</p>
+<p><b>Could we save Earth?</b> Yes, if we moved it twice as far away, a bit farther than Mars. Then it would get the same light as today, and the Sun would even look the same size as now! But one year would last almost 3 of our years.</p>
+<p><b>What would we miss?</b> Total eclipses! Today the Moon can just cover the Sun. It could never cover the big one, so there would always be a bright ring left. And a sunset would take twice as long.</p>
+<p><b>What if the Sun was twice as heavy?</b> Then it would be a different star: white, much hotter, and about 25 times brighter. It would burn its fuel so fast that it would last less than 1 billion years. Our Sun lasts about 10 billion!</p>
+<p class="wow">You can see a star like that! <b>Sirius</b>, the brightest star in the night sky, is twice as heavy as the Sun. And our Sun really will grow, but only in about 5 billion years, when it becomes a red giant. Never look at the Sun without special glasses!</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.washington.edu/news/2013/07/29/super-heating-runaway-greenhouse-more-easily-triggered-than-thought/">University of Washington, when oceans boil away</a> · <a href="https://www.planetary.org/articles/what-is-an-annular-solar-eclipse">Planetary Society, eclipses with a ring</a> · <a href="https://en.wikipedia.org/wiki/Sirius">Wikipedia, Sirius</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// The Sun twice as wide: it grows (until XSSKY), an eclipse today and then (until XSMOVE), Earth moves away (until XSHEAVY), and a Sun that is twice as heavy instead
+const XSSKY=.28,XSMOVE=.5,XSHEAVY=.78,XSFAR=190; // XSFAR: how far Earth is today on the map
+$('xs').innerHTML=sky(13301)+`<defs><clipPath id="xsk"><rect width="600" height="360"/></clipPath><clipPath id="xsa"><rect width="298" height="360"/></clipPath><clipPath id="xsc"><rect x="302" width="298" height="360"/></clipPath>${glow('xsh',[.35,'#fff',.85],[1,'#cfe4ff',0])}</defs><g id="xsg"></g>`;
+const xsSun=(x,y,r,sec,c='#ffd98a')=>`<circle cx="${x}" cy="${y}" r="${(r*1.13+4+2*Math.sin(sec*2)).toFixed(1)}" fill="#ff7a59" opacity=".32"/><circle cx="${x}" cy="${y}" r="${r.toFixed(1)}" fill="${c}"/>`;
+const xsGrow=(t,sec)=>{
+  const u=ease(clamp((t-.05)/.15)),x=150,y=156,r=mix(56,112,u),n=Math.round(mix(1,4,u)),ex=500;
+  const rays=Array.from({length:n},(_,i)=>{const w=(i-(n-1)/2)*18;return`M${(x+Math.sqrt(r*r-w*w)+18).toFixed(1)} ${(y+w).toFixed(1)}H${ex-38}`}).join('');
+  return`${xsSun(x,y,r,sec)}${u>0?`<circle cx="${x}" cy="${y}" r="56" fill="none" stroke="#8c3d3a" stroke-width="2.5" stroke-dasharray="5 7" opacity="${u.toFixed(2)}"/>`:''}<path d="${rays}" stroke="#ffd98a" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 10" stroke-dashoffset="${(-sec*44%24).toFixed(1)}"/>${planet(2,ex,y,26,sec)}<text x="${ex}" y="${y+58}" text-anchor="middle">Earth</text>
+  <text x="24" y="342">${u<=0?'The Sun today':u<1?'It grows…':'Twice as wide'}</text><text x="576" y="342" text-anchor="end">${n<2?'Light like today':`${n} times more light`}</text>`;
+};
+const xsEclipse=(t,sec)=>{
+  const u=clamp((t-XSSKY-.02)/(XSMOVE-XSSKY-.08)),off=(1-ease(clamp(u*1.5)))*120,G=276,cover=clamp(1-off/62),y=128;
+  const half=(X,r,dark,id)=>{const k=dark*cover;return`<g clip-path="url(#${id})"><rect x="${X-150}" width="300" height="360" fill="${tint([124,196,222],[34,28,66],k)}"/>${r<40&&cover>=1?`<circle cx="${X}" cy="${y}" r="${(56+3*Math.sin(sec*2)).toFixed(1)}" fill="#fff" opacity=".35"/>`:''}${xsSun(X,y,r,sec)}<circle cx="${(X-off).toFixed(1)}" cy="${(y-off*.25).toFixed(1)}" r="35" fill="${tint([104,160,186],[24,14,36],clamp(cover*1.6))}"/>
+  <path d="M${X-150} ${G}Q${X-60} ${G-16} ${X} ${G-2}T${X+150} ${G-4}V360H${X-150}Z" fill="${tint([112,186,112],[40,58,72],k)}"/>${kid(X,G+22,1.1,r<40?'#ff7a59':'#6fd0c8')}<path d="M${X-9} ${G-23}h7v5h-7ZM${X+2} ${G-23}h7v5h-7Z" fill="#110610"/></g>`};
+  return`${half(150,34,1,'xsa')}${half(450,68,.25,'xsc')}<path d="M300 0V360" stroke="#110610" stroke-width="5"/><g text-anchor="middle" stroke="#110610" stroke-width="6" paint-order="stroke"><text x="150" y="38">The Sun today</text><text x="450" y="38">The big Sun</text><text x="150" y="342">${cover<1?'Here comes the Moon':'All covered!'}</text><text x="450" y="342">${cover<1?'Here comes the Moon':'A ring is left'}</text></g>`;
+};
+const xsMove=(t,sec)=>{
+  const hot0=ease(clamp((t-XSMOVE-.02)/.06)),go=ease(clamp((t-XSMOVE-.12)/.1)),hot=hot0*(1-ease(clamp((go-.4)/.6))),x=64,y=150,ex=x+XSFAR*(1+go),q=.42,mx=x+XSFAR*1.52*Math.cos(q),my=y+XSFAR*1.52*Math.sin(q);
+  const ring=(d,c,o=.55)=>`<circle cx="${x}" cy="${y}" r="${d.toFixed(1)}" fill="none" stroke="${c}" stroke-width="2.5" stroke-dasharray="4 7" opacity="${o}"/>`,years=(1+go)**1.5;
+  return`<g clip-path="url(#xsk)">${ring(XSFAR,'#6fd0c8')}${ring(XSFAR*1.52,'#ff9a6a')}${go>0?ring(XSFAR*2,'#6fd0c8',(.55*go).toFixed(2)):''}${xsSun(x,y,60,sec)}${planet(3,mx,my,12,sec)}<text x="${(mx+20).toFixed(1)}" y="${(my+8).toFixed(1)}">Mars</text>
+  <circle cx="${ex.toFixed(1)}" cy="${y}" r="24" fill="${tint([47,143,176],[190,104,74],hot)}"/><path d="${onGlobe(LANDS,{x:ex,y,r:24,spin:sec*.5,nod:.3})}" fill="${tint([105,179,107],[142,70,52],hot)}"/>${hot>0?Array.from({length:9},(_,i)=>{const f=(sec*.5+i/9)%1;return`<circle cx="${(ex+(i-4)*6+5*Math.sin(f*6+i)).toFixed(1)}" cy="${(y-16-f*42).toFixed(1)}" r="${(4+7*f).toFixed(1)}" fill="#fff" opacity="${(hot*.75*(1-f)).toFixed(2)}"/>`}).join(''):''}
+  <text x="${Math.min(540,ex).toFixed(1)}" y="${y+54}" text-anchor="middle">Earth</text></g><text x="24" y="342">${go<=0?'Too hot!':go<1?'Quick, move away!':'Just right again'}</text><text x="576" y="342" text-anchor="end">1 trip = ${years<1.05?'1 year':years>2.8?'almost 3 years':`${years.toFixed(1)} years`}</text>`;
+};
+const xsHeavy=(t,sec)=>{
+  const u=clamp((t-XSHEAVY-.05)/.14),y=132,out=clamp((u-.09)/.06),r=mix(62,82,ease(clamp((u-.08)/.05)))*(1-.94*ease(out)),bar=(x,left,c)=>`<rect x="${x-90}" y="238" width="180" height="20" rx="10" fill="#3a1730" stroke="#ffeee2" stroke-width="2.5"/>${left>.01?`<rect x="${x-86}" y="242" width="${(172*left).toFixed(1)}" height="12" rx="6" fill="${c}"/>`:''}`;
+  const age=u*9; // billions of years
+  return`${xsSun(150,y,36,sec)}${out<1?`<circle cx="450" cy="${y}" r="${(r*1.5).toFixed(1)}" fill="url(#xsh)" opacity="${(1-out).toFixed(2)}"/>`:''}<circle cx="450" cy="${y}" r="${r.toFixed(1)}" fill="${out>=1?'#ecf6ff':tint([226,238,255],[232,96,64],ease(clamp((u-.07)/.05)))}"/>
+  <text x="150" y="34" text-anchor="middle">Our Sun</text><text x="450" y="34" text-anchor="middle">Twice as heavy</text>${bar(150,1-u*.9,'#ffd98a')}${bar(450,1-clamp(age/.9),'#bfe0ff')}<text x="150" y="288" text-anchor="middle">Slow and steady</text><text x="450" y="288" text-anchor="middle">${age<.9?'Burning fast!':'Burned out!'}</text>
+  <text x="24" y="342">${age<=0?'How long do they last?':age<1?'Both are still young':`${Math.round(age)} billion year${Math.round(age)>1?'s':''} old`}</text>`;
+};
+const drawXS=(t=$('xsr').value/100,sec=0)=>{
+  $('xsg').innerHTML=inTurn(t,[0,()=>xsGrow(t,sec)],[XSSKY,()=>xsEclipse(t,sec)],[XSMOVE,()=>xsMove(t,sec)],[XSHEAVY,()=>xsHeavy(t,sec)]);
+  tell('xso',t<.05?'This is our Sun today. (Earth is drawn much too big.)':t<.2?'The Sun grows. More and more light hits Earth.':t<XSSKY?'Twice as wide means 4 times more light! The dashed ring shows the old Sun.':t<XSSKY+.12?'The Moon moves in front of the Sun. On the left is today, on the right the big Sun.':t<XSMOVE?'Our Moon can cover today\'s Sun. The big Sun leaves a bright ring! (Always wear special glasses.)'
+    :t<XSMOVE+.12?'4 times more light is too hot. The oceans turn into steam.':t<XSHEAVY?'Twice as far away, a bit farther than Mars, Earth is blue and green again.':t<XSHEAVY+.05?'What if the Sun was twice as heavy? Then it would be a hot white star, like Sirius.':'The heavy Sun burns its fuel much faster. It is long gone while our Sun still shines.');
+};
+player('xs',[[0,0],[3,.05],[8,.2],[10.5,XSSKY],[17,XSMOVE-.06],[20,XSMOVE],[23.5,XSMOVE+.1],[27.5,XSMOVE+.22],[30.5,XSHEAVY],[33.5,XSHEAVY+.05],[37,XSHEAVY+.08],[42,.97],[43.5,1],[44.5,1]],drawXS);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when all planets are the same size? · What Happens When… Space</title>
+<meta name="description" content="Today they are very different. About 1,300 Earths would fit inside Jupiter! Let's make every planet as big as Earth, but keep the stuff it is made of.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../planets.html">Planets</a></nav>
+<main>
+<section class="band q" id="same-size-planets"><div class="in">
+<div class="pic"><svg id="sz" viewBox="0 0 600 360" role="img" aria-label="The eight planets stand in a row at their real sizes, then all of them become as big as Earth. Columns show how heavy they are now: Earth is the heaviest and gets a crown, and Saturn is the lightest. In the night sky Jupiter and Saturn become faint, while Mars and Mercury get brighter. At the end small Jupiter and Saturn slowly lose their gas."></svg>
+<div class="ctl"><div class="row"><label for="szr">Drag to make them all the same size</label><button id="szb" type="button">Play</button></div><input id="szr" type="range" min="0" max="100" step="0.1" value="0"><output for="szr" id="szo"></output></div></div>
+<div><h1>What happens when all planets are the same size?</h1>
+<p>Today they are very different. About 1,300 Earths would fit inside Jupiter! Let's make every planet as big as Earth, but keep the stuff it is made of. What's your guess: which one would be the heaviest?</p>
+<div class="big">The winner is… Earth!</div>
+<p>Earth is made of rock and metal, packed more tightly than any other planet. Jupiter and Saturn are mostly light gas. So a small Saturn would be 8 times lighter than Earth! Saturn's stuff is even lighter than water.</p>
+<p><b>Where would you weigh the most?</b> On Earth too. If you weigh 25 kg here, a scale would show about 24 kg on Venus, 18 kg on Mars and only 3 kg on Saturn. But there is no ground to stand on there!</p>
+<p><b>Would the sky look different?</b> Yes! Jupiter would be about 120 times dimmer, just an ordinary little star. You would need very dark skies to find Saturn. But Mars would shine 3 or 4 times brighter, and Mercury almost 7 times. That's our calculation.</p>
+<p><b>Could a small Jupiter stay like that?</b> Our guess is no. Its gravity would be too weak to hold its light gas forever. The gas would slowly fly away into space.</p>
+<p><b>What if all were as big as Jupiter?</b> Then a giant rocky Earth would have 11 times stronger gravity. A 25 kg kid would feel as heavy as 280 kg!</p>
+<p class="wow">Planets of almost the same size are real! Around a small red star called <b>TRAPPIST-1</b>, about 40 light-years away, there are seven planets, and all of them are roughly as big as Earth. They are even made of similar stuff.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet//planet_table_ratio.html">NASA, all planets next to Earth in numbers</a> · <a href="https://www.jpl.nasa.gov/news/the-7-rocky-trappist-1-planets-may-be-made-of-similar-stuff/">NASA, the seven planets of TRAPPIST-1</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Shared by the four questions about planets below: every planet by its number, from Mercury (0) to Neptune (7). r is the size of the ball without rings
+const PLANETS=['Mercury','Venus','Earth','Mars','Jupiter','Saturn','Uranus','Neptune'];
+// All planets as big as Earth: from true sizes to one size (until SZHEAVY), how heavy they are (until SZSKY), the night sky (until SZGAS), and the gas that gets away
+const SZHEAVY=.32,SZSKY=.58,SZGAS=.8;
+const SZTRUE=[[14,2.5],[30,6.2],[50,6.5],[67,3.5],[152,72.9],[309,61.4],[426,26.1],[490,25.2]]; // place in the row and size, to scale with each other
+const SZLOAD=[.985,.951,1,.714,.241,.125,.23,.297]; // how heavy an Earth-size ball of each planet's stuff is, next to Earth
+$('sz').innerHTML=sky(11301)+`<defs>${EDGES}<clipPath id="szk"><rect width="600" height="360"/></clipPath></defs><g id="szg"></g>`;
+const szRow=(t,sec)=>{
+  const u=ease(clamp((t-.06)/.16)),name=clamp((t-.21)/.03);
+  return`<g clip-path="url(#szk)">${SZTRUE.map(([x,r],n)=>{const X=mix(x,84+144*(n%4),u),Y=mix(164,n<4?72:216,u);return`${planet(n,X,Y,mix(r,34,u),sec,mix(-72,-14,u))}<text x="${X.toFixed(1)}" y="${(Y+62).toFixed(1)}" text-anchor="middle" opacity="${name.toFixed(2)}">${PLANETS[n]}</text>`}).join('')}</g>
+  <text x="24" y="342">${u<=0?'True sizes today':u<1?'Shrink! Grow!':'All as big as Earth'}</text>`;
+};
+const szScale=(t,sec)=>{
+  const u=ease(clamp((t-SZHEAVY-.04)/.12)),win=ease(clamp((t-SZHEAVY-.17)/.03)),B=282;
+  return`<path d="M20 ${B}H580" stroke="#e0bfc0" stroke-width="4" stroke-linecap="round"/>${SZLOAD.map((k,n)=>{const x=55+70*n,h=4+150*k*u,y=B-h-22;return`<rect x="${x-17}" y="${(B-h).toFixed(1)}" width="34" height="${h.toFixed(1)}" rx="5" fill="${n===2?'#ff7a59':'#6fd0c8'}"/>${planet(n,x,y,n===5?17:22,sec)}${n===2&&win?`<g opacity="${win.toFixed(2)}">${crown(x,y-20-10*(1-win),1)}</g>`:''}`}).join('')}
+  <text x="195" y="40" text-anchor="middle" opacity="${win.toFixed(2)}" style="fill:#ffd98a">Earth is the heaviest!</text><text x="405" y="${B+28}" text-anchor="middle" opacity="${win.toFixed(2)}">8× lighter</text><text x="24" y="342">How heavy are they now?</text>`;
+};
+const szNight=(t,sec)=>{
+  const u=ease(clamp((t-SZSKY-.05)/.09)),dot=(x,y,a,b,s,c,up)=>{const r=mix(a,b,u);return`${r>3?glint(x,y,r*(2.1+.2*Math.sin(sec*4+x)),.8,c):''}<circle cx="${x}" cy="${y}" r="${r.toFixed(1)}" fill="${c}"/><text x="${x}" y="${y+44}" text-anchor="middle">${s}</text><path d="M${x+62} ${y+(up?46:26)}v${up?-18:18}m-7 ${up?9:-9}l7 ${up?-9:9} 7 ${up?9:-9}" fill="none" stroke="${up?'#ffd98a':'#8fc4ff'}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="${u.toFixed(2)}"/>`};
+  return`<g clip-path="url(#szk)">${nightHill(60)}${dot(120,60,7,1.5,'Jupiter','#ffe9c9')}${dot(262,120,4.2,.8,'Saturn','#ffe0a8')}${dot(400,64,4.2,7.6,'Mars','#ff9a6a',1)}${dot(510,176,3.6,7.8,'Mercury','#f1e6e6',1)}</g><text x="576" y="342" text-anchor="end">${u<.5?'The sky today':'The new sky'}</text>`;
+};
+const szLeak=(t,sec)=>{
+  const u=ease(clamp((t-SZGAS-.03)/.14)),Y=166,puff=(x,c)=>`<g fill="${c}">${SZPUFF.map(p=>{const f=(p.p+sec*p.v)%1,d=40+f*82;return`<circle cx="${(x+d*Math.cos(p.a)).toFixed(1)}" cy="${(Y+d*Math.sin(p.a)).toFixed(1)}" r="${(p.r*(1-.4*f)).toFixed(1)}" opacity="${(.65*clamp(u*5)*Math.sin(Math.PI*f)).toFixed(2)}"/>`}).join('')}</g>`;
+  return`<g clip-path="url(#szk)">${puff(300,'#ffdcc0')}${puff(482,'#ffe0a8')}${planet(2,112,Y,58,sec)}${planet(4,300,Y,mix(58,30,u),sec)}${planet(5,482,Y,mix(54,25,u),sec)}</g><circle cx="112" cy="${Y}" r="66" fill="none" stroke="#9fdcf0" stroke-width="5" opacity=".45"/>
+  <text x="112" y="286" text-anchor="middle">Earth</text><text x="300" y="286" text-anchor="middle">Jupiter</text><text x="482" y="286" text-anchor="middle">Saturn</text><text x="24" y="342">Goodbye, gas!</text>`;
+};
+const drawSZ=(t=$('szr').value/100,sec=0)=>{
+  $('szg').innerHTML=inTurn(t,[0,()=>szRow(t,sec)],[SZHEAVY,()=>szScale(t,sec)],[SZSKY,()=>szNight(t,sec)],[SZGAS,()=>szLeak(t,sec)]);
+  tell('szo',t<.06?'These are the true sizes of the planets. Jupiter is 11 times wider than Earth.':t<.22?'The giants shrink, and the little ones grow.':t<SZHEAVY?'Now every planet is as big as Earth.':t<SZHEAVY+.17?'Same size, but not the same weight! Which one is the heaviest?':t<SZSKY?'Earth wins! It is packed the most tightly. Saturn is 8 times lighter.'
+    :t<SZSKY+.1?'Look up! Jupiter and Saturn are getting dim…':t<SZGAS?'…but Mars and Mercury shine brighter than before.':'Small Jupiter and small Saturn are too weak to hold their light gas. It slowly flies away. That\'s our guess!');
+};
+player('sz',[[0,0],[3.5,.06],[9,.22],[12,SZHEAVY],[13.5,SZHEAVY+.04],[18,SZHEAVY+.16],[22,SZSKY],[24,SZSKY+.05],[28.5,SZSKY+.15],[31.5,SZGAS],[33,SZGAS+.03],[39,1],[40,1]],drawSZ);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when a pulsar is born? · What Happens When… Space</title>
+<meta name="description" content="A pulsar is a tiny star that spins and blinks, like a lighthouse in space. But it starts out as part of a giant star, much heavier than our Sun.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../stars.html">Stars</a></nav>
+<main>
+<section class="band q" id="pulsar"><div class="in">
+<div class="pic"><svg id="pu" viewBox="0 0 600 360" role="img" aria-label="A giant red star with a glowing core. The core shrinks, the star explodes, and a tiny star as wide as a city stays behind. It spins faster and faster, and its two beams of light sweep around. Earth sees a blink each time a beam points at it."></svg>
+<div class="ctl"><div class="row"><label for="pur">Drag to make a pulsar</label><button id="pub" type="button">Play</button></div><input id="pur" type="range" min="0" max="100" step="0.1" value="0"><output for="pur" id="puo"></output></div></div>
+<div><h1>What happens when a pulsar is born?</h1>
+<p>A <b>pulsar</b> is a tiny star that spins and blinks, like a lighthouse in space. But it starts out as part of a giant star, much heavier than our Sun.</p>
+<p>One day the giant runs out of fuel. Its middle, called the <b>core</b>, can't hold itself up anymore, so it falls in. That takes less than one second! The rest of the star blows away in a huge explosion, a <b>supernova</b>.</p>
+<div class="big">From Earth-sized to city-sized</div>
+<p>That's how much the core shrinks. It is packed so tightly that a piece as big as a sugar cube would weigh as much as a mountain!</p>
+<p>Why does it spin so fast? Spinning things speed up when they get smaller. Try it on a spinning chair: hold your arms out, then pull them in.</p>
+<p>Two beams shoot out of the little star and sweep around as it spins. Each time a beam points at Earth, we catch a blink.</p>
+<p>We slowed our picture down. The pulsar in the Crab Nebula spins <b>30 times every second</b>! It was born in an explosion that people in China saw in the year 1054.</p>
+<p><b>Bonus:</b> a student named Jocelyn Bell found the first pulsar in 1967. Its blinks were so regular that it got a joke name: LGM, for "little green men"!</p>
+<p class="wow">Don't worry: our Sun is too small to explode like this. It will never become a pulsar.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://science.nasa.gov/universe/stories/quick-reads/neutron-stars-are-weird/">NASA, neutron stars</a> · <a href="https://imagine.gsfc.nasa.gov/science/objects/pulsars1.html">NASA, how pulsars blink</a> · <a href="https://pressbooks.online.ucf.edu/astronomybc/chapter/23-2-evolution-of-massive-stars-an-explosive-finish/">OpenStax Astronomy, how giant stars explode</a> · <a href="https://pressbooks.online.ucf.edu/astronomybc/chapter/23-4-pulsars-and-the-discovery-of-neutron-stars/">OpenStax Astronomy, why pulsars spin</a> · <a href="https://science.nasa.gov/missions/hubble/hubble-astronomers-unveil-crab-nebula-the-movie">NASA, the Crab pulsar</a> · <a href="https://www.space.com/38916-pulsar-discovery-little-green-men.html">Space.com, little green men</a> · <a href="https://www.nasa.gov/image-article/why-sun-wont-become-black-hole">NASA, the future of our Sun</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Pulsar: the slider runs through the giant star, its core falling in (FALL), the supernova (BOOM), zooming in on the tiny star, spinning up, and the beams
+const FALL=.3,BOOM=.38,PX=300,PY=158,PR=34; // PX, PY, PR: the pulsar after zooming in
+const LEAN=62*Math.PI/180; // angle between the spin axis, which points up, and the beams
+const PEX=PX+232*Math.sin(LEAN),PEY=PY+232*Math.cos(LEAN); // Earth sits right where the lower beam passes
+const FIZZ=Array.from({length:18},(_,i)=>{const a=rnd(i+10100)*6.283,o=88*Math.sqrt(rnd(i+10300));return{x:o*Math.cos(a),y:o*Math.sin(a),r:9+rnd(i+10500)*15,p:rnd(i+10700)*6.283}});
+const GUSTS=Array.from({length:30},(_,i)=>({a:i*2.4+rnd(i+11100),o:70+rnd(i+11300)*130,r:38+rnd(i+11500)*44,c:'rst'[i%3]}));
+const SPARKS=Array.from({length:120},(_,i)=>({a:rnd(i+12100)*6.283,o:60+rnd(i+12300)*230,r:1.2+rnd(i+12500)*3.2,c:['#ffc49a','#ff7a59','#6fd0c8','#ffeee2'][i%4]}));
+const SPOTS=[[.45,.3,8],[-.35,1.9,10],[.1,3.4,7],[-.6,4.6,6],[.62,5.3,7]]; // height, angle around the star, size
+$('pu').innerHTML=sky(1404)+`<defs>${glow('pus',[0,'#ffe0a8'],[.35,'#ffab6b'],[.8,'#ee6a48'],[1,'#c43d45'])}${glow('puh',[0,'#ff7a59',.6],[.6,'#ff7a59',.3],[1,'#ff7a59',0])}
+  ${glow('puf',[0,'#ffffff'],[.4,'#ffe0c0',.9],[1,'#ff7a59',0])}${glow('pun',[0,'#ffffff'],[.6,'#d5f6f2'],[1,'#7fcfd0'])}${glow('puw',[0,'#a8efe8',.8],[1,'#6fd0c8',0])}
+  ${glow('pur0',[0,'#ff7a59',.5],[1,'#ff7a59',0])}${glow('pus0',[0,'#9a5fc0',.55],[1,'#9a5fc0',0])}${glow('put0',[0,'#3f9c9b',.5],[1,'#3f9c9b',0])}
+  <linearGradient id="pul"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#b9f3ec" stop-opacity=".8"/><stop offset="1" stop-color="#6fd0c8" stop-opacity="0"/></linearGradient></defs><g id="pug"></g>`;
+// turn: how far the little star has spun, in radians. The slider ends with a beam pointing at Earth
+const drawPU=(t=$('pur').value/100,sec=0,turn=t*13*Math.PI)=>{
+  const fall=ease(clamp((t-FALL)/(BOOM-FALL))),boom=clamp((t-BOOM)/.2),out=1-(1-boom)**3,near=ease(clamp((t-.57)/.1)),lit=ease(clamp((t-.76)/.08));
+  let g='';
+  if(t<BOOM){
+    const R=mix(mix(104,120,ease(clamp(t/FALL))),102,fall)+1.5*Math.sin(sec*2),core=mix(30,5,fall);
+    g+=`<circle cx="${PX}" cy="${PY}" r="${(R*1.35).toFixed(1)}" fill="url(#puh)"/><g transform="translate(${PX} ${PY}) scale(${(R/100).toFixed(3)})"><circle r="100" fill="url(#pus)"/>
+    ${FIZZ.map((f,i)=>`<circle cx="${(f.x*.85+4*Math.sin(sec*.9+f.p)).toFixed(1)}" cy="${(f.y*.85+4*Math.cos(sec*.8+f.p)).toFixed(1)}" r="${f.r.toFixed(1)}" fill="${i%2?'#ffc07a':'#d64c46'}" opacity=".3"/>`).join('')}</g>
+    <circle cx="${PX}" cy="${PY}" r="${(core*1.9).toFixed(1)}" fill="url(#puf)"/><circle cx="${PX}" cy="${PY}" r="${core.toFixed(1)}" fill="#fffaf0" stroke="#c43d45" stroke-width="3"/>`;
+    if(fall>0)g+=`<g fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="${(4*fall*(1-fall)).toFixed(2)}">${[45,135,225,315].map(a=>`<path transform="translate(${PX} ${PY}) rotate(${a}) translate(${mix(72,44,fall).toFixed(1)})" d="M22 0H0M9-8L0 0L9 8"/>`).join('')}</g>`;
+    else g+=`<path d="M${PX+34} ${PY-12}L444 96" stroke="#ffeee2" stroke-width="3"/><text x="450" y="98">core</text>`;
+    if(t<.1)g+='<text x="24" y="42">Giant star</text>';
+  }else{
+    // The outside of the star flies away. Zooming in on the middle pushes the cloud farther out and dims it
+    const wide=out*(1+near*.55),dim=1-near*.5;
+    g+=`<g opacity="${dim.toFixed(2)}">${GUSTS.map(p=>{const o=p.o*wide,a=p.a+sec*.01;return`<circle cx="${(PX+o*1.2*Math.cos(a)).toFixed(1)}" cy="${(PY+o*.85*Math.sin(a)).toFixed(1)}" r="${(p.r*(.5+.6*wide)).toFixed(1)}" fill="url(#pu${p.c}0)"/>`}).join('')}
+    ${SPARKS.map(p=>`<circle cx="${(PX+p.o*wide*1.2*Math.cos(p.a)).toFixed(1)}" cy="${(PY+p.o*wide*.85*Math.sin(p.a)).toFixed(1)}" r="${p.r.toFixed(1)}" fill="${p.c}" opacity=".85"/>`).join('')}</g>`;
+    // A beam points left or right, toward us or away: its length on the picture and its place in front of or behind the star follow
+    const beam=(a,up)=>{
+      const x=Math.sin(LEAN)*Math.cos(a),y=up*Math.cos(LEAN);
+      return`<path transform="translate(${PX} ${PY}) rotate(${(Math.atan2(y,x)*57.296).toFixed(1)}) scale(${Math.hypot(x,y).toFixed(3)} 1)" d="M0-5L430-50Q450 0 430 50L0 5Z" fill="url(#pul)" opacity="${(lit*.9).toFixed(2)}"/>`;
+    };
+    const r=mix(4,PR,near),upper=beam(turn,-1),lower=beam(turn+Math.PI,1),upFront=Math.sin(turn)>0;
+    if(lit>0)g+=upFront?lower:upper;
+    g+=`<circle cx="${PX}" cy="${PY}" r="${(r*2.1).toFixed(1)}" fill="url(#puw)"/><g id="pus1" transform="translate(${PX} ${PY}) scale(${(r/34).toFixed(3)})"><circle r="34" fill="url(#pun)"/>
+    ${SPOTS.map(([h,a,s])=>{const w=Math.sqrt(1-h*h),z=Math.sin(a+turn);return z>0?`<ellipse cx="${(30*w*Math.cos(a+turn)).toFixed(1)}" cy="${(h*30).toFixed(1)}" rx="${(s*(.25+.6*z)).toFixed(1)}" ry="${(s*.7).toFixed(1)}" fill="#3f9c9b" opacity="${(z*.7).toFixed(2)}"/>`:''}).join('')}</g>`;
+    if(lit>0)g+=upFront?upper:lower;
+    if(boom<1)g+=`<circle cx="${PX}" cy="${PY}" r="${(100+230*out).toFixed(1)}" fill="url(#puf)" opacity="${((1-boom)**1.6).toFixed(2)}"/>`;
+    const town=near*(1-ease(clamp((t-.73)/.04)));
+    if(town>0)g+=`<g opacity="${town.toFixed(2)}"><path transform="translate(116 ${PY+PR})" d="M0 0V-20H9V-34H19V-14H25V-46H29V-56H32V-46H37V-24H44V-38H54V-18H60V-28H68V0Z" fill="#ffc49a"/><path d="M116 ${PY+PR+9}H184M${PX-PR} ${PY+PR+9}H${PX+PR}" stroke="#ffeee2" stroke-width="4" stroke-linecap="round"/><text x="150" y="${PY+PR+38}" text-anchor="middle">City</text></g>`;
+    if(lit>0){
+      const blink=ease(clamp((-Math.cos(turn)-.8)/.18))*lit;
+      g+=`<g opacity="${lit.toFixed(2)}"><circle cx="${PEX}" cy="${PEY}" r="${(24+16*blink).toFixed(1)}" fill="#ffeee2" opacity="${(.15+.5*blink).toFixed(2)}"/><circle cx="${PEX}" cy="${PEY}" r="18" fill="#2f8fb0"/><path transform="translate(${PEX} ${PEY})" d="M-13-9q8-7 14-2 2 6-4 8-4 5-8 4-3-4-2-10ZM2 3q8-2 11 4-2 7-8 9-5-5-3-13Z" fill="#69b36b"/><text x="${PEX}" y="${PEY+50}" text-anchor="middle">Earth</text></g>
+      <text x="${PEX}" y="${PEY-46}" text-anchor="middle" opacity="${blink.toFixed(2)}">Blink!</text>`;
+    }
+  }
+  g+=`<text x="24" y="336">${t<FALL?'It runs out of fuel':t<BOOM?'The core falls in!':t<.57?'Supernova!':t<.67?'A tiny star is left':lit<.5?'It spins faster and faster':'A pulsar!'}</text>`;
+  $('pug').innerHTML=g;
+  const msg=t<FALL?'A giant star burns its fuel in the core, until there is none left.':t<BOOM?'The core falls in and gets squashed, in less than one second.':t<.57?'Boom! The outside of the star flies away into space.':t<.67?'Let\'s zoom in. The squashed core is only as wide as a city!':lit<.5?'It got much smaller, so now it spins much faster.':'Two beams sweep around. Each time one points at Earth, we catch a blink!';
+  if($('puo').textContent!==msg)$('puo').textContent=msg;
+};
+// One loop as [seconds, slider position]
+const PMOVE=[[0,0],[1,0],[4.5,FALL],[6.5,BOOM],[10.5,.57],[13.5,.67],[16.5,.76],[18.5,.84],[28,1]];
+const puAt=s=>{const i=Math.max(1,PMOVE.findIndex(m=>m[0]>s)),[a,p]=PMOVE[i-1],[e,q]=PMOVE[i];return mix(p,q,(s-a)/(e-a))};
+const puSpeed=t=>mix(.5,4.2,ease(clamp((t-.65)/.13))); // radians a second: slow enough that the blinks are gentle on the eyes
+let puClock=0,puTurn=0,puLast=0,puFrame=0,puWanted=wanted;
+const puTick=now=>{
+  const dt=Math.min(.1,(now-puLast)/1000);puClock=(puClock+dt)%28;puLast=now;
+  const t=puAt(puClock);puTurn+=dt*puSpeed(t);$('pur').value=t*100;drawPU(t,puClock,puTurn);
+  $('pug').setAttribute('opacity',clamp(Math.min(puClock/.6,(28-puClock)/.6)));
+  puFrame=requestAnimationFrame(puTick);
+};
+const puPlay=on=>{
+  cancelAnimationFrame(puFrame);puFrame=0;
+  if(on){puLast=performance.now();puFrame=requestAnimationFrame(puTick)}
+  $('pub').textContent=on?'Pause':'Play';
+};
+$('pub').addEventListener('click',()=>{puWanted=!puFrame;puPlay(puWanted)});
+$('pur').addEventListener('input',()=>{
+  puWanted=false;puPlay(false);$('pug').setAttribute('opacity',1);
+  const t=$('pur').value/100;
+  puClock=0;while(puClock<27&&puAt(puClock)<t)puClock+=.05; // Play carries on from here
+  puTurn=t*13*Math.PI;drawPU(t,puClock,puTurn);
+});
+drawPU();
+new IntersectionObserver(([e])=>{if(puWanted)puPlay(e.isIntersecting)},{threshold:.35}).observe($('pu'));
+}
+</script>
+</body>
+</html>

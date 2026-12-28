@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Earth has rings like Saturn? · What Happens When… Space</title>
+<meta name="description" content="Let's give Earth rings that are as big for Earth as Saturn's are for Saturn. They would start about 1,500 km above our heads and end about 8,000 km up.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../earth.html">Earth</a></nav>
+<main>
+<section class="band q" id="earth-rings"><div class="in">
+<div class="pic"><svg id="rg" viewBox="0 0 600 360" role="img" aria-label="Rocks and dust spread into flat rings around Earth. Then we stand on the ground: by day the rings are a pale arch in the blue sky, at night they shine brightly with a dark gap where Earth's shadow falls. At the equator the arch becomes a thin line going straight up."></svg>
+<div class="ctl"><div class="row"><label for="rgr">Drag to give Earth rings</label><button id="rgb" type="button">Play</button></div><input id="rgr" type="range" min="0" max="100" step="0.1" value="0"><output for="rgr" id="rgo"></output></div></div>
+<div><h1>What happens when Earth has rings like Saturn?</h1>
+<p>Let's give Earth rings that are as big for Earth as Saturn's are for Saturn. They would start about 1,500 km above our heads and end about 8,000 km up.</p>
+<p><b>What would they look like from the ground?</b> That depends on where you live! In many places you would see a giant arch across the sky. At the equator you would look at the rings from the side, so they would be just a thin line. Near the poles you couldn't see them at all, because Earth itself would be in the way.</p>
+<div class="big">One sky, many rings</div>
+<p><b>Could we see them in the daytime?</b> Yes! They would look pale, like the Moon when you spot it in a blue sky. And they would always stay in the same place.</p>
+<p><b>Would nights change?</b> Yes! The rings are so high up that sunlight still reaches them after sunset. On summer nights they could light up the ground, and faint stars would be hard to see. Earth's shadow would make a dark gap in them.</p>
+<p>In winter the rings would block some of the sunlight, so winters might get colder.</p>
+<p>Saturn's rings are mostly ice. We are much closer to the Sun, so ice would slowly disappear here. Our rings would have to be made of rock, and rock doesn't shine as brightly as ice.</p>
+<p class="wow">Maybe it really happened! Some scientists think Earth had a ring 466 million years ago, after an asteroid came too close and broke apart. Their clue: old craters that all formed near the equator. It's an idea, not a sure thing yet.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.livescience.com/what-if-earth-had-rings.html">Live Science, Earth with rings</a> · <a href="https://www.discovermagazine.com/what-if-earth-really-did-have-rings-686">Discover, what our rings would be made of</a> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html">NASA, Saturn's rings in numbers</a> · <a href="https://www.monash.edu/science/news-events/news/2024/earth-may-have-had-a-ring-system-466-million-years-ago">Monash University, a ring around the old Earth</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Earth's rings: first seen from space, then from the ground. They are as big for Earth as Saturn's are for Saturn, and the view is worked out from that
+const RINGDUST=Array.from({length:260},(_,i)=>{const b=BANDS[i%3];return{o:mix(b[0],b[1],rnd(i+19100)),a:rnd(i+19300)*6.283,r:1+rnd(i+19500)*2.2,w:rnd(i+19700)*2-1}});
+const RHOUR=[[.24,13],[.44,18],[.56,21.5],[.76,26.5],[.86,31],[1,33]]; // slider position, time of day
+$('rg').innerHTML=sky(3001)+`<defs><clipPath id="rgk"><rect width="600" height="360"/></clipPath><radialGradient id="rgd"><stop offset="0" stop-color="#ff9a6a"/><stop offset="1" stop-color="#ff9a6a" stop-opacity="0"/></radialGradient></defs><g id="rgg"></g>`;
+const ringSpace=(t,sec)=>{
+  const form=ease(clamp((t-.03)/.14)),x=300,y=170,r=72,F=.3;
+  const half=f=>`<g transform="translate(${x} ${y}) scale(1 ${F})" opacity="${form.toFixed(2)}">${BANDS.map(([a,b,c])=>`<path d="M${-b*r} 0A${b*r} ${b*r} 0 0 ${f} ${b*r} 0L${a*r} 0A${a*r} ${a*r} 0 0 ${1-f} ${-a*r} 0Z" fill="rgb(${c.join(' ')})"/>`).join('')}</g>`;
+  const dust=front=>`<g fill="#ffeee2" opacity="${(clamp(t/.03)*(1-form*.75)).toFixed(2)}">${RINGDUST.map(p=>{
+    const a=p.a+sec*1.1/p.o**1.5;if(Math.sin(a)>0!==front)return'';
+    return`<circle cx="${(x+p.o*r*Math.cos(a)).toFixed(1)}" cy="${(y+p.o*r*F*Math.sin(a)+p.w*34*(1-form)).toFixed(1)}" r="${p.r.toFixed(1)}"/>`}).join('')}</g>`;
+  return`<g transform="rotate(-14 ${x} ${y})">${half(1)}${dust(false)}<circle cx="${x}" cy="${y}" r="${r}" fill="#2f8fb0"/>${landOn({x,y,r,spin:sec*.25,nod:.3})}
+  ${half(0)}${dust(true)}</g>`;
+};
+const ringGround=t=>{
+  const i=Math.max(1,RHOUR.findIndex(h=>h[0]>=t)),[p,a]=RHOUR[i-1],[q,b]=RHOUR[i],hour=mix(a,b,clamp((t-p)/(q-p)));
+  // We stand at 25 degrees north and look south. At the end we walk to the equator and look west
+  const walk=ease(clamp((t-.84)/.13)),lat=mix(25,0,walk)*DEG,face=mix(0,90,walk)*DEG,H=(hour-12)*15*DEG,tip=23*DEG;
+  const sun=[Math.cos(tip)*Math.cos(H),-Math.cos(tip)*Math.sin(H),Math.sin(tip)]; // toward the Sun: up from the equator, east, north
+  const view=(dx,dy,dz)=>{
+    const up=dx*Math.cos(lat)+dz*Math.sin(lat),south=dx*Math.sin(lat)-dz*Math.cos(lat),west=-dy,m=Math.hypot(dx,dy,dz);
+    const ahead=(south*Math.cos(face)+west*Math.sin(face))/m,k=260/Math.max(.08,1+ahead)/m;
+    return[300+k*(west*Math.cos(face)-south*Math.sin(face)),292-k*up,up/m,ahead];
+  };
+  const see=(r,o)=>view(r*Math.cos(o)-Math.cos(lat),r*Math.sin(o),-Math.sin(lat));
+  const s=view(...sun),day=ease(clamp((s[2]+.12)/.3)),dusk=clamp(1-Math.abs(s[2])/.28);
+  const rings=BANDS.map(([a,b,c])=>{
+    const top=Math.acos(clamp(1/(b*Math.cos(lat)))),low=a*Math.cos(lat)>1?Math.acos(1/(a*Math.cos(lat))):0;let lit='',dark='';
+    const n=120,at=k=>[-1+2*k/n,-1+2*(k+1)/n];
+    for(let k=0;k<n;k++){
+      const[u,v]=at(k),o=(u+v)/2*top,m=(a+b)/2,X=m*Math.cos(o),Y=m*Math.sin(o),along=X*sun[0]+Y*sun[1];
+      const spots=[see(b,u*top),see(b,v*top),see(a,v*low),see(a,u*low)];if(spots.some(p=>p[3]<-.6))continue; // behind our back
+      const pts=spots.map(p=>`${p[0].toFixed(1)} ${Math.max(-400,p[1]).toFixed(1)}`);
+      const d=`M${pts.join('L')}Z`;if(along<0&&m*m-along*along<1)dark+=d;else lit+=d;
+    }
+    const day1=tint([27,18,40],[126,190,216],day),color=tint(c,[240,246,250],day*.8);
+    return`<path d="${lit}" fill="${color}" stroke="${color}" stroke-width="${mix(.7,2.4,walk).toFixed(1)}" opacity="${mix(1,.62,day).toFixed(2)}"/><path d="${dark}" fill="${day1}" stroke="${day1}" stroke-width=".7" opacity=".9"/>`;
+  }).join('');
+  const land=(night,noon)=>tint(night,noon,day);
+  return`<g clip-path="url(#rgk)"><rect width="600" height="360" fill="${tint([24,14,36],[111,184,214],day)}" opacity="${mix(.55,1,Math.max(day,dusk)).toFixed(2)}"/>
+  <ellipse cx="${s[0].toFixed(1)}" cy="300" rx="430" ry="230" fill="url(#rgd)" opacity="${(dusk*.9).toFixed(2)}"/>${rings}
+  ${s[2]>-.1?`<circle cx="${s[0].toFixed(1)}" cy="${s[1].toFixed(1)}" r="30" fill="#ffd98a" opacity=".35"/><circle cx="${s[0].toFixed(1)}" cy="${s[1].toFixed(1)}" r="19" fill="#fff0c4"/>`:''}
+  <path d="M0 296Q90 262 190 288T400 284 600 292V360H0Z" fill="${land([62,60,84],[92,160,112])}"/><path d="M0 322Q160 296 330 318T600 308V360H0Z" fill="${land([48,44,70],[72,138,92])}"/>
+  <g fill="${land([30,24,46],[44,84,62])}"><path d="M92 318v-30h10v30ZM97 238l30 54H67Z"/><path d="M138 318v-20h8v20ZM142 262l22 40h-44Z"/></g>
+  <g fill="${land([255,205,130],[120,74,60])}"><path d="M470 312v-28h44v28Z"/></g><path d="M464 286l28-22 28 22Z" fill="${land([92,48,62],[200,92,72])}"/>
+  <g fill="${land([36,26,48],[58,40,60])}"><circle cx="300" cy="291" r="6.5"/><path d="M293 320v-15q0-7 7-7t7 7v15Z"/></g></g>`;
+};
+const drawRG=(t=$('rgr').value/100,sec=0)=>{
+  const land=ease(clamp((t-.2)/.05));
+  $('rgg').innerHTML=`${land<1?`<g opacity="${(1-land).toFixed(2)}">${ringSpace(t,sec)}</g>`:''}${land?`<g opacity="${land.toFixed(2)}">${ringGround(Math.max(.24,t))}</g>`:''}
+  <text x="24" y="${land>.5?32:342}">${land<.5?'From space':t<.42?'Day':t<.5?'Sunset':t<.8?'Night':t<.86?'Morning':t<.95?'Going south…':'At the equator'}</text>`;
+  tell('rgo',t<.03?'This is Earth today. It has no rings.':land<.5?'Rocks and dust spread out around Earth and make flat rings.':t<.42?'Now we stand on the ground. In the daytime the rings look pale, like the Moon in a blue sky.'
+    :t<.5?'The Sun goes down, but the rings are still in sunlight. They get brighter and brighter!':t<.8?'At night the rings shine. The dark gap is Earth\'s own shadow, and it slides along all night.':t<.95?'We travel to the equator. The arch gets higher and thinner…':'At the equator you look at the rings from the side. They are just a thin line, straight up!');
+};
+player('rg',[[0,0],[1.5,.03],[6,.2],[7.5,.25],[11,.4],[14,.55],[20,.78],[25,1],[28,1]],drawRG);
+}
+</script>
+</body>
+</html>

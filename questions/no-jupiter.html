@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Jupiter disappears? · What Happens When… Space</title>
+<meta name="description" content="Jupiter is the king of the planets. It is more than twice as heavy as all the other planets together! Poof, it's gone. What's your guess: would Earth fly away?">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../planets.html">Planets</a></nav>
+<main>
+<section class="band q" id="no-jupiter"><div class="in">
+<div class="pic"><svg id="jg" viewBox="0 0 600 360" role="img" aria-label="Planets circle the Sun, then Jupiter vanishes with a puff and the others keep going. Up close, Jupiter's four big moons fly away in straight lines. Two pictures side by side show that Jupiter throws some comets away but sends other space rocks toward Earth. At the end the brightest dot is missing from the night sky, and Saturn gets a crown."></svg>
+<div class="ctl"><div class="row"><label for="jgr">Drag to make Jupiter disappear</label><button id="jgb" type="button">Play</button></div><input id="jgr" type="range" min="0" max="100" step="0.1" value="0"><output for="jgr" id="jgo"></output></div></div>
+<div><h1>What happens when Jupiter disappears?</h1>
+<p>Jupiter is the king of the planets. It is more than twice as heavy as all the other planets together! Poof, it's gone. What's your guess: would Earth fly away?</p>
+<p><b>No!</b> The Sun holds the planets, not Jupiter. The Sun is about 1,000 times heavier than Jupiter. So Earth would stay on almost the same path, and we would feel nothing.</p>
+<p><b>But Jupiter's moons would get lost.</b> Jupiter has 101 known moons! Without Jupiter's gravity they would all fly off in straight lines. By our calculation, some would leave the Solar System forever, and others would start to circle the Sun, like tiny planets.</p>
+<div class="big">101 moons without a planet</div>
+<p><b>The Sun would stop wobbling so much.</b> Jupiter and the Sun circle a balance point just outside the Sun. Without Jupiter, the Sun would stay almost still.</p>
+<p><b>Would more comets hit Earth?</b> It's a mystery! Jupiter throws many comets away from us. But it also pushes some space rocks toward us. On computers, sometimes Jupiter protects Earth and sometimes it makes trouble.</p>
+<p><b>What would change slowly?</b> Jupiter and Venus tug on Earth's path and stretch it a little, again and again, every 405,000 years. That changes our weather over a very long time. Without Jupiter, the rhythm would be different.</p>
+<p class="wow">In 1994 people saw Jupiter catch a comet! It was called <b>Shoemaker-Levy 9</b>. It broke into pieces and crashed into Jupiter, and the biggest dark mark was about as wide as Earth. Don't worry: planets can't just vanish.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.space.com/astronomy/saturn/astronomers-keep-finding-new-moons-of-jupiter-and-saturn">Space.com, Jupiter's 101 moons</a> · <a href="https://www.sciencefocus.com/space/which-planet-if-it-disappeared-would-affect-earth-the-most/">BBC Science Focus, if a planet disappeared</a> · <a href="https://space.com/14919-jupiter-comet-impacts-earth.html">Space.com, does Jupiter protect Earth?</a> · <a href="https://science.nasa.gov/asset/hubble/comet-shoemaker-levy-9-impact-sites-on-jupiter/">NASA, the marks of the comet on Jupiter</a> · <a href="https://www.rutgers.edu/news/earths-orbital-changes-have-influenced-climate-life-forms-least-215-million-years">Rutgers, Jupiter and Venus stretch Earth's path</a> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html">NASA, Jupiter's big moons in numbers</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Jupiter vanishes: the map (until JGMOONS), its moons up close (until JGROCKS), with and without Jupiter (until JGNIGHT), and the night sky
+const JGPOOF=.09,JGMOONS=.27,JGROCKS=.52,JGNIGHT=.78,JGGONE=JGMOONS+.07;
+const JGMAP=[[36,4,2.6,.4],[52,6.5,1.7,2.4],[70,7,1.2,4.4],[90,5.5,.8,1.2],[240,19,0,3.75]]; // Mercury to Mars and Saturn: distance, size, speed, start. Saturn moves with the slider, so that it never runs into Jupiter
+const JGBELT=Array.from({length:150},(_,i)=>({d:112+22*rnd(i+72100),a:rnd(i+72300)*6.283,r:.9+1.1*rnd(i+72500)}));
+const JGCAMP=Array.from({length:56},(_,i)=>({d:162+14*rnd(i+72700),a:(i%2?1:-1)*(1.05+.5*(rnd(i+72900)-.5)),v:(rnd(i+73100)-.5)*1.6,r:1+1.1*rnd(i+73300)})); // the rocks that share Jupiter's path
+const JGFOUR=[['Io',84,17.3,'#ffe08a',9,1.2],['Europa',120,13.7,'#f3ece4',8,5.45],['Ganymede',166,10.9,'#b8a596',12,.62],['Callisto',222,8.2,'#8d7f86',11,3.6]]; // distance, speed in km each second, color, size, where it is when Jupiter vanishes
+$('jg').innerHTML=sky(11601)+`<defs>${EDGES}<clipPath id="jgk"><rect width="600" height="360"/></clipPath><clipPath id="jga"><rect width="298" height="296"/></clipPath><clipPath id="jgc"><rect x="302" width="298" height="296"/></clipPath></defs><g id="jgg"></g>`;
+const jgAbove=(t,sec)=>{
+  const X=300,Y=166,F=.58,k=clamp((t-JGPOOF)/.03),free=clamp((t-JGPOOF)/(JGMOONS-JGPOOF)),J=5.6+t*3.2,spot=(d,a)=>[X+d*Math.cos(a),Y+d*F*Math.sin(a)],[jx,jy]=spot(169,J);
+  const rocks=(list,c)=>`<g fill="${c}">${list.map(([d,a,r])=>{const[x,y]=spot(d,a);return`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/>`}).join('')}</g>`;
+  return`<g clip-path="url(#jgk)">${[...JGMAP.map(p=>p[0]),169].map(d=>`<ellipse cx="${X}" cy="${Y}" rx="${d}" ry="${(d*F).toFixed(1)}" fill="none" stroke="${d===169?'#ffc49a':'#6fd0c8'}" stroke-width="2" stroke-dasharray="3 7" opacity=".55"/>`).join('')}
+  ${rocks(JGBELT.map(p=>[p.d,p.a+sec*.4,p.r]),'#c9a48c')}${rocks(JGCAMP.map(p=>[p.d,J+p.a+p.v*free,p.r]),'#ffc49a')}
+  <circle cx="${X}" cy="${Y}" r="24" fill="#ff7a59" opacity=".3"/><circle cx="${X}" cy="${Y}" r="17" fill="#ffd98a"/>
+  ${JGMAP.map(([d,r,v,a],i)=>planet(i<4?i:5,...spot(d,i<4?a+sec*v*.5:a+t*1.2),r,sec)).join('')}${k<1?`<g opacity="${(1-k).toFixed(2)}">${planet(4,jx,jy,24,sec)}</g>`:`<circle cx="${jx.toFixed(1)}" cy="${jy.toFixed(1)}" r="24" fill="none" stroke="#ffc49a" stroke-width="2.5" stroke-dasharray="5 6"/>`}${jgPoof(jx,jy,28,clamp((t-JGPOOF)/.05))}</g>
+  <text x="24" y="342">${k<=0?'Here is Jupiter':'Poof! The others stay'}</text>`;
+};
+const jgMoons=(t,sec)=>{
+  const X=300,Y=164,F=.46,k=clamp((t-JGGONE)/.02),go=Math.max(0,t-JGGONE)*1500,w=t-JGGONE;
+  const moons=JGFOUR.map(([name,d,v,c,r,a])=>{
+    const q=a+(w<0?w*v*v*v*.018:0),along=go*v/17.3,x=X+d*Math.cos(q)-Math.sin(q)*along,y=Y+F*(d*Math.sin(q)+Math.cos(q)*along); // round and round at first, then straight on
+    const from=[X+d*Math.cos(a),Y+F*d*Math.sin(a)];
+    return[Math.sin(q),`${w>0?`<path d="M${from[0].toFixed(1)} ${from[1].toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}" stroke="${c}" stroke-width="3" stroke-dasharray="6 6" opacity=".7"/>`:''}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c}"/><text x="${x.toFixed(1)}" y="${(y-r-8).toFixed(1)}" text-anchor="middle" stroke="#110610" stroke-width="5" paint-order="stroke">${name}</text>`];
+  });
+  const side=front=>moons.filter(m=>m[0]>0===front).map(m=>m[1]).join('');
+  return`<g clip-path="url(#jgk)">${JGFOUR.map(m=>`<ellipse cx="${X}" cy="${Y}" rx="${m[1]}" ry="${(m[1]*F).toFixed(1)}" fill="none" stroke="#6fd0c8" stroke-width="2" stroke-dasharray="3 7" opacity="${(.6-.4*k).toFixed(2)}"/>`).join('')}${side(false)}${k<1?`<g opacity="${(1-k).toFixed(2)}">${planet(4,X,Y,46,sec)}</g>`:''}${jgPoof(X,Y,54,clamp((t-JGGONE)/.05))}${side(true)}</g>
+  <text x="24" y="342">${w<0?'Jupiter holds its moons':'Nobody holds them now!'}</text>`;
+};
+const jgRocks=(t,sec)=>{
+  const f=clamp((t-JGROCKS-.03)/(JGNIGHT-JGROCKS-.06)),lap=f*2%1,walk=pts=>{const p=Math.min(pts.length-1.001,lap*(pts.length-1)),i=Math.floor(p),k=p-i;return[mix(pts[i][0],pts[i+1][0],k),mix(pts[i][1],pts[i+1][1],k)]};
+  const curve=(a,b,c,d)=>Array.from({length:31},(_,i)=>{const u=i/30,v=1-u;return[0,1].map(j=>v*v*v*a[j]+3*v*v*u*b[j]+3*v*u*u*c[j]+u*u*u*d[j])});
+  const show=(pts,ice)=>{const[x,y]=walk(pts),[p,q]=pts[Math.max(0,Math.floor(lap*30)-3)],m=Math.hypot(x-p,y-q)||1;return`<path d="M${pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="${ice?'#8fc4ff':'#ffc49a'}" stroke-width="2.5" stroke-dasharray="5 7" opacity=".7"/>${ice?`<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${(x-(x-p)/m*34).toFixed(1)} ${(y-(y-q)/m*34).toFixed(1)}" stroke="#cfe6ff" stroke-width="7" stroke-linecap="round" opacity=".6"/>`:''}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="${ice?'#eaf5ff':'#c08a68'}"/>`};
+  const half=(X,jup)=>`<circle cx="${X}" cy="256" r="18" fill="#2f8fb0"/>${landOn({x:X,y:256,r:18,spin:sec*.4,nod:.25})}${jup?planet(4,X,128,36,sec):`<circle cx="${X}" cy="128" r="36" fill="none" stroke="#ffc49a" stroke-width="2.5" stroke-dasharray="5 6"/>`}
+  ${jup?show(curve([X-120,46],[X-50,150],[X-70,190],[X-150,170]),1)+show(curve([X+130,84],[X+40,40],[X+84,190],[X+22,250]),0):show(curve([X-120,46],[X-80,120],[X-40,190],[X-16,248]),1)+show(curve([X+130,84],[X+112,130],[X+108,180],[X+126,240]),0)}`;
+  return`<g clip-path="url(#jga)">${half(150,true)}</g><g clip-path="url(#jgc)">${half(450,false)}</g><path d="M300 16V292" stroke="#e0bfc0" stroke-width="2" stroke-dasharray="3 9" opacity=".6"/><text x="150" y="34" text-anchor="middle">With Jupiter</text><text x="450" y="34" text-anchor="middle">Without Jupiter</text>
+  <g text-anchor="middle"><text x="150" y="316" style="fill:#8fc4ff">Comet: goes away</text><text x="150" y="344" style="fill:#ffc49a">Rock: comes to us</text><text x="450" y="316" style="fill:#8fc4ff">Comet: comes to us</text><text x="450" y="344" style="fill:#ffc49a">Rock: stays away</text></g>`;
+};
+const jgNight=(t,sec)=>{
+  const k=ease(clamp((t-JGNIGHT-.05)/.04)),king=ease(clamp((t-JGNIGHT-.12)/.04));
+  return`<g clip-path="url(#jgk)">${nightHill()}<g opacity="${(1-k).toFixed(2)}">${glint(210,92,17+2*Math.sin(sec*4),1,'#ffe9c9')}<circle cx="210" cy="92" r="7" fill="#fff"/><text x="210" y="138" text-anchor="middle">Jupiter</text></g>
+  <g opacity="${k.toFixed(2)}"><circle cx="210" cy="92" r="18" fill="none" stroke="#ffc49a" stroke-width="3" stroke-dasharray="5 6"/><text x="210" y="138" text-anchor="middle">Where is it?</text></g>
+  <g opacity="${king.toFixed(2)}">${planet(5,448,150,44,sec)}${crown(438,108-14*(1-king),1.5)}<text x="448" y="244" text-anchor="middle">The new biggest: Saturn</text></g></g>`;
+};
+const drawJG=(t=$('jgr').value/100,sec=0)=>{
+  $('jgg').innerHTML=inTurn(t,[0,()=>jgAbove(t,sec)],[JGMOONS,()=>jgMoons(t,sec)],[JGROCKS,()=>jgRocks(t,sec)],[JGNIGHT,()=>jgNight(t,sec)]);
+  tell('jgo',t<JGPOOF?'Today Jupiter circles the Sun, and two groups of space rocks travel with it.':t<JGMOONS?'Jupiter is gone! Earth and the other planets keep going. Only the space rocks start to spread out.':t<JGGONE?'These are Jupiter\'s four biggest moons. Its gravity keeps them on their paths.':t<JGROCKS?'Without Jupiter, every moon flies straight on. The closest one, Io, is the fastest.'
+    :t<JGNIGHT?'Jupiter throws some comets away from us, but it also sends some rocks to us. So is it a friend? Scientists are still finding out!':t<JGNIGHT+.12?'One of the brightest dots in our night sky is missing.':'Now Saturn is the biggest planet. Hello, new king!');
+};
+player('jg',[[0,0],[4,JGPOOF],[6,JGPOOF+.05],[11,JGMOONS],[13.5,JGGONE],[21,JGROCKS],[22.5,JGROCKS+.03],[32.5,JGNIGHT],[34.5,JGNIGHT+.05],[38,JGNIGHT+.13],[42,1],[43,1]],drawJG);
+}
+</script>
+</body>
+</html>

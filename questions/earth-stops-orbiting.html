@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Earth stops orbiting the Sun? · What Happens When… Space</title>
+<meta name="description" content="This is not about Earth's spin. This time Earth stops on its way around the Sun! We do it very gently, and we stop the Moon too.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../earth.html">Earth</a></nav>
+<main>
+<section class="band q" id="earth-stops-orbiting"><div class="in">
+<div class="pic"><svg id="so" viewBox="0 0 600 360" role="img" aria-label="Earth stops on its path and falls straight toward the Sun, slowly at first, then faster. A counter shows the days. On the shore the Sun gets bigger, the sea steams, and two children eat ice cream in a cool room under the ground. Then rockets push Earth to the side, and it circles the Sun again."></svg>
+<div class="ctl"><div class="row"><label for="sor">Drag to stop Earth</label><button id="sob" type="button">Play</button></div><input id="sor" type="range" min="0" max="100" step="0.1" value="0"><output for="sor" id="soo"></output></div></div>
+<div><h1>What happens when Earth stops orbiting the Sun?</h1>
+<p>This is not about <a href="earth-stops-spinning.html">Earth's spin</a>. This time Earth stops on its way around the Sun! We do it very gently, and we stop the Moon too. What's your guess: would Earth just hang there?</p>
+<div class="big">30 km every second</div>
+<p>That's how fast Earth flies now. If we braked as hard as a race car, it would still take about 50 minutes to stop!</p>
+<p><b>What happens next?</b> The Sun pulls on Earth all the time. Without its speed, Earth would fall straight toward the Sun. It would start very slowly. After 41 days it would cross the path of Venus, and after about 65 days it would reach the Sun.</p>
+<p><b>What would we notice?</b> For the first few weeks, not much. The Sun would look a tiny bit bigger every day. After a month it would be about 50 °C on Earth, and later the seas would start to boil.</p>
+<p><b>Could we save Earth?</b> Yes, with a big push to the <b>side</b>! Here is the secret: Earth is falling toward the Sun right now, too. But it also flies sideways so fast that it always misses. Falling and missing, again and again, is called an <b>orbit</b>.</p>
+<p class="wow">Don't worry: space is empty, so nothing slows Earth down. It is really hard to fall into the Sun! A spacecraft needs 55 times more energy to go to the Sun than to go to Mars. The <b>Parker Solar Probe</b> flew past Venus seven times just to lose enough speed to get close to the Sun.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.universetoday.com/articles/earth-stopped-orbiting-sun">Universe Today, if Earth stopped orbiting the Sun</a> · <a href="https://www.nasa.gov/solar-system/its-surprisingly-hard-to-go-to-the-sun/">NASA, why it is hard to go to the Sun</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Earth stops on its way around the Sun: it falls (until SOSKY), the view from the shore (until SOPUSH), and a push to the side saves it
+const SOSTOP=.1,SOSKY=.45,SOPUSH=.75,SOR=140; // SOR: Earth's distance from the Sun on the picture. The paths are to scale
+// How far from the Sun Earth is, some days after it stopped. Today's distance is 1. It is half of a very thin oval, by Kepler's law
+const soFar=day=>{let a=0,b=Math.PI/2;for(let i=0;i<26;i++){const x=(a+b)/2;if(365.25/2/Math.PI*Math.SQRT1_2*(x+Math.sin(x)*Math.cos(x))<day)a=x;else b=x}return Math.cos(a)**2};
+const SOPUFF=Array.from({length:34},(_,i)=>({x:600*rnd(i+77100),p:rnd(i+77300),v:.16+.14*rnd(i+77500),r:8+14*rnd(i+77700)}));
+$('so').innerHTML=sky(13901)+`<defs>${EDGES}<clipPath id="sok"><rect width="600" height="360"/></clipPath>${glow('soh',[0,'#fff6dc',.95],[.35,'#ffd98a',.5],[1,'#ffb27a',0])}</defs><g id="sog"></g>`;
+const soMap=(sec,earthPath=.6)=>`${[[.387,'#b9a3ad'],[.723,'#e8c07a'],[1,'#6fd0c8']].map(([d,c])=>`<circle cx="300" cy="164" r="${(d*SOR).toFixed(1)}" fill="none" stroke="${c}" stroke-width="2.5" stroke-dasharray="4 7" opacity="${d===1?earthPath:.5}"/>`).join('')}<circle cx="300" cy="164" r="${(26+2*Math.sin(sec*2)).toFixed(1)}" fill="#ff7a59" opacity=".3"/><circle cx="300" cy="164" r="17" fill="#ffd98a"/>${planet(0,300+.387*SOR*Math.cos(sec*.9+2),164+.387*SOR*Math.sin(sec*.9+2),5,sec)}${planet(1,300+.723*SOR*Math.cos(sec*.35+3),164+.723*SOR*Math.sin(sec*.35+3),9,sec)}`;
+const soFall=(t,sec)=>{
+  const end=-.32,a=end+Math.min(0,t-SOSTOP)*34,day=57*clamp((t-SOSTOP-.05)/(SOSKY-SOSTOP-.08)),d=soFar(day),x=300+d*SOR*Math.cos(a),y=164+d*SOR*Math.sin(a),fell=t>=SOSTOP;
+  return`<g clip-path="url(#sok)">${soMap(sec)}${fell?`<path d="M${(300+SOR*Math.cos(end)).toFixed(1)} ${(164+SOR*Math.sin(end)).toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}" stroke="#ffeee2" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>`:`<path d="M0 0v28m-7-10 7 10 7-10" transform="translate(${(x-20*Math.sin(a)).toFixed(1)} ${(y+20*Math.cos(a)).toFixed(1)}) rotate(${(a*57.3).toFixed(0)})" fill="none" stroke="#ffd98a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`}${planet(2,x,y,13,sec)}
+  </g><text x="24" y="342">${!fell?'30 km every second!':day<=0?'Stop!':`Day ${Math.round(day)}`}</text><text x="576" y="342" text-anchor="end">${day<4?'':day<38?'Falling slowly…':day<54?'Past Venus’s path':'Past Mercury’s path'}</text>`;
+};
+const soSky=(t,sec)=>{
+  const k=clamp((t-SOSKY-.04)/(SOPUSH-SOSKY-.08)),day=52*k,d=soFar(day),r=24/d,hot=ease(clamp((k-.25)/.7)),cave=ease(clamp((k-.3)/.15)),G=168;
+  return`<g clip-path="url(#sok)"><rect width="600" height="360" fill="${tint([111,184,214],[255,214,160],hot)}"/><circle cx="150" cy="88" r="${(r*2.6).toFixed(1)}" fill="url(#soh)"/><circle cx="150" cy="88" r="${r.toFixed(1)}" fill="#fff3c8"/>${day>1?`<circle cx="150" cy="88" r="24" fill="none" stroke="#c98a3a" stroke-width="2.5" stroke-dasharray="4 5" opacity="${clamp(day/12).toFixed(2)}"/>`:''}
+  <path d="M0 ${G}${Array.from({length:31},(_,i)=>`L${i*20} ${(G+4*Math.sin(i*.9+sec*1.8)).toFixed(1)}`).join('')}V360H0Z" fill="#2f8fb0"/>${hot>0?SOPUFF.map(p=>{const f=(p.p+sec*p.v)%1;return`<circle cx="${(p.x+14*Math.sin(f*5+p.p*9)).toFixed(1)}" cy="${(G+34-150*f).toFixed(1)}" r="${(p.r*(.6+f)).toFixed(1)}" fill="#fff" opacity="${(hot*.6*Math.sin(Math.PI*f)).toFixed(2)}"/>`}).join(''):''}
+  <path d="M0 238Q120 214 260 226T440 206T600 196V360H0Z" fill="${tint([222,190,130],[214,160,104],hot)}"/>
+  <g opacity="${(1-cave).toFixed(2)}"><path d="M356 226V146" stroke="#8c3d3a" stroke-width="5" stroke-linecap="round"/><path d="M300 164Q306 128 356 126Q406 128 412 164Q398 154 384 164Q370 154 356 164Q342 154 328 164Q314 154 300 164Z" fill="#ff7a59"/>${kid(384,222,1.05,'#6fd0c8')}</g>
+  <g opacity="${cave.toFixed(2)}"><rect x="318" y="244" width="190" height="84" rx="18" fill="#2a1420"/><path d="M420 244v-34" stroke="#2a1420" stroke-width="16"/><circle cx="412" cy="266" r="26" fill="#9fdcf0" opacity=".25"/><circle cx="412" cy="262" r="6" fill="#dffaff"/><path d="M330 320h166" stroke="#a8705a" stroke-width="5"/>${kid(376,318,1,'#ff7a59')}${kid(452,318,.85,'#6fd0c8')}<g transform="translate(400 296)"><path d="M-5 0L0 14L5 0Z" fill="#d9a05f"/><circle cy="-3" r="6.5" fill="#ffd2e0"/></g></g></g>
+  <text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">Day ${Math.round(day)}: ${day<20?'a normal Sun':day<44?'hotter and hotter':'the sea steams!'}</text>${cave>.5?'<text x="576" y="232" text-anchor="end" stroke="#110610" stroke-width="6" paint-order="stroke">Cool room</text>':''}`;
+};
+const soSave=(t,sec)=>{
+  const k=clamp((t-SOPUSH-.05)/(1-SOPUSH-.05)),d=soFar(30),s=-.32,a=s-k*5.4,x=300+d*SOR*Math.cos(a),y=164+d*SOR*Math.sin(a),push=clamp((t-SOPUSH-.025)/.02)*(1-clamp((k-.25)/.1)),wide=(d*SOR).toFixed(1);
+  const trail=Array.from({length:Math.max(2,Math.ceil(k*60))},(_,i)=>{const q=mix(s,a,i/Math.max(1,Math.ceil(k*60)-1));return`${(300+d*SOR*Math.cos(q)).toFixed(1)} ${(164+d*SOR*Math.sin(q)).toFixed(1)}`}).join('L');
+  return`<g clip-path="url(#sok)">${soMap(sec,.25)}<path d="M${(300+wide*Math.cos(s)).toFixed(1)} ${(164+wide*Math.sin(s)).toFixed(1)}L${(300+30*Math.cos(s)).toFixed(1)} ${(164+30*Math.sin(s)).toFixed(1)}" stroke="#ff9a6a" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round" opacity="${(.8*(1-k)).toFixed(2)}"/>${k>0?`<path d="M${trail}" fill="none" stroke="#ffeee2" stroke-width="4" stroke-linecap="round" opacity=".85"/>`:''}
+  ${push>0?`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a*57.3).toFixed(1)})" opacity="${push.toFixed(2)}"><path d="M-9 12L0 ${(46+7*Math.sin(sec*22)).toFixed(1)}L9 12Z" fill="#ff7a59"/><path d="M-5 12L0 ${(30+5*Math.sin(sec*27)).toFixed(1)}L5 12Z" fill="#ffe08a"/></g>`:''}${planet(2,x,y,13,sec)}</g><text x="24" y="342">${k<=0?'Quick, a push to the side!':k<.9?'Earth misses the Sun':'Saved!'}</text>`;
+};
+const drawSO=(t=$('sor').value/100,sec=0)=>{
+  $('sog').innerHTML=inTurn(t,[0,()=>soFall(t,sec)],[SOSKY,()=>soSky(t,sec)],[SOPUSH,()=>soSave(t,sec)]);
+  tell('soo',t<SOSTOP?'Earth races around the Sun. That is why it doesn\'t fall in!':t<SOSTOP+.05?'We stop it very gently. Now only the Sun\'s pull is left.':t<.33?'Earth falls toward the Sun. In the first weeks it is still slow.':t<SOSKY?'Faster and faster! After 41 days it crosses the path of Venus.':t<SOSKY+.1?'From the ground, the Sun looks a tiny bit bigger every day. The dashed ring shows its old size.'
+    :t<SOPUSH?'It gets hotter, and the sea starts to steam. In our picture everybody is in a cool room under the ground.':t<SOPUSH+.05?'Let\'s go back to day 30 and save Earth! It needs speed to the side.':'Earth still falls, but now it always misses the Sun. That is what an orbit is!');
+};
+player('so',[[0,0],[4,SOSTOP],[6,SOSTOP+.05],[14,SOSKY-.03],[16,SOSKY],[18,SOSKY+.04],[27,SOPUSH-.04],[29,SOPUSH],[31,SOPUSH+.05],[37,1],[39,1]],drawSO);
+}
+</script>
+</body>
+</html>

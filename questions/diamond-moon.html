@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when the Moon turns into a diamond? · What Happens When… Space</title>
+<meta name="description" content="Our Moon is made of rock. Let's swap it for a diamond of the same size! Carats are how people weigh diamonds.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../moon.html">Moon</a></nav>
+<main>
+<section class="band q" id="diamond-moon"><div class="in">
+<div class="pic"><svg id="di" viewBox="0 0 600 360" role="img" aria-label="Above a house at night, the gray Moon turns into a sparkling diamond. It still goes from full to thin and back to full. Then we stand on it: an astronaut jumps on shiny, flat crystals, with Earth in the black sky. Tiny space rocks tap the ground for millions of years, until it is covered with white, glittering diamond dust."></svg>
+<div class="ctl"><div class="row"><label for="dir">Drag to change the Moon</label><button id="dib" type="button">Play</button></div><input id="dir" type="range" min="0" max="100" step="0.1" value="0"><output for="dir" id="dio"></output></div></div>
+<div><h1>What happens when the Moon turns into a diamond?</h1>
+<p>Our Moon is made of rock. Let's swap it for a diamond of the same size!</p>
+<div class="big">385 million billion billion carats</div>
+<p>Carats are how people weigh diamonds. The biggest rough gem diamond ever found had about 3,100 carats, and it fit in one hand.</p>
+<p><b>Would it shine by itself?</b> No. A diamond makes no light, it only plays with light. So the Moon would still need the Sun, and it would still go from full Moon to thin Moon and back.</p>
+<p><b>Would it sparkle?</b> If it was cut like a jewel, yes! Bright flashes would jump from one flat side to the next. A smooth diamond ball would look different: darker, with one very bright spot where the Sun is mirrored.</p>
+<p><b>Would Earth notice?</b> Hardly. Diamond is only a little heavier than Moon rock, so the new Moon would be about 5% heavier. The tides would be about 5% stronger.</p>
+<p><b>Would it stay shiny?</b> Not forever. Diamond is super hard, but it can break. Tiny space rocks hit the Moon all the time, and there is no air to stop them. Our guess: after millions of years it would be covered with diamond dust, white and glittery like snow. Then it might be even brighter than today, because real Moon rock is quite dark.</p>
+<p class="wow">Diamond worlds may be real! Scientists think that Mercury may have a layer of diamond about 16 km thick, deep under its ground. And 48 light-years away there is an old star that is turning into a giant crystal, partly made of carbon like a diamond. Its nickname is Lucy, after the song "Lucy in the Sky with Diamonds".</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://en.wikipedia.org/wiki/Diamond">Wikipedia, diamond</a> · <a href="https://en.wikipedia.org/wiki/Cullinan_Diamond">Wikipedia, the biggest gem diamond</a> · <a href="https://space.com/mercury-diamond-layer-10-miles-thick-nasa-messenger">Space.com, diamonds inside Mercury</a> · <a href="https://en.wikipedia.org/wiki/BPM_37093">Wikipedia, the crystal star Lucy</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// The diamond Moon: seen from Earth, with all its shapes (until DIWALK), a visit (until DIDUST), and what time does to it
+const DIWALK=.5,DIDUST=.74;
+const DIROWS=[0,.3,.57,.8,.95,1].map((r,j)=>Array.from({length:12},(_,i)=>{const a=(i+j%2/2)*30*DEG;return[r*Math.cos(a),r*Math.sin(a)]}));
+const DIFACETS=DIROWS.slice(1).flatMap((row,j)=>row.flatMap((p,i)=>{const inner=DIROWS[j],n=(i+1)%12,odd=(j+1)%2;return[[p,row[n],inner[odd?n:i]],...(j?[[p,inner[i],inner[odd?n:(i+11)%12]]]:[])]})).map((f,i)=>({d:`M${f.map(p=>p.map(v=>(v*100).toFixed(1)).join(' ')).join('L')}Z`,c:[0,1].map(k=>(f[0][k]+f[1][k]+f[2][k])/3),p:rnd(i+39100)*6.283,v:.5+rnd(i+39300)}));
+const DIEDGE=`M${DIROWS[5].map(p=>p.map(v=>(v*100).toFixed(1)).join(' ')).join('L')}Z`;
+const DISTARS=Array.from({length:12},(_,i)=>({a:rnd(i+39500)*6.283,o:.9*Math.sqrt(rnd(i+39700)),v:1+rnd(i+39900),p:rnd(i+40100)*6.283}));
+const DIDUSTS=Array.from({length:240},(_,i)=>({x:600*rnd(i+40300),y:rnd(i+40500),r:1+2.2*rnd(i+40700),p:rnd(i+40900)*6.283}));
+const DIROCKS=Array.from({length:9},(_,i)=>({x:40+520*rnd(i+41100),v:.5+.4*rnd(i+41300),p:rnd(i+41500)}));
+$('di').innerHTML=sky(9001)+`<defs><clipPath id="dik"><rect width="600" height="360"/></clipPath>${glow('dih',[.5,'#bff0f8',.45],[1,'#6fd0c8',0])}</defs><g id="dig"></g>`;
+// far: how far around from the Sun, as in moonFace
+const gemMoon=(x,y,r,far,sec)=>{
+  const c=Math.cos(far),grow=Math.sin(far)>=0?1:0,lit=`M0-101A101 101 0 0 ${grow} 0 101A${(101*Math.abs(c)).toFixed(1)} 101 0 0 ${(c>0)===(grow===1)?0:1} 0-101Z`,full=(1-c)/2;
+  return`<circle cx="${x}" cy="${y}" r="${(r*1.7).toFixed(1)}" fill="url(#dih)" opacity="${(.25+.75*full).toFixed(2)}"/><g transform="translate(${x} ${y}) scale(${(r/100).toFixed(3)})"><path d="${DIEDGE}" fill="#22304a"/><clipPath id="dil"><path d="${lit}"/></clipPath><g clip-path="url(#dil)">${DIFACETS.map(f=>{const s=clamp(.5-.3*f.c[0]-.35*f.c[1]+.28*Math.sin(sec*f.v+f.p));return`<path d="${f.d}" fill="${s<.5?tint([84,164,196],[159,226,240],s*2):tint([159,226,240],[255,255,255],s*2-1)}" stroke="#e9fdff" stroke-width="1"/>`}).join('')}</g><path d="${DIEDGE}" fill="none" stroke="#bff0f8" stroke-width="2.5" opacity=".5"/>
+  ${DISTARS.map(p=>{const X=p.o*100*Math.cos(p.a),Y=p.o*100*Math.sin(p.a),edge=Math.sqrt(Math.max(0,1e4-Y*Y)),on=grow?X>edge*c:X<-edge*c;return on?glint(X,Y,30,Math.max(0,Math.sin(sec*p.v*1.6+p.p))**4):''}).join('')}</g>`;
+};
+const diSky=(t,sec)=>{
+  const u=ease(clamp((t-.06)/.12)),turn=clamp((t-.24)/(DIWALK-.29)),far=Math.PI+turn*2*Math.PI,x=300,y=132,r=84,light=.4+.6*(1-Math.cos(far))/2;
+  return`<g clip-path="url(#dik)"><rect width="600" height="360" fill="${tint([20,12,34],[58,66,110],light*mix(.55,1,u))}" opacity=".7"/>${u<1?`<g opacity="${(1-u).toFixed(2)}">${moonFace(x,y,r,Math.PI,'di1')}</g>`:''}${u?`<g opacity="${u.toFixed(2)}">${gemMoon(x,y,r,far,sec)}</g>`:''}
+  <path d="M0 296Q90 262 190 288T400 284 600 292V360H0Z" fill="${tint([50,46,70],[78,96,116],light*u)}"/><path d="M0 322Q160 296 330 318T600 308V360H0Z" fill="${tint([38,34,56],[56,74,92],light*u)}"/><g fill="#1e182e"><path d="M92 318v-30h10v30ZM97 238l30 54H67Z"/><path d="M138 318v-20h8v20ZM142 262l22 40h-44Z"/></g><path d="M470 312v-28h44v28Z" fill="#ffcd82"/><path d="M464 286l28-22 28 22Z" fill="#7a3a48"/>${kid(262,322,.8,'#ff7a59')}${kid(296,322,.66,'#ffd98a')}</g>
+  <text x="24" y="346">${u<.02?'Our Moon':u<1?'Abracadabra!':turn<=0?'Full diamond Moon':turn<.44?'Getting thinner…':turn<.56?'New Moon: no light':turn<1?'Getting full again':'Full diamond Moon'}</text>`;
+};
+const diGround=(t,sec,dust)=>{
+  const day=clamp((t-DIDUST-.03)/.17),hop=dust?0:Math.abs(Math.sin(sec*1.25)),X=250+34*Math.sin(sec*.4),shapes=[[0,250,110,226,150,300,0,330],[110,226,250,246,150,300],[250,246,376,222,420,286,280,312,150,300],[376,222,500,242,420,286],[500,242,600,220,600,310,470,330,420,286],[0,330,150,300,190,360,0,360],[150,300,280,312,330,360,190,360],[280,312,420,286,470,330,460,360,330,360],[470,330,600,310,600,360,460,360]];
+  const path=l=>`M${Array.from({length:l.length/2},(_,i)=>`${l[i*2]} ${l[i*2+1]}`).join('L')}Z`;
+  return`<g clip-path="url(#dik)"><g transform="translate(486 84)"><circle r="42" fill="#9fdcf0" opacity=".2"/><circle r="36" fill="#2f8fb0"/>${landOn({r:36,spin:sec*.3,nod:.3})}</g>
+  ${shapes.map((l,i)=>{const s=.5+.35*Math.sin(sec*(.5+i%3*.2)+i*2.1);return`<path d="${path(l)}" fill="${tint([74,150,184],[214,246,252],s*(1-day*.3))}" stroke="#e9fdff" stroke-width="2"/>`}).join('')}
+  ${day?`<path d="M0 250L110 226L250 246L376 222L500 242L600 220V360H0Z" fill="#f4f8fb" opacity="${(day*.92).toFixed(2)}"/>${DIDUSTS.map(p=>p.y<day?`<circle cx="${p.x.toFixed(1)}" cy="${(244+112*rnd(p.p*99)).toFixed(1)}" r="${p.r.toFixed(1)}" fill="${p.p<3?'#fff':'#bfe3ee'}" opacity="${(.6+.4*Math.sin(sec*3+p.p)).toFixed(2)}"/>`:'').join('')}`:''}
+  ${[[96,262],[214,280],[330,252],[446,300],[552,250],[150,334],[380,334]].map(([x,y],i)=>glint(x,y,20,Math.max(0,Math.sin(sec*(1.1+i*.13)+i*1.9))**3)).join('')}
+  ${dust&&day<1?DIROCKS.map((p,i)=>{const f=(sec*p.v+p.p)%1,y=258+30*rnd(i+41700);return f<.6?`<path d="M${(p.x+70-f/.6*70).toFixed(1)} ${(f/.6*y).toFixed(1)}l12-${(y/9).toFixed(0)}" stroke="#ffd98a" stroke-width="3" stroke-linecap="round" opacity=".5"/><circle cx="${(p.x+70-f/.6*70).toFixed(1)}" cy="${(f/.6*y).toFixed(1)}" r="4" fill="#c9a48c"/>`:Array.from({length:6},(_,k)=>{const g=(f-.6)/.4;return`<circle cx="${(p.x+(k-2.5)*11*g).toFixed(1)}" cy="${(y-(24+k%3*9)*g*(1-g)*3).toFixed(1)}" r="2.4" fill="#fff" opacity="${(1-g).toFixed(2)}"/>`}).join('')}).join(''):''}
+  ${dust?'':`<ellipse cx="${X.toFixed(1)}" cy="286" rx="${(24-8*hop).toFixed(1)}" ry="5" fill="#110610" opacity=".25"/>${kid(X,284-70*hop,1.25,'#e8e3ea',1,6*Math.sin(sec*.9))}`}</g>
+  <text x="24" y="40">${dust?day<.05?'Tap, tap! Tiny space rocks':day<1?'Millions of years go by…':'Diamond dust!':'On the diamond Moon'}</text>`;
+};
+const drawDI=(t=$('dir').value/100,sec=0)=>{
+  $('dig').innerHTML=inTurn(t,[0,()=>diSky(t,sec)],[DIWALK,()=>diGround(t,sec,false)],[DIDUST,()=>diGround(t,sec,true)]);
+  tell('dio',t<.06?'Tonight we have a normal full Moon, made of rock.':t<.24?'Now it is one giant diamond! We cut it like a jewel, so it sparkles.':t<DIWALK?'A diamond makes no light of its own. The Sun still lights one half, so we still see a full Moon, a half Moon and a thin Moon.':t<DIDUST?'You would feel almost the same as on our Moon: light enough for giant jumps! But watch out, it may be slippery.':t<.9?'There is no air to stop small space rocks. They hit the ground again and again…':'After millions of years there is white, glittery diamond dust everywhere. That is our guess!');
+};
+player('di',[[0,0],[2.5,.06],[6,.18],[8.5,.24],[18,.45],[20,DIWALK],[27,DIDUST],[29,DIDUST+.03],[34,.94],[37,1],[38,1]],drawDI);
+}
+</script>
+</body>
+</html>

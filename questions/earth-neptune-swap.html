@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Earth and Neptune swap places? · What Happens When… Space</title>
+<meta name="description" content="Neptune is the farthest planet from the Sun, 30 times farther away than Earth. What's your guess: who would like the swap more?">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../planets.html">Planets</a></nav>
+<main>
+<section class="band q" id="earth-neptune-swap"><div class="in">
+<div class="pic"><svg id="ep" viewBox="0 0 600 360" role="img" aria-label="Earth and Neptune trade places. Earth, far from the Sun, turns white with ice, while Neptune gets warm. On the frozen Earth a child in a space suit stands next to a birthday cake, the Sun is only a bright dot, and the air falls as snow. At the end giant blue Neptune sits in Earth's old place, white clouds grow on it, and its icy moon Triton melts and steams."></svg>
+<div class="ctl"><div class="row"><label for="epr">Drag to swap the planets</label><button id="epb" type="button">Play</button></div><input id="epr" type="range" min="0" max="100" step="0.1" value="0"><output for="epr" id="epo"></output></div></div>
+<div><h1>What happens when Earth and Neptune swap places?</h1>
+<p>Neptune is the farthest planet from the Sun, 30 times farther away than Earth. What's your guess: who would like the swap more?</p>
+<p><b>What would Earth be like out there?</b> Dark and very, very cold! The Sun would look like a super bright dot. It would give us 900 times less light, so noon would look like the evening, just after sunset.</p>
+<div class="big">15 °C → colder than −200 °C</div>
+<p>The oceans would freeze from the top down. Later even the air would freeze and fall like snow! Neptune's moon Triton is a real place like that: it is about −235 °C there, and the ground is covered with frozen nitrogen. That's the gas that makes up most of our air.</p>
+<p><b>How long would a year be?</b> 165 of our years! Summer alone would last about 41 years. And you would wait 165 years for your first birthday cake!</p>
+<p><b>What would happen to Neptune?</b> It would get 900 times more sunlight and slowly warm up. Our guess: its thin icy clouds would disappear, and thick white clouds made of water could grow instead. And Triton's ice would melt and turn into gas.</p>
+<p><b>Could we move to the warm Neptune?</b> No. It is a giant ball of gas and hot, squeezed liquid, so there is no ground to stand on. But it would look amazing: 4 times wider than Earth and 17 times heavier!</p>
+<p class="wow">Don't worry: the planets can't swap. Neptune is so far away that its sunlight takes 4 hours to get there. And since people discovered it in 1846, it has finished only one trip around the Sun!</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://science.nasa.gov/neptune/facts">NASA, Neptune, its year and its light</a> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html">NASA, Neptune in numbers</a> · <a href="https://www.planetary.org/worlds/triton">Planetary Society, icy Triton</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Earth and Neptune swap places: the map (until EPNEAR), both up close (until EPICE), on the frozen Earth (until EPWARM), Neptune in the warm place
+const EPNEAR=.27,EPICE=.54,EPWARM=.8;
+const EPSNOW=Array.from({length:60},(_,i)=>({x:600*rnd(i+65100),p:rnd(i+65300),v:.12+.12*rnd(i+65500),r:1.4+2.6*rnd(i+65700)}));
+$('ep').innerHTML=sky(10201)+`<defs><clipPath id="epk"><rect width="600" height="360"/></clipPath><clipPath id="epc"><circle r="100"/></clipPath>${glow('eph',[0,'#fff'],[.1,'#fff6dc',.95],[.3,'#ffe0b0',.3],[1,'#ffe0b0',0])}</defs><g id="epg"></g>`;
+const epMap=(t,sec)=>{
+  const u=ease(clamp((t-.06)/.15)),x=56,y=176,arc=Math.sin(u*Math.PI),E=[150,176],N=[508,176],ex=mix(E[0],N[0],u),ey=E[1]-88*arc,nx=mix(N[0],E[0],u),ny=N[1]+88*arc,path=(r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="2.5" stroke-dasharray="4 7" opacity=".7"/>`;
+  return`<g clip-path="url(#epk)">${path(94,'#6fd0c8')}${path(452,'#7fa6ff')}<circle cx="${x}" cy="${y}" r="${(44+2*Math.sin(sec*2)).toFixed(1)}" fill="#ff7a59" opacity=".3"/><circle cx="${x}" cy="${y}" r="30" fill="#ffd98a"/>
+  ${epNeptune(nx,ny,38,sec)}<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="13" fill="#2f8fb0"/>${landOn({x:ex,y:ey,r:13,spin:sec,nod:.3})}<text x="${ex.toFixed(1)}" y="${(ey-22).toFixed(1)}" text-anchor="middle">Earth</text><text x="${nx.toFixed(1)}" y="${(ny+64).toFixed(1)}" text-anchor="middle">Neptune</text></g>
+  <text x="24" y="342">${u<=0?'30 times farther away':u<1?'Swap!':'Swapped'}</text>`;
+};
+const epClose=(t,sec)=>{
+  const k=clamp((t-EPNEAR-.03)/(EPICE-EPNEAR-.07)),ice=ease(clamp(k*1.5)),snow=ease(clamp((k-.6)/.35)),deg=Math.round(mix(15,-226,ease(k)));
+  const sun=(x,r,n)=>`<circle cx="${x}" cy="32" r="${r*1.35}" fill="#ff7a59" opacity=".35"/><circle cx="${x}" cy="32" r="${r}" fill="#ffd98a"/>${Array.from({length:n},(_,i)=>`<path d="M${x+(i-(n-1)/2)*20} 60v16" stroke="#ffd98a" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 5" stroke-dashoffset="${(-sec*16%11).toFixed(1)}"/>`).join('')}`;
+  return`<path d="M300 20V296" stroke="#e0bfc0" stroke-width="2" stroke-dasharray="3 9" opacity=".6"/>${sun(165,mix(18,2.4,clamp(k*6)),0)}${sun(430,mix(2.4,18,clamp(k*6)),k>.12?4:0)}
+  <g transform="translate(165 172)"><circle r="82" fill="#9fdcf0" opacity="${(.3*(1-snow)).toFixed(2)}"/><g transform="scale(.76)"><g clip-path="url(#epc)"><circle r="100" fill="${tint([47,143,176],[206,230,240],ice)}"/><path d="${onGlobe(LANDS,{x:0,y:0,r:100,spin:sec*.35,nod:.2})}" fill="${tint([105,179,107],[238,244,250],ice)}"/><circle r="100" fill="#a9c8ff" opacity="${(.45*snow).toFixed(2)}"/><path d="M0-100A100 100 0 0 1 0 100A52 100 0 0 0 0-100Z" fill="#110610" opacity=".35"/></g></g></g>
+  ${epNeptune(430,172,80,sec,ease(clamp((k-.25)/.75)))}${thermo(44,mix(.72,.05,ease(k)),'#8fc4ff')}${thermo(556,mix(.1,.66,ease(k)),'#ff7a59')}
+  <text x="165" y="296" text-anchor="middle">Earth</text><text x="430" y="296" text-anchor="middle">Neptune</text>
+  <text x="165" y="334" text-anchor="middle" style="fill:#8fc4ff">${deg<0?'−':''}${Math.abs(deg)} °C</text><text x="430" y="334" text-anchor="middle" style="fill:#ff9a6a">${k<.12?'Icy cold':k<.7?'Getting warm…':'New clouds'}</text>`;
+};
+const epIce=(t,sec)=>{
+  const u=clamp((t-EPICE-.02)/(EPWARM-EPICE-.04)),deep=16*ease(clamp((u-.35)/.5)),G=276,years=Math.round(mix(0,165,ease(clamp((u-.12)/.75)))),party=years===165;
+  const cake=`<g transform="translate(300 ${G+18-deep*.6})"><ellipse cy="2" rx="40" ry="6" fill="#ffeee2"/><path d="M-32 0v-28h64V0Z" fill="#ff9a9a"/><path d="M-32-28h64v9q-8 10-16 0q-8 10-16 0q-8 10-16 0q-8 10-16 0Z" fill="#fff"/><path d="M0-30v-20" stroke="#6fd0c8" stroke-width="6" stroke-linecap="round"/>${glint(0,-62,(party?17:9)*(1+.2*Math.sin(sec*7)),1,'#ffd98a')}</g>`;
+  return`<g clip-path="url(#epk)"><rect width="600" height="360" fill="#2a2748" opacity=".9"/><circle cx="300" cy="78" r="${(58+3*Math.sin(sec*2)).toFixed(1)}" fill="url(#eph)"/><circle cx="300" cy="78" r="3" fill="#fff"/>
+  <path d="M0 236L70 190L120 224L190 176L262 238L380 214L450 170L520 220L600 184V360H0Z" fill="#7f8fc0"/><path d="M70 190L92 205L74 212L52 204ZM190 176L214 197L190 206L166 196ZM450 170L474 188L448 198L426 188Z" fill="#dfe8fb"/>
+  <path d="M0 ${G-4}Q150 ${G-18} 300 ${G-4}T600 ${G-8}V360H0Z" fill="#c9dcf2"/>${kid(236,G+18,1.15,'#ff7a59',1)}${kid(366,G+18,1,'#ffd98a',1)}${cake}
+  <path d="M0 ${(G+26-deep).toFixed(1)}Q100 ${(G+18-deep).toFixed(1)} 200 ${(G+26-deep).toFixed(1)}T400 ${(G+24-deep).toFixed(1)}T600 ${(G+22-deep).toFixed(1)}V360H0Z" fill="#a9c8ff"/><g fill="#e3edff" opacity="${clamp((u-.25)*6).toFixed(2)}">${EPSNOW.map(p=>{const f=(p.p+sec*p.v)%1;return`<circle cx="${(p.x+8*Math.sin(f*9+p.p*7)).toFixed(1)}" cy="${(f*(G+20)).toFixed(1)}" r="${p.r.toFixed(1)}"/>`}).join('')}</g></g>
+  <text x="24" y="342" style="fill:#1b0b18">${party?'Happy first birthday!':years<1?'Waiting for a birthday…':`${years} year${years>1?'s':''} later…`}</text><text x="576" y="38" text-anchor="end">Noon</text>`;
+};
+const epWarm=(t,sec)=>{
+  const k=ease(clamp((t-EPWARM-.03)/.12)),x=270,y=166,r=120,q=sec*.35+.4,tx=x+205*Math.cos(q),ty=y+58*Math.sin(q),front=Math.sin(q)>0;
+  const triton=`<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)})">${Array.from({length:12},(_,i)=>{const f=(sec*.4+i/12)%1;return`<circle cx="${(10+f*58).toFixed(1)}" cy="${((i%5-2)*4*(1+f)).toFixed(1)}" r="${(3+7*f).toFixed(1)}" fill="#e6f1ff" opacity="${(k*.55*(1-f)).toFixed(2)}"/>`}).join('')}<circle r="14" fill="#f0dcd8"/><text y="-22" text-anchor="middle" stroke="#110610" stroke-width="6" paint-order="stroke">Triton</text><g fill="#6fb8d6" opacity="${k.toFixed(2)}"><ellipse cx="-4" cy="-4" rx="6" ry="3.5"/><ellipse cx="4" cy="5" rx="7" ry="3.5"/></g></g>`;
+  return`<g clip-path="url(#epk)"><circle cx="-14" cy="${y}" r="78" fill="#ff7a59" opacity=".3"/><circle cx="-14" cy="${y}" r="58" fill="#ffd98a"/>${front?'':triton}${epNeptune(x,y,r,sec,mix(.45,1,k))}${front?triton:''}
+  <circle cx="530" cy="70" r="30" fill="none" stroke="#6fd0c8" stroke-width="3" stroke-dasharray="5 6"/><text x="530" y="126" text-anchor="middle">Earth’s size</text></g>
+  <text x="24" y="342">Neptune in the warm place</text>`;
+};
+const drawEP=(t=$('epr').value/100,sec=0)=>{
+  $('epg').innerHTML=inTurn(t,[0,()=>epMap(t,sec)],[EPNEAR,()=>epClose(t,sec)],[EPICE,()=>epIce(t,sec)],[EPWARM,()=>epWarm(t,sec)]);
+  tell('epo',t<.06?'Today Earth is close to the Sun, and Neptune is the farthest planet. (The distances are not to scale.)':t<EPNEAR?'Swap! Earth flies out, and Neptune comes in.':t<.4?'Earth gets 900 times less sunlight and freezes. Neptune gets 900 times more and warms up.':t<EPICE?'On Earth even the air starts to freeze. On Neptune, white clouds could grow. That\'s our guess!':t<.64?'This is noon on Earth now. The Sun is just a very bright dot.':t<.76?'The air falls as snow, and one year takes 165 of our years.':t<EPWARM?'Finally, one trip around the Sun! What a long wait for a birthday.'
+    :'Giant Neptune is now where Earth was. Its icy moon Triton melts and leaves a trail of gas. That\'s our guess too!');
+};
+player('ep',[[0,0],[3,.06],[8,.22],[10,EPNEAR],[12,EPNEAR+.04],[20,EPICE],[22,EPICE+.03],[25.5,.62],[31.5,.76],[33.5,EPWARM],[35,EPWARM+.03],[41,1],[42,1]],drawEP);
+}
+</script>
+</body>
+</html>

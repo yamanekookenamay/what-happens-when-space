@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Earth spins twice as fast? · What Happens When… Space</title>
+<meta name="description" content="A whole day would last only 12 hours: about 6 hours of light and 6 hours of dark. You would go to school in the light and come home in the dark!">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../earth.html">Earth</a></nav>
+<main>
+<section class="band q" id="fast-earth"><div class="in">
+<div class="pic"><svg id="fs" viewBox="0 0 600 360" role="img" aria-label="Earth spins faster and faster until a day lasts 12 hours. More cloud belts and small storms appear, the sea covers land near the equator, and the sea floor shows near the North Pole. A child on a scale at the equator gets a tiny bit lighter."></svg>
+<div class="ctl"><div class="row"><label for="fsr">Drag to spin Earth faster</label><button id="fsb" type="button">Play</button></div><input id="fsr" type="range" min="0" max="100" step="0.1" value="0"><output for="fsr" id="fso"></output></div></div>
+<div><h1>What happens when Earth spins twice as fast?</h1>
+<p>A whole day would last only 12 hours: about 6 hours of light and 6 hours of dark. You would go to school in the light and come home in the dark! And a year would have about 730 of these short days.</p>
+<p><b>What about the weather?</b> Spinning bends the wind. On computers, scientists found that a faster Earth gets more wind belts, but weaker ones, and smaller storms. Some experts think hurricanes would spin harder, too. Less heat would reach the poles, so they would get colder.</p>
+<p><b>And the oceans?</b> Think of a spinning skirt: it flies outward. Water would move from the poles to the middle of Earth. Near the equator the sea could cover almost everything except the highest mountains! Near the poles it would get shallower.</p>
+<div class="big">30 kg → 29.7 kg</div>
+<p><b>Would you weigh less?</b> Yes, but only a tiny bit! At the equator, the fast spin would make a child of 30 kg about 300 grams lighter. That's like two apples. At the poles nothing would change, because there you just turn on the spot.</p>
+<p>To make you float at the equator, Earth would have to spin about 17 times faster than now.</p>
+<p class="wow">Don't worry: Earth is slowing down, not speeding up! Our Moon slowly brakes it. When the last big dinosaurs lived, 70 million years ago, a day was half an hour shorter. Scientists worked that out from a fossil <b>clam shell</b>, because the clam added a thin layer every day.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.popsci.com/earth-spin-faster/">Popular Science, a faster Earth</a> · <a href="https://arxiv.org/pdf/1407.6349">Kaspi and Showman, wind on fast planets</a> · <a href="https://pwg.gsfc.nasa.gov/stargaze/Srotfram1.htm">NASA, how spinning makes you lighter</a> · <a href="https://space.com/ancient-clam-fossil-reveals-earth-shorter-day.html">Space.com, the clam that counted days</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Fast Earth: the slider makes the day shorter, from 24 to 12 hours. The numbers on the scale are for a child of 30 kg at the equator
+const SWIRL='M0-3C9-13 20-6 17 4M0 3C-9 13-20 6-17-4M3 0C13 9 6 20-4 17M-3 0C-13-9-6-20 4-17';
+const STORMS=[[20,17,0],[140,-15,0],[255,14,0],[75,33,.35],[200,-34,.45],[310,-30,.6],[165,36,.7],[30,-37,.8]]; // longitude, latitude, when it shows up
+const STREAMS=[[0,[-52,50]],[.4,[-66,-24,26,65]]]; // cloud belts: when they show up, where
+$('fs').innerHTML=sky(3301)+`<defs><clipPath id="fsk"><ellipse id="fse" cx="210" cy="172" rx="122" ry="122"/></clipPath></defs><g id="fsg"></g>`;
+const dayHours=t=>24-12*t;
+const drawFS=(t=$('fsr').value/100,sec=0,turn=1.2)=>{
+  const hours=dayHours(t),k=t,fast=24/hours,flat=1-.07*(fast*fast-1)/3,r=122,x=210,y=172,o={x,y,r,spin:turn,nod:.2,flat};
+  const lift=(fast*fast-1)/3; // 0 today, 1 when Earth spins twice as fast: the pull outward grows like the speed times itself
+  $('fse').setAttribute('ry',r*flat);
+  const belt=(lat,i)=>{let d='';for(let j=0;j<5;j++){const from=j*72+i*31+sec*(6+i),pts=[];for(let q=0;q<=8;q++)pts.push([from+q*5,lat+1.6*Math.sin(q*.9+i)]);d+=onGlobe([[...pts,...pts.map(([a,b])=>[a,b-3.4]).reverse()]],o)}return d};
+  const clouds=STREAMS.map(([from,lats],n)=>{const a=n?clamp((t-from)/.3):1;return a?`<path d="${lats.map((l,i)=>belt(l,i+n*3)).join('')}" fill="#ffeee2" opacity="${(a*.8).toFixed(2)}"/>`:''}).join('');
+  const storms=STORMS.map(([lon,lat,from])=>{
+    const a=clamp((t-from)/.12),A=lon*DEG+turn*1.02,B=lat*DEG,Z=Math.cos(B)*Math.cos(A);if(!a||Z<.12)return'';
+    const px=x+r*Math.cos(B)*Math.sin(A),py=y-r*flat*(Math.sin(B)*Math.cos(.2)-Z*Math.sin(.2)),big=mix(1,.72,t)*Math.min(1,(Z-.12)*4);
+    return`<g transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) scale(${(big*(.35+.65*Z)).toFixed(2)} ${big.toFixed(2)}) rotate(${((lat>0?-1:1)*sec*70*fast%360).toFixed(0)})${lat<0?' scale(-1 1)':''}" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity="${a.toFixed(2)}"><path d="${SWIRL}"/></g>`;
+  }).join('');
+  const front=Array.from({length:25},(_,i)=>i*7.5-90-turn/DEG),flood=onGlobe([[...front.map(a=>[a,24]),...front.reverse().map(a=>[a,-24])]],o);
+  const kg=30*(9.814-.0339*fast*fast)/(9.814-.0339),angle=turn*2;
+  const poles=`<path d="${onGlobe([circleAt(68)],o)}" fill="#c9a274" opacity="${(lift*.85).toFixed(2)}"/><path d="${onGlobe([circleAt(76)],o)}" fill="#eef6f5"/><path d="${onGlobe([circleAt(-72)],o)}" fill="#eef6f5"/>`;
+  $('fsg').innerHTML=`<path d="M${x} ${y-r-26}V${y+r+26}" stroke="#e0bfc0" stroke-width="4" stroke-linecap="round"/>
+  <g clip-path="url(#fsk)"><rect x="80" y="40" width="260" height="264" fill="#2f8fb0"/>${landOn(o)}${poles}<path d="${flood}" fill="#2582a6" opacity="${(lift*.88).toFixed(2)}"/>
+  ${clouds}${storms}<circle cx="${x-44}" cy="${y}" r="158" fill="none" stroke="#110610" stroke-width="66" opacity=".25"/></g>
+  <path d="M${x-52} ${y-r-13}q52 24 98 3" fill="none" stroke="#ff7a59" stroke-width="5" stroke-linecap="round"/><path d="M${x+38} ${y-r-24}l15 12-19 6Z" fill="#ff7a59"/>
+  <g transform="translate(468 96)"><circle r="46" fill="#3a1730" stroke="#e0bfc0" stroke-width="4"/><path d="M0-40A40 40 0 0 1 0 40Z" fill="#ffd98a"/><path d="M0-40A40 40 0 0 0 0 40Z" fill="#2b2350"/><circle cx="-20" cy="-6" r="2.5" fill="#ffeee2"/><circle cx="-14" cy="12" r="2" fill="#ffeee2"/>
+  <path d="M0 0V-33" stroke="#ff7a59" stroke-width="6" stroke-linecap="round" transform="rotate(${(angle/DEG%360).toFixed(1)})"/><circle r="6" fill="#ff7a59"/></g>
+  <text x="468" y="172" text-anchor="middle">1 day = ${hours>23.9?24:hours<12.1?12:hours.toFixed(1)} h</text>
+  <g transform="translate(468 256)"><circle cy="-46" r="11" fill="#ffc49a"/><path d="M-11-6v-18q0-10 11-10t11 10v18Z" fill="#6fd0c8"/><path d="M-6-8V8M6-8V8" stroke="#ffc49a" stroke-width="6" stroke-linecap="round"/>
+  <rect x="-52" y="9" width="104" height="46" rx="10" fill="#e0bfc0"/><rect x="-42" y="17" width="84" height="30" rx="5" fill="#110610"/><text x="0" y="40" text-anchor="middle">${kg.toFixed(1)} kg</text></g>
+  <text x="468" y="342" text-anchor="middle">At the equator</text>`;
+  tell('fso',t<.04?'Today: Earth turns once in 24 hours.':t<.4?'Faster! The days get shorter, and the wind belts start to change.':t<.8?'Water moves toward the middle of Earth and covers the coasts there.':'12 hours! Day and night are only about 6 hours each. The bulge is drawn bigger than it would really be.');
+};
+player('fs',[[0,0],[3.5,0],[13,1],[21,1],[23,0]],drawFS,t=>.55*24/dayHours(t));
+}
+</script>
+</body>
+</html>

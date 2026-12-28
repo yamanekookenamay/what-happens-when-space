@@ -106,6 +106,7 @@ p{margin:12px 0 0}.tip{color:var(--soft);font-size:16px}
 <p class="error" id="error" role="alert" hidden></p>
 </div>
 </main>
+<script src="questions.js"></script>
 <script>
 // Web app address of apps-script/ideas.gs (ends with /exec). While this is empty, the page says "Almost ready!".
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxhN6TxRiM5Sq3A3gQVoeVQyVITheD8bGIinFfzZN614TsF995Mb3pH5TAW5xv96o99xg/exec';
@@ -119,7 +120,7 @@ const MESSAGES={
   empty:'Write your question first.',
   pick:'Pick a question and tap the fact you want to change.',
   same:'Change some words first, then send it.',
-  facts:"The facts didn't load. Check the internet and tap “Change a fact” again.",
+  facts:"The facts didn't load. Check the internet and choose the question again.",
   setup:"The idea box isn't set up yet. Ask a grown-up to check it.",
   offline:"It didn't send. Check the internet and press the button again. Your words are still here.",
   nolist:"This list isn't switched on yet. Come back soon.",
@@ -169,20 +170,25 @@ $('show').addEventListener('click',()=>{
   $('show').textContent=visible?'Hide code':'Show code';
   $('show').setAttribute('aria-pressed',visible);
 });
-// The facts come straight from the live page, so this list never goes out of date
-let sections=[];
+// The facts come straight from the live pages, so this list never goes out of date
+$('section').append(new Option('Choose one',''),...TOPICS.map(t=>{
+  const group=document.createElement('optgroup');group.label=t.name;
+  group.append(...t.questions.map(([id,title])=>new Option(title,id)));
+  return group;
+}));
+const pages={}; // question pages that are already loaded: {title, facts}
+const chosen=()=>pages[$('section').value];
 const loadFacts=async()=>{
-  if(sections.length)return;
+  const id=$('section').value;
+  if(!id||pages[id])return;
   try{
-    const r=await fetch('./',{cache:'no-cache'});
+    const r=await fetch('questions/'+id+'.html',{cache:'no-cache'});
     if(!r.ok)throw r.status;
-    const page=new DOMParser().parseFromString(await r.text(),'text/html');
+    const s=new DOMParser().parseFromString(await r.text(),'text/html').querySelector('section.q');
     const words=el=>el.textContent.replace(/\s+/g,' ').trim();
-    sections=[...page.querySelectorAll('section.q')].map(s=>({title:words(s.querySelector('h2')),facts:[...s.querySelectorAll('h2 ~ p, h2 ~ .big')].map(words)}));
-    $('section').replaceChildren(new Option('Choose one',''),...sections.map((s,i)=>new Option(s.title,i)));
-  }catch{fail('facts')}
+    pages[id]={title:words(s.querySelector('h1')),facts:[...s.querySelectorAll('h1 ~ p, h1 ~ .big')].map(words)};
+  }catch{if($('section').value===id&&kind()==='fact')fail('facts')}
 };
-const chosen=()=>sections[$('section').value];
 const picked=()=>$('factlist').querySelector(':checked')?.value;
 const listFacts=()=>{
   $('factlist').replaceChildren(...(chosen()?.facts||[]).map(f=>{
@@ -196,10 +202,14 @@ const kind=()=>$('idea').elements.kind.value;
 const switchKind=()=>{
   const fact=kind()==='fact';
   $('newpart').hidden=fact;$('factpart').hidden=!fact;$('question').required=!fact;$('error').hidden=true;
-  if(fact)loadFacts();
 };
-for(const r of $('idea').elements.kind){r.addEventListener('change',switchKind);r.addEventListener('click',()=>{if(kind()==='fact')loadFacts()})}
-$('section').addEventListener('change',listFacts);
+for(const r of $('idea').elements.kind)r.addEventListener('change',switchKind);
+$('section').addEventListener('change',async()=>{
+  const id=$('section').value;
+  $('error').hidden=true;listFacts();
+  await loadFacts();
+  if($('section').value===id)listFacts();
+});
 $('factlist').addEventListener('change',()=>{$('fix').hidden=false;$('after').value=picked()});
 
 $('idea').addEventListener('input',()=>{ideaId=''}); // edited words count as a new request

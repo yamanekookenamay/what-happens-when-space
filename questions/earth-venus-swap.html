@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Earth and Venus swap places? · What Happens When… Space</title>
+<meta name="description" content="Earth and Venus are almost the same size, like twins. But Venus is closer to the Sun: 108 million km away. Earth is 150 million km away. Would this save Earth?">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../planets.html">Planets</a></nav>
+<main>
+<section class="band q" id="earth-venus-swap"><div class="in">
+<div class="pic"><svg id="sw" viewBox="0 0 600 360" role="img" aria-label="Earth and Venus circle the Sun and trade places. Up close, Earth's oceans turn into steam and it becomes dry and hot. Venus cools down only a little under its thick yellow clouds. At the end we see an Earth that turns very slowly: thick white clouds shade its sunny side, and it stays blue and green."></svg>
+<div class="ctl"><div class="row"><label for="swr">Drag to swap the planets</label><button id="swb" type="button">Play</button></div><input id="swr" type="range" min="0" max="100" step="0.1" value="0"><output for="swr" id="swo"></output></div></div>
+<div><h1>What happens when Earth and Venus swap places?</h1>
+<p>Earth and Venus are almost the same size, like twins. But Venus is closer to the Sun: 108 million km away. Earth is 150 million km away.</p>
+<p><b>Would this save Earth?</b> No, it would do the opposite! Earth would get almost 2 times more sunlight. The Sun would look bigger, and a year would last only 225 days.</p>
+<p>The oceans would slowly turn into steam. Steam in the air works like a blanket, so Earth would get even hotter and make even more steam. After a very long time, Earth could become a hot, dry world like Venus.</p>
+<p><b>Would Venus become a good place to live?</b> Sadly, no. Venus would get only half of its sunlight, but it wouldn't cool down much. Its air is a super thick blanket of carbon dioxide that keeps the heat in.</p>
+<div class="big">465 °C → about 350 °C</div>
+<p>That's our rough estimate, and it would take a very long time. It's still hotter than a kitchen oven! To live there, we would have to take away most of the air and bring lots of water.</p>
+<p><b>Is there a trick to save Earth?</b> Maybe! Venus turns so slowly that one spin takes 243 days. Scientists tried slow planets on computers. Thick clouds grew on the sunny side, like a giant sunshade. An Earth that turned that slowly might stay nice even in Venus's place!</p>
+<p class="wow">Long ago, Venus may have had an ocean too. Scientists still argue about it! Don't worry: the real planets can't swap. Even when Venus is closest to us, it is about 38 million km away.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://science.nasa.gov/venus/facts">NASA, Venus in numbers</a> · <a href="https://astrobiology.nasa.gov/news/what-would-happen-if-mars-and-venus-swapped-places/">NASA, planets that swap places</a> · <a href="https://arxiv.org/abs/1404.4992">Yang and others, clouds on slow planets</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Earth and Venus swap places: seen from above (until CLOSE2), then both up close, then an Earth that hardly turns (from SLOW on)
+const CLOSE2=.33,SLOW=.77,CX=300,CY=165;
+$('sw').innerHTML=sky(6001)+`<defs><clipPath id="swe"><circle r="80"/></clipPath><clipPath id="sws"><circle cx="372" cy="160" r="104"/></clipPath></defs><g id="swg"></g>`;
+const swPaths=(t,sec)=>{
+  const u=ease(clamp((t-.08)/.17)),a=sec*.3+2.5,V=[152,82],E=[210,114],spot=(p,q,k,b)=>[CX+mix(p[0],q[0],k)*Math.cos(b),CY+mix(p[1],q[1],k)*Math.sin(b)];
+  const [ex,ey]=spot(E,V,u,a),[vx,vy]=spot(V,E,u,a+Math.PI),name=(x,y,s)=>`<text x="${x.toFixed(1)}" y="${(y+(y>CY?42:-26)).toFixed(1)}" text-anchor="middle">${s}</text>`;
+  const ring=(p,c)=>`<ellipse cx="${CX}" cy="${CY}" rx="${p[0]}" ry="${p[1]}" fill="none" stroke="${c}" stroke-width="2.5" stroke-dasharray="4 7" opacity=".75"/>`;
+  return`${ring(V,'#f2bd7d')}${ring(E,'#6fd0c8')}<circle cx="${CX}" cy="${CY}" r="${(50+2*Math.sin(sec*2)).toFixed(1)}" fill="#ff7a59" opacity=".3"/><circle cx="${CX}" cy="${CY}" r="33" fill="#ffd98a"/>
+  <circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="17" fill="#2f8fb0"/>${landOn({x:ex,y:ey,r:17,spin:sec,nod:.3})}${cloudy(vx,vy,16,sec)}${name(ex,ey,'Earth')}${name(vx,vy,'Venus')}
+  <text x="24" y="346">${t<.08?'Today':u<1?'Swap!':'Swapped'}</text>`;
+};
+const swClose=(t,sec)=>{
+  const k=clamp((t-CLOSE2-.03)/(SLOW-CLOSE2-.09)),boil=ease(clamp(k*1.5)),dry=ease(clamp(k*1.7-.7)),cool=ease(clamp(k*1.2)),deg=Math.round(mix(465,350,cool)/5)*5;
+  const puffs=STEAM.map(p=>{const f=(sec*p.v*.4+p.o*7)%1;return`<circle cx="${(p.o*74*Math.cos(p.a)*(1+f*.3)).toFixed(1)}" cy="${(p.o*74*Math.sin(p.a)*(1+f*.3)).toFixed(1)}" r="${(p.r*2.3*(.7+f*.5)).toFixed(1)}" opacity="${(boil*(1-.55*dry)*.7*Math.sin(Math.PI*f)).toFixed(2)}"/>`}).join('');
+  const sun=(x,r,n)=>`<circle cx="${x}" cy="34" r="${r+6}" fill="#ff7a59" opacity=".35"/><circle cx="${x}" cy="34" r="${r}" fill="#ffd98a"/>${Array.from({length:n},(_,i)=>`<path d="M${x+(i-(n-1)/2)*20} ${34+r+8}v${r>14?18:14}" stroke="#ffd98a" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 5" stroke-dashoffset="${(-sec*16%11).toFixed(1)}"/>`).join('')}`;
+  return`<path d="M300 20V296" stroke="#e0bfc0" stroke-width="2" stroke-dasharray="3 9" opacity=".6"/>${sun(165,19,4)}${sun(430,14,2)}
+  <g transform="translate(165 172)"><circle r="${(82+8*boil).toFixed(1)}" fill="#fff" opacity="${(.1+.14*boil).toFixed(2)}"/><g clip-path="url(#swe)"><circle r="80" fill="${tint([47,143,176],[176,118,82],dry)}"/><path d="${onGlobe(LANDS,{x:0,y:0,r:80,spin:sec*.35,nod:.2})}" fill="${tint([105,179,107],[142,86,62],boil)}"/><circle r="80" fill="#f0d3a4" opacity="${(.5*dry).toFixed(2)}"/></g><g fill="#fff">${puffs}</g></g>
+  ${cloudy(430,172,76,sec)}${thermo(44,mix(.2,.97,ease(k)),'#ff7a59')}${thermo(556,mix(.97,.76,cool),'#ff9a6a')}
+  <text x="165" y="296" text-anchor="middle">Earth</text><text x="430" y="296" text-anchor="middle">Venus</text>
+  <text x="165" y="334" text-anchor="middle" style="fill:#ff9a6a">${k<.12?'Almost 2× the sunlight':dry<.5?'The oceans steam':'Dry and very hot'}</text><text x="430" y="334" text-anchor="middle" style="fill:#ff9a6a">${cool<1?'':'Still '}${deg} °C</text>`;
+};
+const swSlow=(t,sec)=>{
+  const x=372,y=160,r=104,shade=ease(clamp((t-SLOW-.03)/.09));
+  const rays=[-66,-33,0,33,66].map((h,i)=>{const hit=x-Math.sqrt(r*r-h*h)-10,f=(sec*.5+i*.23)%1,out=`M${hit.toFixed(1)} ${y+h}l-46 ${(h<0?-1:1)*(16+Math.abs(h)*.35)}`;return`<path d="M112 ${y+h*.6}L${hit.toFixed(1)} ${y+h}" stroke="#ffd98a" stroke-width="4.5" stroke-dasharray="11 8" stroke-dashoffset="${(-sec*34%19).toFixed(1)}"/><path d="${out}" stroke="#fff" stroke-width="4" stroke-dasharray="7 7" stroke-dashoffset="${(-sec*30%14).toFixed(1)}" opacity="${shade.toFixed(2)}"/>`}).join('');
+  return`<circle cx="24" cy="${y}" r="104" fill="#ff7a59" opacity=".3"/><circle cx="24" cy="${y}" r="80" fill="#ffd98a"/><g fill="none" stroke-linecap="round">${rays}</g>
+  <circle cx="${x}" cy="${y}" r="${r+7}" fill="#9fdcf0" opacity=".25"/><circle cx="${x}" cy="${y}" r="${r}" fill="#2f8fb0"/>${landOn({x,y,r,spin:-.7+sec*.02,nod:.2})}
+  <g clip-path="url(#sws)"><path d="M${x+22} ${y-r-2}Q${x+50} ${y} ${x+22} ${y+r+2}H${x+r+4}V${y-r-2}Z" fill="#110610" opacity=".6"/>
+  <g fill="#fff" opacity="${(.93*shade).toFixed(2)}">${[[-96,0,34],[-84,-36,30],[-84,36,30],[-62,-64,24],[-62,64,24],[-60,-14,26],[-58,22,25],[-36,-44,17],[-36,48,17]].map(([a,b,s],i)=>`<circle cx="${(x+a+3*Math.sin(sec*.8+i)).toFixed(1)}" cy="${y+b}" r="${(s*(.5+.5*shade)).toFixed(1)}"/>`).join('')}</g></g>
+  <text x="${x}" y="308" text-anchor="middle">A very slow Earth</text><text x="${x}" y="340" text-anchor="middle" style="fill:#6fd0c8">Clouds work as a sunshade</text>`;
+};
+const drawSW=(t=$('swr').value/100,sec=0)=>{
+  const near=clamp((t-CLOSE2+.015)/.03),slow=clamp((t-SLOW+.015)/.03),show=(k,s)=>k>0?`<g opacity="${k.toFixed(2)}">${s()}</g>`:'';
+  $('swg').innerHTML=show(1-near,()=>swPaths(t,sec))+show(Math.min(near,1-slow),()=>swClose(t,sec))+show(slow,()=>swSlow(t,sec));
+  tell('swo',t<.08?'Today Venus is closer to the Sun, and Earth is farther out.':t<.25?'Swap! Earth moves in, and Venus moves out.':t<CLOSE2?'Now Earth is the second planet from the Sun, and Venus is the third.':t<.45?'Earth gets almost 2 times more sunlight. Venus gets only half as much as before.':t<SLOW?'Earth\'s oceans slowly turn into steam. Venus cools a bit, but its thick air keeps it hotter than an oven.':'What if Earth turned as slowly as Venus? On computers, thick clouds shade the sunny side. Then Earth might stay blue and green!');
+};
+player('sw',[[0,0],[3,.08],[7.5,.25],[10,CLOSE2],[21,.73],[23,SLOW],[26,.9],[30,1],[31,1]],drawSW);
+}
+</script>
+</body>
+</html>

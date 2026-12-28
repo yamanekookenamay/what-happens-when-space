@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when the Sun becomes a black hole? · What Happens When… Space</title>
+<meta name="description" content="In another question a black hole flies in from outside. Now our own Sun turns into one! We squeeze it until it is tiny, but it stays just as heavy.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../black-holes.html">Black holes</a></nav>
+<main>
+<section class="band q" id="black-hole-sun"><div class="in">
+<div class="pic"><svg id="bk" viewBox="0 0 600 360" role="img" aria-label="The Sun shrinks to a tiny dark dot, and the planets keep circling it in the dark. Next to Mount Everest the black hole is a black ball 6 km wide. Stars look stretched around the black hole, and the clock of a little robot near it runs slower than a clock on Earth. One comet flies past the hole, and one falls in."></svg>
+<div class="ctl"><div class="row"><label for="bkr">Drag to shrink the Sun</label><button id="bkb" type="button">Play</button></div><input id="bkr" type="range" min="0" max="100" step="0.1" value="0"><output for="bkr" id="bko"></output></div></div>
+<div><h1>What happens when the Sun becomes a black hole?</h1>
+<p>In <a href="black-hole-visit.html">another question</a> a black hole flies in from outside. Now our own Sun turns into one! We squeeze it until it is tiny, but it stays just as heavy. What's your guess: would it suck us in?</p>
+<div class="big">The whole Sun: 6 km wide</div>
+<p>That is smaller than many cities! You could walk that far in an hour and a half. And Mount Everest is taller than this black hole.</p>
+<p><b>Would Earth fall in?</b> No! The black hole would pull on us just as hard as the Sun does now. So all the planets would keep going around, as if nothing had happened.</p>
+<p><b>What would we see?</b> After about 8 minutes it would get dark. The Moon and the planets would go dark too, because they only reflect sunlight. The black hole itself would be much too small to see. And it would get very cold, like when <a href="dark-earth.html">Earth goes dark</a>.</p>
+<p><b>What if a robot flew very close?</b> A black hole bends light, so the stars behind it would look stretched into rings. And time runs slower there! By our calculation, a clock 1 km above the edge would run only half as fast as a clock on Earth. (A real robot would be stretched like a noodle, so ours is only pretend.)</p>
+<p><b>Would it eat everything?</b> No, only things that come much too close.</p>
+<p class="wow">Don't worry: our Sun can never do this. It would have to be about 20 times heavier to become a black hole. In billions of years it will turn into a <a href="white-dwarf-sun.html">white dwarf</a> instead.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://svs.gsfc.nasa.gov/14620">NASA, how a black hole bends light</a> · <a href="https://www.nasa.gov/image-article/why-sun-wont-become-black-hole">NASA, the future of our Sun</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// The Sun becomes a black hole: it shrinks and the planets go on (until BKSIZE), how small it is (until BKNEAR), a robot flies close to it (until BKCOMET), and two comets
+const BKSIZE=.28,BKNEAR=.5,BKCOMET=.77,BKKM=25; // BKKM: pixels for each km next to the mountain
+const BKSTARS=Array.from({length:120},(_,i)=>({x:rnd(i+78100)*760,y:rnd(i+78300)*400-20,r:1+2*rnd(i+78500),c:['#ffeee2','#ffd98a','#9fdcf0','#ffb9a0'][i%4]}));
+$('bk').innerHTML=sky(14301)+`<defs>${EDGES}<clipPath id="bkk"><rect width="600" height="360"/></clipPath>${glow('bkh',[.4,'#ffc49a',.6],[1,'#ff7a59',0])}</defs><g id="bkg"></g>`;
+const bkShrink=(t,sec)=>{
+  const k=ease(clamp((t-.06)/.07)),dark=ease(clamp((t-.1)/.05)),X=300,Y=164,F=.6;
+  return`<g clip-path="url(#bkk)">${[[62,5,1.6,.5,0],[96,9,1,2.4,1],[140,11,.7,4.2,2],[186,7,.5,1.2,3],[262,24,.25,5.6,4]].map(([d,r,v,a,n])=>{const q=a+sec*v*.6,x=X+d*Math.cos(q),y=Y+d*F*Math.sin(q);return`<ellipse cx="${X}" cy="${Y}" rx="${d}" ry="${d*F}" fill="none" stroke="${n===2?'#6fd0c8':'#e0bfc0'}" stroke-width="2" stroke-dasharray="3 7" opacity="${n===2?.8:.45}"/>${planet(n,x,y,r,sec)}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r+.5}" fill="#110610" opacity="${(.62*dark).toFixed(2)}"/>`}).join('')}
+  ${k<1?`<circle cx="${X}" cy="${Y}" r="${(40*(1-k)).toFixed(1)}" fill="#ff7a59" opacity=".3"/><circle cx="${X}" cy="${Y}" r="${(28*(1-k)+1).toFixed(1)}" fill="#ffd98a"/>`:''}${k>.9?`<circle cx="${X}" cy="${Y}" r="16" fill="none" stroke="#ffc49a" stroke-width="2.5" stroke-dasharray="4 5"/><circle cx="${X}" cy="${Y}" r="2.5" fill="#050205" stroke="#ffc49a"/>`:''}</g>
+  <text x="24" y="342">${k<=0?'Our Sun today':k<1?'Squeeze!':'Dark, but the paths stay'}</text>`;
+};
+const bkSize=(t,sec)=>{
+  const k=ease(clamp((t-BKSIZE-.04)/.07)),B=290,h=8.85*BKKM,r=2.95*BKKM,X=204,M=440,dim=(x,a,b,s,side)=>`<path d="M${x} ${a}V${b}M${x-7} ${a}h14M${x-7} ${b}h14" stroke="#6fd0c8" stroke-width="3" stroke-linecap="round"/><text x="${x+side*14}" y="${(a+b)/2+8}" text-anchor="${side>0?'start':'end'}" style="fill:#6fd0c8">${s}</text>`;
+  return`<g clip-path="url(#bkk)"><path d="M${M-150} ${B}L${M-92} ${B-90}L${M-66} ${B-78}L${M} ${B-h}L${M+42} ${B-128}L${M+64} ${B-138}L${M+150} ${B}Z" fill="#6f5a78"/><path d="M${M-36} ${B-158}L${M} ${B-h}L${M+27} ${B-160}L${M+10} ${B-172}L${M-4} ${B-150}L${M-18} ${B-170}Z" fill="#ffeee2"/>
+  <g opacity="${k.toFixed(2)}"><circle cx="${X}" cy="${B-r}" r="${(r*1.5+2*Math.sin(sec*2)).toFixed(1)}" fill="url(#bkh)"/><circle cx="${X}" cy="${B-r}" r="${(r*mix(.2,1,k)).toFixed(1)}" fill="#050205" stroke="#ffd2b0" stroke-width="3"/>${dim(92,B-2*r,B,'6 km',-1)}</g><path d="M20 ${B}H580" stroke="#e0bfc0" stroke-width="4" stroke-linecap="round"/></g>
+  <text x="${M}" y="${B-h-12}" text-anchor="middle">Mount Everest: 8.8 km</text><text x="24" y="342">All of the Sun, in this little ball!</text>`;
+};
+const bkNear=(t,sec)=>{
+  // Every star is moved away from the hole, the way its gravity bends light, and it has a second, faint picture on the other side
+  const k=ease(clamp((t-BKNEAR-.04)/.12)),X=230,Y=160,r=mix(26,62,k),E=r*1.75;
+  const stars=BKSTARS.map(s=>{
+    const x=(s.x+sec*14)%760-80-X,y=s.y-Y,d=Math.hypot(x,y)||1,p=(d+Math.sqrt(d*d+4*E*E))/2,q=p-d,wide=Math.min(5,p/d)*s.r,one=(m,w,o)=>`<ellipse transform="translate(${(X+x/d*m).toFixed(1)} ${(Y+y/d*m).toFixed(1)}) rotate(${(Math.atan2(y,x)/DEG+90).toFixed(0)})" rx="${w.toFixed(1)}" ry="${s.r.toFixed(1)}" fill="${s.c}" opacity="${o.toFixed(2)}"/>`;
+    return one(p,wide,.9)+(q>r*1.02?one(-q,Math.min(5,q/d)*s.r,.7):'');
+  }).join('');
+  const clock=(x,y,turn,c)=>`<g transform="translate(${x} ${y})"><circle r="32" fill="#3a1730" stroke="${c}" stroke-width="5"/>${[0,90,180,270].map(a=>`<path d="M0-25v5" transform="rotate(${a})" stroke="#ffeee2" stroke-width="3" stroke-linecap="round"/>`).join('')}<path d="M0 0V-19" transform="rotate(${(turn%360).toFixed(1)})" stroke="${c}" stroke-width="4.5" stroke-linecap="round"/><circle r="4" fill="#ffeee2"/></g>`;
+  const slow=mix(.88,.5,k),sx=X+r+mix(84,22,k),base=(t-BKNEAR)*2200;
+  return`<g clip-path="url(#bkk)"><rect width="600" height="360" fill="#110610"/>${stars}<circle cx="${X}" cy="${Y}" r="${E.toFixed(1)}" fill="none" stroke="#ffeee2" stroke-width="2" opacity=".28"/><circle cx="${X}" cy="${Y}" r="${r.toFixed(1)}" fill="#050205" stroke="#ffc49a" stroke-width="2.5"/>
+  <g transform="translate(${sx.toFixed(1)} ${(Y+2*Math.sin(sec*3)).toFixed(1)})"><path d="M-10 9L-15 17M10 9L15 17" stroke="#e8e3ea" stroke-width="4" stroke-linecap="round"/><rect x="-12" y="-11" width="24" height="21" rx="6" fill="#e8e3ea"/><rect x="-8" y="-6" width="16" height="9" rx="4" fill="#2a0a10"/><circle cx="-3.5" cy="-1.5" r="2" fill="#6fd0c8"/><circle cx="3.5" cy="-1.5" r="2" fill="#6fd0c8"/><path d="M0-11v-7" stroke="#e8e3ea" stroke-width="3"/><circle cy="-20" r="3" fill="#ff7a59"/></g>
+  <rect x="432" y="24" width="146" height="262" rx="20" fill="#1b0b18" opacity=".88"/>${clock(505,90,base*slow,'#ff9a6a')}<text x="505" y="150" text-anchor="middle">Robot</text>${clock(505,208,base,'#6fd0c8')}<text x="505" y="268" text-anchor="middle">Earth</text></g><text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">${k<.9?'A brave robot flies closer…':'Its clock runs twice as slowly!'}</text>`;
+};
+const bkComet=(t,sec)=>{
+  const f=clamp((t-BKCOMET-.03)/.19),X=300,Y=164,one=clamp(f/.55),two=clamp((f-.45)/.4);
+  // The first comet flies around the hole and away again, on a real path (a parabola). The second one falls straight in
+  const v=mix(-2.45,2.45,one),p=q=>{const d=64/(1+Math.cos(q));return[X-d*Math.cos(q),Y+d*Math.sin(q)]},[ax,ay]=p(v),tail=(x,y,dx,dy)=>{const m=Math.hypot(dx,dy)||1;return`<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(dx/m*40).toFixed(1)} ${(dy/m*40).toFixed(1)}" stroke="#cfe6ff" stroke-width="8" stroke-linecap="round" opacity=".5"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="#eaf5ff"/>`},[bx,by]=p(v-.04);
+  const fall=two*two,cx=mix(-20,X-8,fall),cy=mix(40,Y-3,fall),flash=clamp((f-.83)/.03)*(1-clamp((f-.88)/.12));
+  return`<g clip-path="url(#bkk)"><path d="M${Array.from({length:41},(_,i)=>p(mix(-2.45,2.45,i/40)).map(n=>n.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="#8fc4ff" stroke-width="2.5" stroke-dasharray="4 8" opacity=".6"/><path d="M-20 40L${X} ${Y}" stroke="#ffc49a" stroke-width="2.5" stroke-dasharray="4 8" opacity=".6"/>
+  ${flash>0?`<circle cx="${X}" cy="${Y}" r="${(24+40*flash).toFixed(1)}" fill="url(#bkh)" opacity="${flash.toFixed(2)}"/>`:''}${one<1?tail(ax,ay,bx-ax,by-ay):''}${two>0&&two<1?tail(cx,cy,-320,-124):''}<circle cx="${X}" cy="${Y}" r="7" fill="#050205" stroke="#ffc49a" stroke-width="2.5"/></g><text x="24" y="342">${f<.5?'This comet flies past':f<.83?'This one flies straight at it…':'Gulp!'}</text>`;
+};
+const drawBK=(t=$('bkr').value/100,sec=0)=>{
+  $('bkg').innerHTML=inTurn(t,[0,()=>bkShrink(t,sec)],[BKSIZE,()=>bkSize(t,sec)],[BKNEAR,()=>bkNear(t,sec)],[BKCOMET,()=>bkComet(t,sec)]);
+  tell('bko',t<.06?'The planets circle the Sun. (Sizes and distances are not to scale.)':t<.13?'We squeeze the Sun until it is a black hole.':t<BKSIZE?'It gets dark. But the Sun is just as heavy as before, so all the planets stay on their paths!':t<BKNEAR?'The whole Sun would now be a ball only 6 km wide. Mount Everest is taller than that!':t<BKNEAR+.14?'A black hole bends light, so the stars behind it look moved and stretched.'
+    :t<BKCOMET?'Very close to the black hole, time runs slower. For the robot 1 hour goes by, and on Earth 2 hours.':t<BKCOMET+.13?'A black hole is not a vacuum cleaner. A comet that flies past just keeps going.':'Only things that come much too close fall in.');
+};
+player('bk',[[0,0],[3,.06],[5.5,.15],[9,BKSIZE],[11,BKSIZE+.05],[17,BKNEAR],[19,BKNEAR+.04],[23,BKNEAR+.16],[28,BKCOMET],[30,BKCOMET+.03],[38,.99],[39,1],[40,1]],drawBK);
+}
+</script>
+</body>
+</html>

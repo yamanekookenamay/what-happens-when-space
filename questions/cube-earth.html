@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Earth becomes a cube? · What Happens When… Space</title>
+<meta name="description" content="Let's squash Earth into a giant block with six flat sides. Each side would be about 10,000 km long! Where would the oceans go?">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../earth.html">Earth</a></nav>
+<main>
+<section class="band q" id="cube-earth"><div class="in">
+<div class="pic"><svg id="cu" viewBox="0 0 600 360" role="img" aria-label="Round Earth turns into a cube, with the continents on its sides. The water flows to the middle of each side and makes six round seas, and the rest dries out. Then a child walks from the sea to a corner. The cube tips, so that the walk feels like climbing a giant mountain. At the end gravity pulls the cube back into a ball."></svg>
+<div class="ctl"><div class="row"><label for="cur">Drag to make a cube</label><button id="cub" type="button">Play</button></div><input id="cur" type="range" min="0" max="100" step="0.1" value="0"><output for="cur" id="cuo"></output></div></div>
+<div><h1>What happens when Earth becomes a cube?</h1>
+<p>Let's squash Earth into a giant block with six flat sides. Each side would be about 10,000 km long!</p>
+<p><b>Where would the oceans go?</b> Water flows to the lowest place, and that is the middle of each side, because it is closest to the center of Earth. So there would be six round seas.</p>
+<div class="big">6 seas, each about 85 km deep</div>
+<p>That's our calculation. The deepest place in the ocean today is only about 11 km deep! And the seas would bulge up like giant drops.</p>
+<p><b>Could you walk to a corner?</b> The ground is flat, but it wouldn't feel flat! Gravity pulls toward the middle of Earth, so it would feel like climbing a mountain that gets steeper and steeper. At the corner you would weigh about a third less than in the middle of a side.</p>
+<p><b>Could you breathe there?</b> No. The air would gather around the seas, too. The edges and corners would stick out into space! People could live only on a narrow ring of land around each sea.</p>
+<p><b>When would the Sun rise?</b> On a flat side, it would be morning almost everywhere at once.</p>
+<p class="wow">Could it stay a cube? No! Big worlds have strong gravity. It pulls from all sides, and even rock gives way, until everything is round. Only small space rocks can have funny shapes. Saturn's little moon Pan looks like a ravioli!</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.scienceabc.com/nature/universe/what-if-the-earth-were-a-cube">ScienceABC, Earth as a cube</a> · <a href="https://spaceplace.nasa.gov/planets-round">NASA Space Place, why planets are round</a> · <a href="https://science.nasa.gov/missions/cassini/cassini-reveals-strange-shape-of-saturns-moon-pan/">NASA, the ravioli moon</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Earth as a cube: it changes shape and the water moves (until CUWALK), a walk to the corner (until CUROUND), and back to a ball
+const CUWALK=.52,CUROUND=.82,CUN=16;
+const inLand=(lon,lat)=>LANDS.some(l=>{let c=false;for(let i=0,j=l.length-1;i<l.length;j=i++){const[a,b]=l[i],[p,q]=l[j];if(b>lat!==q>lat&&lon<(p-a)*(lat-b)/(q-b)+a)c=!c}return c});
+const CUSIDES=[[[0,0,1],[1,0,0],[0,1,0]],[[0,0,-1],[-1,0,0],[0,1,0]],[[1,0,0],[0,0,-1],[0,1,0]],[[-1,0,0],[0,0,1],[0,1,0]],[[0,1,0],[1,0,0],[0,0,-1]],[[0,-1,0],[1,0,0],[0,0,1]]]; // for each side: which way it looks, its right and its up
+const cuPoint=([n,a,b],u,v,k)=>{ // k: 0 is a ball, 1 a cube of the same size inside
+  const p=n.map((x,i)=>x+a[i]*Math.tan(u*Math.PI/4)+b[i]*Math.tan(v*Math.PI/4)),m=Math.hypot(...p),q=n.map((x,i)=>x+a[i]*u+b[i]*v);
+  return p.map((x,i)=>mix(x/m,q[i]*.806,k));
+};
+const CUCELLS=CUSIDES.flatMap(side=>Array.from({length:CUN*CUN},(_,i)=>{
+  const u=(i%CUN)*2/CUN-1,v=Math.floor(i/CUN)*2/CUN-1,w=2/CUN,c=cuPoint(side,u+w/2,v+w/2,0),lat=Math.asin(c[1])/DEG,lon=Math.atan2(c[0],c[2])/DEG;
+  return{side,at:[[u,v],[u+w,v],[u+w,v+w],[u,v+w]],kind:Math.abs(lat)>74?2:inLand(lon,lat)?1:0};
+}));
+$('cu').innerHTML=sky(8701)+`<defs><clipPath id="cuk"><rect width="600" height="360"/></clipPath></defs><g id="cug"></g>`;
+// k: how much of a cube, dry: how much of the water has run to the middle of each side
+const cuEarth=(x,y,R,k,dry,spin,nod)=>{
+  const turn=([a,b,c])=>{const X=a*Math.cos(spin)+c*Math.sin(spin),Z=-a*Math.sin(spin)+c*Math.cos(spin);return[X,b*Math.cos(nod)-Z*Math.sin(nod),b*Math.sin(nod)+Z*Math.cos(nod)]};
+  const spot=(p,g=1)=>{const q=turn(p);return[x+R*g*q[0],y-R*g*q[1],q[2]]},groups={},sun=[-.45,.55,.7];
+  for(const c of CUCELLS){
+    const P=c.at.map(([u,v])=>turn(cuPoint(c.side,u,v,k))),[a,b,,d]=P,e=[0,1,2].map(i=>b[i]-a[i]),f=[0,1,2].map(i=>d[i]-a[i]);
+    const n=[e[1]*f[2]-e[2]*f[1],e[2]*f[0]-e[0]*f[2],e[0]*f[1]-e[1]*f[0]],m=Math.hypot(...n);
+    if(n[2]/m<=.001)continue;
+    const light=Math.round(clamp((n[0]*sun[0]+n[1]*sun[1]+n[2]*sun[2])/m*.7+.35)*14),key=c.kind+'|'+light;
+    groups[key]=(groups[key]||'')+`M${P.map(p=>`${(x+R*p[0]).toFixed(1)} ${(y-R*p[1]).toFixed(1)}`).join('L')}Z`;
+  }
+  const cells=Object.entries(groups).map(([key,d])=>{const[kind,l]=key.split('|').map(Number),wet=[[47,143,176],[105,179,107],[238,246,245]][kind],bare=[[196,158,128],[176,132,104],[226,214,214]][kind],base=wet.map((w,i)=>mix(w,bare[i],dry)),c=tint([24,10,24],base,mix(.45,1,l/14));return`<path d="${d}" fill="${c}" stroke="${c}" stroke-width=".9"/>`}).join('');
+  const seas=dry>0?CUSIDES.map(side=>{
+    if(turn(side[0])[2]<.12)return'';
+    const oval=(r,h)=>Array.from({length:36},(_,i)=>{const[X,Y]=spot(side[0].map((n,j)=>n*(.806+h)+side[1][j]*r*Math.cos(i*DEG*10)+side[2][j]*r*Math.sin(i*DEG*10)));return`${X.toFixed(1)} ${Y.toFixed(1)}`}).join('L');
+    return`<g opacity="${dry.toFixed(2)}"><path d="M${oval(.235,.004)}Z" fill="#69b36b"/><path d="M${oval(.205,.008)}Z" fill="#2582a6"/><path d="M${oval(.17,.03)}Z" fill="#2f8fb0"/><path d="M${oval(.09,.045)}Z" fill="#5fb6cf"/><path d="M${oval(.27,.03)}Z" fill="#bfe9ff" opacity=".22"/></g>`}).join(''):'';
+  return cells+seas;
+};
+const cuBall=(t,sec)=>{
+  const back=t>.7,k=back?1-ease(clamp((t-CUROUND-.03)/.1)):ease(clamp((t-.06)/.16)),dry=back?k:ease(clamp((t-.27)/.13));
+  return`<g clip-path="url(#cuk)">${cuEarth(300,156,120,k,dry,sec*.35+.5,.5)}</g><text x="24" y="342">${back?k>.6?'Gravity pulls and pulls…':k>.02?'The corners sink down':'Round again!':t<.06?'Earth today':k<1?'Squash, squash!':dry<.5?'Where does the water go?':'6 seas and dry corners'}</text>`;
+};
+const cuHike=(t,sec)=>{
+  const u=ease(clamp((t-CUWALK-.04)/(CUROUND-CUWALK-.1))),go=mix(.27,.985,u),tip=45*go**1.5,x=300,y=222,h=100,lean=u>.001&&u<.999?Math.sin(sec*8)*5:0;
+  const drops=`<path d="M-29-${h}Q0-${h+20} 29-${h}Z" fill="#2f8fb0"/>`,air=`<path d="M-40-${h}Q0-${h+44} 40-${h}Z" fill="#bfe9ff" opacity=".3"/>`;
+  return`<g clip-path="url(#cuk)"><g transform="translate(${x} ${y}) rotate(${(-tip).toFixed(2)})"><rect x="-${h}" y="-${h}" width="${2*h}" height="${2*h}" fill="#b08468"/><rect x="-${h-16}" y="-${h-16}" width="${2*h-32}" height="${2*h-32}" fill="#8a5a48"/><circle r="52" fill="#ff9a5c"/><circle r="24" fill="#ffe08a"/>
+  ${[0,90,180,270].map(a=>`<g transform="rotate(${a})">${air}${drops}</g>`).join('')}${[29,-39].map(a=>`<path d="M${a}-${h}h10" stroke="#69b36b" stroke-width="7"/>`).join('')}</g>
+  ${(()=>{const a=-tip*DEG,px=h*go,py=-h,X=x+px*Math.cos(a)-py*Math.sin(a),Y=y+px*Math.sin(a)+py*Math.cos(a);return`<path d="M${X.toFixed(1)} ${(Y+12).toFixed(1)}V${(Y+52).toFixed(1)}m-9-10l9 10l9-10" fill="none" stroke="#ffeee2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${kid(X,Y+1,.92,'#ff7a59',go>.33?1:0,lean)}`})()}</g>
+  <text x="24" y="38">You weigh ${Math.round(mix(100,65,go**2))}%</text><text x="24" y="342">${u<.05?'By the sea':u<.6?'It feels like a hill':u<.98?'Steeper and steeper!':'On top!'}</text>`;
+};
+const drawCU=(t=$('cur').value/100,sec=0)=>{
+  $('cug').innerHTML=inTurn(t,[0,()=>cuBall(Math.min(t,.6),sec)],[CUWALK,()=>cuHike(t,sec)],[CUROUND,()=>cuBall(Math.max(t,.8),sec)]);
+  tell('cuo',t<.06?'This is Earth today: round, with one big ocean.':t<.26?'We squash it into a cube with six flat sides.':t<CUWALK?'Water flows to the lowest place: the middle of each side. The air gathers there too. (The seas are drawn bigger than they would be.)':t<.6?'Let\'s walk from the sea to a corner. Gravity pulls toward the middle of Earth…':t<.74?'…so the flat ground feels like a mountain. There is no air up here. Space suit on!':t<CUROUND?'At the corner you weigh about a third less. What a view!':t<.95?'But gravity never stops pulling. The corners sink, and the cube gets rounder and rounder.':'Round again! That is why all big planets are balls.');
+};
+player('cu',[[0,0],[2.5,.06],[7,.24],[11.5,.42],[14,CUWALK],[16,CUWALK+.05],[23,CUROUND-.05],[25.5,CUROUND],[31,.95],[34,1],[35,1]],drawCU);
+}
+</script>
+</body>
+</html>

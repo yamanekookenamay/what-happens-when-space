@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Betelgeuse replaces the Sun? · What Happens When… Space</title>
+<meta name="description" content="Betelgeuse is the bright orange-red star on the shoulder of Orion. You can say it like &quot;beetle juice&quot;!">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../stars.html">Stars</a></nav>
+<main>
+<section class="band q" id="betelgeuse-sun"><div class="in">
+<div class="pic"><svg id="bt" viewBox="0 0 600 360" role="img" aria-label="The Sun and the paths of the first five planets, seen from above. The giant red star Betelgeuse takes the Sun's place and grows past the paths of Mercury, Venus, Earth and Mars. Its edge puffs in and out before it reaches Jupiter's path. Then we zoom far out, and Earth finds a place 10 times farther away than Neptune."></svg>
+<div class="ctl"><div class="row"><label for="btr">Drag to swap the stars</label><button id="btb" type="button">Play</button></div><input id="btr" type="range" min="0" max="100" step="0.1" value="0"><output for="btr" id="bto"></output></div></div>
+<div><h1>What happens when Betelgeuse replaces the Sun?</h1>
+<p><b>Betelgeuse</b> is the bright orange-red star on the shoulder of Orion. You can say it like "beetle juice"! It's a red supergiant, a huge star near the end of its life.</p>
+<p><b>How far would its surface reach?</b> Past Mercury, past Venus, past Earth and past Mars! All four would be inside the star. A study from 2020 says the surface would end about two thirds of the way to Jupiter.</p>
+<div class="big">About 760 Suns wide</div>
+<p><b>Is that number exact?</b> No! Older measurements made the star bigger, so that it would reach Jupiter's path or go even farther. Betelgeuse is hard to measure. It is hundreds of light-years away, its edge is blurry like a cloud, and it swells and shrinks.</p>
+<p><b>What would happen to Earth?</b> It couldn't stay where it is now. Betelgeuse gives off almost 90,000 times more light than the Sun! By our calculation, Earth would have to move about 300 times farther out to get as much light as today. That's 10 times farther than Neptune.</p>
+<p>Out there, the daylight would be more orange. And one trip around the star would take more than 1,000 years. Nobody would ever have a first birthday!</p>
+<p class="wow">One day Betelgeuse will explode as a supernova, probably in about 100,000 years. Don't worry: it is far enough away to be safe. From Earth it would look like a very bright star, almost like a half Moon squeezed into one dot!</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.sci.news/astronomy/betelgeuse-size-distance-08957.html">Sci.News, the new size of Betelgeuse</a> · <a href="https://science.nasa.gov/universe/what-is-betelgeuse-inside-the-strange-volatile-star">NASA, what is Betelgeuse?</a> · <a href="https://en.wikipedia.org/wiki/Betelgeuse">Wikipedia, Betelgeuse in numbers</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Betelgeuse in the Sun's place: seen from above with true distances until BTFAR, then we zoom out to look for a good place for Earth. Distances are in Earth's distances from the Sun
+const BTFAR=.66,BTX=300,BTY=164,BTEDGE=3.55,BTSOFT=2.97,BTGOOD=300; // BTEDGE, BTSOFT: two measured sizes of the star, 764 and 640 Suns; BTGOOD: where Earth would get as much light as today
+const BTWORLDS=[['Mercury',.39,4,'#b9a3ad',.6],['Venus',.72,5.5,'#e8c07a',2.5],['Earth',1,6,'#2f8fb0',4.6],['Mars',1.52,5,'#d9704a',5.8],['Jupiter',5.2,14,'#d9a27c',3.75]];
+const BTSPOTS=Array.from({length:15},(_,i)=>({a:rnd(i+28100)*6.283,o:.15+.65*rnd(i+28300),r:.1+.15*rnd(i+28500),p:rnd(i+28700)*6.283}));
+const BTROCKS=Array.from({length:90},(_,i)=>({a:rnd(i+28900)*6.283,o:2.15+1.1*rnd(i+29100),r:.7+rnd(i+29300)}));
+$('bt').innerHTML=sky(6901)+`<defs><clipPath id="btk"><rect width="600" height="360"/></clipPath>${glow('bth',[.55,'#ff7a59',.55],[1,'#d43d51',0])}${glow('bts',[0,'#ffc07a'],[.7,'#ff7a45'],[1,'#d8452f'])}</defs><g id="btg"></g>`;
+const btStar=(r,sec)=>{
+  const edge=Array.from({length:72},(_,k)=>{const a=k*Math.PI/36,d=r*(1+.018*Math.sin(a*5+sec*.7)+.014*Math.sin(a*8-sec*.5));return`${(BTX+d*Math.cos(a)).toFixed(1)} ${(BTY+d*Math.sin(a)).toFixed(1)}`}).join('L');
+  return`<circle cx="${BTX}" cy="${BTY}" r="${(r*1.4).toFixed(1)}" fill="url(#bth)"/><path d="M${edge}Z" fill="url(#bts)"/>${BTSPOTS.map(b=>`<circle cx="${(BTX+r*b.o*Math.cos(b.a)).toFixed(1)}" cy="${(BTY+r*b.o*Math.sin(b.a)).toFixed(1)}" r="${(r*b.r*(1+.2*Math.sin(sec*.8+b.p))).toFixed(1)}" fill="#ffd2a0" opacity="${(.2+.08*Math.sin(sec*.8+b.p)).toFixed(2)}"/>`).join('')}`;
+};
+const btNear=(t,sec)=>{
+  const K=28,grow=ease(clamp((t-.08)/.27)),puff=ease(clamp((t-.4)/.05)),size=mix(.12,mix(BTEDGE,mix(BTSOFT,BTEDGE,.5+.5*Math.sin(sec*1.1)),puff),grow),old=clamp((t-.52)/.04);
+  const ring=(d,c,o=.65)=>`<circle cx="${BTX}" cy="${BTY}" r="${(d*K).toFixed(1)}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="3 7" opacity="${o}"/>`;
+  const worlds=BTWORLDS.map(([name,d,s,c,a])=>{
+    const in_=clamp((size-d)/.25),A=a+sec*.25/d**1.5,X=BTX+d*K*Math.cos(A),Y=BTY+d*K*Math.sin(A);
+    return`${in_>0?ring(d,'#2a0a10',.55):ring(d,'#e0bfc0')}${in_<1?`<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${(s*(1-in_)).toFixed(1)}" fill="${c}"/>`:''}`}).join('');
+  const names=BTWORLDS.slice(0,4).map(([name,d,,c],i)=>{const gone=size>d,Y=70+i*42;return`<g opacity="${clamp((t-.02)/.03).toFixed(2)}"><circle cx="22" cy="${Y-8}" r="9" fill="${c}"/><text x="38" y="${Y}">${name}</text>${gone?`<path d="M131 ${Y-8}h18m-7-6l7 6-7 6" fill="none" stroke="#ff7a59" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`:''}</g>`}).join('');
+  return`<g fill="#b9a3ad">${BTROCKS.map(p=>`<circle cx="${(BTX+p.o*K*Math.cos(p.a+sec*.04)).toFixed(1)}" cy="${(BTY+p.o*K*Math.sin(p.a+sec*.04)).toFixed(1)}" r="${p.r.toFixed(1)}"/>`).join('')}</g>
+  ${grow>0?btStar(size*K,sec):`<circle cx="${BTX}" cy="${BTY}" r="6" fill="#ffd98a" opacity=".4"/><circle cx="${BTX}" cy="${BTY}" r="3.4" fill="#ffd98a"/>`}${worlds}
+  ${old?`<circle cx="${BTX}" cy="${BTY}" r="${5.2*K+6}" fill="none" stroke="#ff7a59" stroke-width="12" opacity="${(.3*old).toFixed(2)}"/>`:''}
+  ${names}<text x="462" y="100">Jupiter</text><text x="24" y="342">${t<.08?'Our Sun is tiny here':t<.35?'It grows and grows!':t<.4?'Inside the star!':old<.5?'Its edge puffs in and out':'Maybe even to Jupiter?'}</text>`;
+};
+const btFar=(t,sec)=>{
+  const zoom=ease(clamp((t-BTFAR-.02)/.12)),K=28*Math.exp(Math.log(.5/28)*zoom),go=ease(clamp((t-BTFAR-.15)/.1)),d=mix(30,BTGOOD,go),a=-.5+sec*.05,X=BTX+d*K*Math.cos(a),Y=BTY+d*K*Math.sin(a);
+  const ring=(q,c,o)=>q*K<420?`<circle cx="${BTX}" cy="${BTY}" r="${(q*K).toFixed(1)}" fill="none" stroke="${c}" stroke-width="2.2" stroke-dasharray="3 7" opacity="${o}"/>`:'',seen=clamp((zoom-.97)*40);
+  return`<g clip-path="url(#btk)">${ring(5.2,'#d9a27c',(1-zoom).toFixed(2))}${ring(30,'#7fa6ff',.9)}${ring(BTGOOD,'#6fd0c8',(.9*seen).toFixed(2))}${btStar(Math.max(4.5,BTEDGE*K),sec)}</g>
+  ${seen?`<g opacity="${seen.toFixed(2)}"><path d="M${BTX-12} ${BTY-13}L212 118" stroke="#ffeee2" stroke-width="2.5"/><text x="206" y="112" text-anchor="end">Neptune's path</text>
+  <circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="19" fill="#ffc49a" opacity=".25"/><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="13" fill="#2f8fb0"/>${landOn({x:X,y:Y,r:13,spin:sec*.6,nod:.3})}<text x="${(X+22).toFixed(1)}" y="${(Y+8).toFixed(1)}">Earth</text></g>`:''}
+  <text x="24" y="342">${zoom<1?'Zooming far out…':go<1?'Let\'s move Earth…':'300 times farther away'}</text>`;
+};
+const drawBT=(t=$('btr').value/100,sec=0)=>{
+  $('btg').innerHTML=inTurn(t,[0,()=>btNear(t,sec)],[BTFAR,()=>btFar(t,sec)]);
+  tell('bto',t<.08?'The Sun and the first five planets, seen from above. The distances are to scale.':t<.35?'Now Betelgeuse takes the Sun\'s place. Its surface reaches one path after another!':t<.4?'Mercury, Venus, Earth and Mars would all be inside the star.':t<.52?'Its edge is blurry, and it swells and shrinks. So nobody knows its exact size.':t<BTFAR?'New measurements say it ends before Jupiter. Older ones said it reaches Jupiter\'s path, or even farther.':t<BTFAR+.16?'Could Earth stay anywhere? Let\'s zoom out to find a place that is not too hot.':'Here Earth would get as much light as today: 300 times farther away than now, and 10 times farther than Neptune!');
+};
+player('bt',[[0,0],[3,.08],[11,.35],[13.5,.4],[18,.52],[22,BTFAR],[27,BTFAR+.15],[30,BTFAR+.26],[34,1],[35,1]],drawBT);
+}
+</script>
+</body>
+</html>

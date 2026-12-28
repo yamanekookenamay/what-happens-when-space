@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Earth goes dark? · What Happens When… Space</title>
+<meta name="description" content="Imagine the Sun switched off. We wouldn't notice right away, because sunlight takes about 8 minutes to get here. Then the sky goes black.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../earth.html">Earth</a></nav>
+<main>
+<section class="band q" id="dark-earth"><div class="in">
+<div class="pic"><svg id="ea" viewBox="0 0 600 360" role="img" aria-label="Earth getting darker and icier"></svg>
+<div class="ctl"><label for="ear">Drag to turn off the Sun</label><input id="ear" type="range" min="0" max="3" step="1" value="1"><output for="ear" id="eao"></output>
+<a class="video" href="https://www.youtube.com/shorts/Xw-X1e4Xvx4" target="_blank" rel="noopener">Watch the video on YouTube</a></div></div>
+<div><h1>What happens when Earth goes dark?</h1>
+<p>Imagine the Sun switched off. We wouldn't notice right away, because sunlight takes about 8 minutes to get here.</p>
+<p>Then the sky goes black. The Moon disappears too, because it only shines by reflecting sunlight. We could still see the stars.</p>
+<div class="big">−73 °C after one year</div>
+<p>Plants need light, so most would die. The tops of the oceans would freeze, but deep water could stay liquid for a long time, warmed by heat from inside Earth.</p>
+<p class="wow">Don't worry: the Sun can't just switch off. It has about 5 billion years of fuel left.</p>
+<p><b>Bonus:</b> what if Earth turned into a black hole? You would have to squash the whole planet to the size of a marble!</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.popsci.com/science/article/2013-07/if-sun-went-out-how-long-could-life-earth-survive/">Popular Science, Sun going out</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+const E=[
+ ['#2f8fb0','#69b36b',0,0,'The Sun is on. Everything is normal.'],
+ ['#173a4d','#28483a',.0,.25,'8 minutes later: the last sunlight arrives, then it is night everywhere.'],
+ ['#1d3b4e','#3d5555',.35,.3,'1 week later: colder than −18 °C on average. Ponds are frozen.'],
+ ['#5f7f8f','#a9bcc2',.8,.35,'1 year later: about −73 °C. Ice covers the tops of the oceans.']];
+const drawEA=()=>{
+  const k=+$('ear').value,[sea,land,ice,dk,msg]=E[k];
+  $('ea').innerHTML=sky(31)+`<defs><clipPath id="ec"><circle cx="350" cy="180" r="130"/></clipPath></defs>
+  <circle cx="0" cy="180" r="92" fill="${k?'#2b1025':'#ff7a59'}"/><circle cx="0" cy="180" r="74" fill="${k?'#210b1c':'#ffd2b0'}"/>
+  <circle cx="350" cy="180" r="130" fill="${sea}"/><g clip-path="url(#ec)">
+  <path d="M250 90q50-40 95-12 22 30-12 48-10 30-36 34-34-8-50-34ZM322 190q44-10 58 22 0 44-34 82-24-26-26-58ZM410 100q50-24 90 20v90q-40 10-52-30-44-24-38-80Z" fill="${land}"/>
+  <g fill="#eef6f5" opacity="${ice}"><path d="M200 40H500V${80+k*12}q-70 34-150 6t-150 8ZM200 330H500V${290-k*12}q-80-28-150 0t-150-8Z"/><circle cx="300" cy="190" r="34"/><circle cx="430" cy="225" r="40"/></g>
+  <circle cx="${300}" cy="180" r="170" fill="none" stroke="#110610" stroke-width="80" opacity="${.3+dk}"/></g>
+  <text x="14" y="${310}">${k?'Sun: off':'Sun: on'}</text>`;
+  $('eao').textContent=msg;
+};
+$('ear').addEventListener('input',drawEA);
+drawEA();
+}
+</script>
+</body>
+</html>

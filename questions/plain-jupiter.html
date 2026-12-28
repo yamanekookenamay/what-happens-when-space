@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Jupiter loses its stripes? · What Happens When… Space</title>
+<meta name="description" content="Jupiter's stripes are clouds! The light stripes are high white clouds.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../planets.html">Planets</a></nav>
+<main>
+<section class="band q" id="plain-jupiter"><div class="in">
+<div class="pic"><svg id="js" viewBox="0 0 600 360" role="img" aria-label="Jupiter's brown and white stripes fade until it is a pale ball with only the Great Red Spot. A side view shows white clouds closing a gap above brown clouds. A fast spinning Jupiter with many stripes stands next to a slow one with one wide stripe and big swirls. In a telescope one dark stripe vanishes in 2010 and comes back."></svg>
+<div class="ctl"><div class="row"><label for="jsr">Drag to take the stripes away</label><button id="jsb" type="button">Play</button></div><input id="jsr" type="range" min="0" max="100" step="0.1" value="0"><output for="jsr" id="jso"></output></div></div>
+<div><h1>What happens when Jupiter loses its stripes?</h1>
+<p>Jupiter's stripes are clouds! The light stripes are high white clouds. In the dark stripes there are fewer white clouds, so we can look down to the brown ones below. What's your guess: could the stripes really go away?</p>
+<p><b>Way 1: cover them up.</b> If white clouds grew over the dark stripes, Jupiter would be a pale, creamy ball. Our guess: the <b>Great Red Spot</b> would still be there, and it would be super easy to see.</p>
+<div class="big">It really happened!</div>
+<p>In 2010 one of Jupiter's two big dark stripes turned white! The dry winds that keep it clear had calmed down, and white clouds covered it. At the end of the year it started to come back. This happens again and again, every few years or decades.</p>
+<p><b>Way 2: slow Jupiter down.</b> Jupiter is giant, but it spins once in only 10 hours. The fast spin helps to pull its winds into many stripes. On computers, planets that spin slowly get only a few wide ones.</p>
+<p><b>Would Jupiter be different inside?</b> With way 1, no. It would be just as big and just as heavy, and its moons wouldn't notice. The winds under the clouds go down about 3,000 km, so hiding them doesn't stop them.</p>
+<p class="wow">Jupiter already has places without stripes: its poles! The spacecraft <b>Juno</b> saw giant storms there, packed side by side. Around the north pole, eight of them stand in a ring around a ninth one. Each is about 4,000 km wide or more!</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.jpl.nasa.gov/news/stripes-are-back-in-season-on-jupiter/">NASA, the lost stripe of Jupiter</a> · <a href="https://www.jpl.nasa.gov/news/nasa-juno-finds-jupiters-jet-streams-are-unearthly/">NASA, deep stripes and storms at the poles</a> · <a href="https://arxiv.org/abs/1411.4731">Showman and others, winds on fast and slow planets</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Jupiter without stripes: they fade (until JSWHY), why that can happen (until JSSPIN), a fast and a slow Jupiter (until JSREAL), and the stripe that vanished in 2010
+const JSWHY=.28,JSSPIN=.53,JSREAL=.76,JSPALE=[240,222,202];
+$('js').innerHTML=sky(12901)+`<defs>${EDGES}<clipPath id="jsk"><rect width="600" height="360"/></clipPath><clipPath id="jsc"><circle r="100"/></clipPath><clipPath id="jse"><circle cx="300" cy="146" r="124"/></clipPath></defs><g id="jsg"></g>`;
+// Jupiter from close by, with its spot in front. pale: how far each stripe has turned white, by its number
+const jsBall=(x,y,r,sec,pale)=>`<g transform="translate(${x} ${y}) scale(${(r/100).toFixed(3)})"><g clip-path="url(#jsc)"><circle r="100" fill="#c9a48c"/>${STRIPES.map((s,i)=>`<path d="M${Array.from({length:14},(_,k)=>{const q=-104+k*16;return`${q} ${(s.y+(i?3:0)*Math.sin(q*.07+sec*s.wind*.02+i*2)).toFixed(1)}`}).join('L')}V104H-104Z" fill="${tint(s.c,JSPALE,pale(i))}"/>`).join('')}
+  <ellipse cx="${(26+5*Math.sin(sec*.3)).toFixed(1)}" cy="34" rx="22" ry="11.5" fill="#d9583c" stroke="#ffe2c4" stroke-width="3"/></g></g>`;
+const jsFade=(t,sec)=>{
+  const u=clamp((t-.05)/.16);
+  return`${jsBall(300,158,128,sec,i=>.97*ease(clamp(u*2.4-(i*5%8)/8*1.4)))}<text x="24" y="342">${u<=0?'Jupiter today':u<1?'Fading…':'No stripes!'}</text>`;
+};
+const jsClouds=(t,sec)=>{
+  const k=ease(clamp((t-JSWHY-.09)/.1)),puffs=(x,n,o)=>Array.from({length:n},(_,i)=>`<circle cx="${(x+i*24+4*Math.sin(sec+i*2)).toFixed(1)}" cy="${(176+(i%2)*10).toFixed(1)}" r="${18+(i*7)%9}" fill="#fff6ea" opacity="${o}"/>`).join('');
+  return`<g clip-path="url(#jsk)"><path d="M0 250Q75 238 150 250T300 250T450 250T600 250V312H0Z" fill="#a8623f"/><path d="M0 272Q75 260 150 272T300 272T450 272T600 272V312H0Z" fill="#8a4c30"/>
+  <g fill="none" stroke="#6fd0c8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="${(1-k).toFixed(2)}">${[260,300,340].map(x=>{const f=4*Math.sin(sec*3+x);return`<path d="M${x} ${(146+f).toFixed(1)}v64m-9-10l9 11 9-11"/>`}).join('')}</g>
+  ${puffs(-6,10,1)}${puffs(390,10,1)}<g transform="translate(0 ${(-40*(1-k)).toFixed(1)})" opacity="${k.toFixed(2)}">${puffs(232,7,1)}</g>
+  <g stroke="#ffeee2" stroke-width="2.5"><rect x="60" y="54" width="160" height="42" fill="#fff0dc"/><rect x="220" y="54" width="160" height="42" fill="${tint([168,98,63],[255,240,220],k)}"/><rect x="380" y="54" width="160" height="42" fill="#fff0dc"/></g></g>
+  <text x="300" y="38" text-anchor="middle">What we see from above</text><text x="24" y="342">${k<.05?'Dry wind keeps a gap open':k<.95?'The wind calms down…':'White clouds hide the brown'}</text>`;
+};
+const jsSpin=(t,sec)=>{
+  const y=150,arrow=(x,n,c)=>`<path d="M${x-50} ${y+100}q50 26 100 0m-16-5l17 4-6 16" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${n?'12 10':'none'}" stroke-dashoffset="${n?(-sec*50%22).toFixed(1):0}"/>`;
+  const curl=(x,h,s,c)=>`<g transform="translate(${x} ${h}) rotate(${(sec*8).toFixed(1)}) scale(${s})" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"><path d="M-22 0A22 22 0 0 1 22 0A17 17 0 0 1-10 6A11 11 0 0 1 10 0"/></g>`;
+  return`${jove(155,y,84,sec,sec*2)}<g transform="translate(445 ${y}) scale(.84)"><g clip-path="url(#jsc)"><circle r="100" fill="#ead2b8"/><path d="M-104-24Q0-12 104-24V24Q0 36-104 24Z" fill="#c08a68"/>${curl(-38,-60,.95,'#b9764f')}${curl(34,-58,.8,'#fff3e2')}${curl(-36,66,.8,'#fff3e2')}${curl(36,64,1,'#b9764f')}</g></g>${arrow(155,1,'#ffd98a')}${arrow(445,0,'#e0bfc0')}
+  <text x="155" y="40" text-anchor="middle">Fast spin: 10 hours</text><text x="445" y="40" text-anchor="middle">Slow spin</text><text x="155" y="312" text-anchor="middle">Many stripes</text><text x="445" y="312" text-anchor="middle">One wide stripe</text>`;
+};
+const jsYear=(t,sec)=>{
+  const u=clamp((t-JSREAL-.03)/.18),lost=ease(clamp((u-.15)/.2))*(1-ease(clamp((u-.65)/.25)));
+  return`<circle cx="300" cy="146" r="124" fill="#0b0614"/><g clip-path="url(#jse)">${jsBall(300,146,92,sec,i=>i===4?.95*lost:0)}</g><circle cx="300" cy="146" r="124" fill="none" stroke="#6fd0c8" stroke-width="5"/>
+  ${lost>.5?`<path d="M116 170h88m-14-10l14 10-14 10" fill="none" stroke="#ffd98a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="150" style="fill:#ffd98a">Where is it?</text>`:''}<text x="300" y="320" text-anchor="middle">${u<.2?'2009: two dark stripes':u<.68?'2010: one is gone!':'2011: it is back'}</text>`;
+};
+const drawJS=(t=$('jsr').value/100,sec=0)=>{
+  $('jsg').innerHTML=inTurn(t,[0,()=>jsFade(t,sec)],[JSWHY,()=>jsClouds(t,sec)],[JSSPIN,()=>jsSpin(t,sec)],[JSREAL,()=>jsYear(t,sec)]);
+  tell('jso',t<.05?'Jupiter today, with its brown and white stripes.':t<.21?'One stripe after another turns pale.':t<JSWHY?'A creamy ball! Only the Great Red Spot is easy to see. That\'s our guess.':t<JSWHY+.09?'Way 1. In a dark stripe, dry wind blows down and keeps the white clouds away. We see the brown below.':t<JSSPIN?'When the wind calms down, white clouds close the gap. The dark stripe is hidden!'
+    :t<JSREAL?'Way 2. Jupiter spins very fast, and that helps to make many stripes. A slow Jupiter would have only a few wide ones.':t<JSREAL+.07?'This is a true story. In a telescope, Jupiter has two big dark stripes.':t<JSREAL+.15?'In 2010 one of them turned white!':'Then the dry wind came back, and so did the stripe.');
+};
+player('js',[[0,0],[3,.05],[8.5,.21],[11,JSWHY],[14.5,JSWHY+.09],[18,JSWHY+.19],[20.5,JSSPIN],[28,JSREAL],[30,JSREAL+.04],[38,.97],[39.5,1],[40.5,1]],drawJS);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when the Moon disappears for one day? · What Happens When… Space</title>
+<meta name="description" content="Let's give the Moon one day off! It vanishes tonight and comes back 24 hours later, right where it should be. What's your guess: who would notice first?">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../moon.html">Moon</a></nav>
+<main>
+<section class="band q" id="moon-day-off"><div class="in">
+<div class="pic"><svg id="mz" viewBox="0 0 600 360" role="img" aria-label="The full Moon vanishes with a puff, and the dark sky fills with stars. At the beach the tides get three times smaller. A dung beetle without moonlight walks in circles, and a lion watches in the dark. After 24 hours the Moon pops back, and three children jump for joy."></svg>
+<div class="ctl"><div class="row"><label for="mzr">Drag to hide the Moon</label><button id="mzb" type="button">Play</button></div><input id="mzr" type="range" min="0" max="100" step="0.1" value="0"><output for="mzr" id="mzo"></output></div></div>
+<div><h1>What happens when the Moon disappears for one day?</h1>
+<p>Let's give the Moon one day off! It vanishes tonight and comes back 24 hours later, right where it should be. What's your guess: who would notice first?</p>
+<p><b>People who look up.</b> If it was a full Moon, the night would suddenly get very dark. But far from city lights you would see thousands of stars and the Milky Way!</p>
+<div class="big">Tides: 3 times smaller</div>
+<p><b>The sea.</b> The Moon's gravity pulls the water up and down. The Sun pulls on the sea too, but its tides are smaller. So without the Moon, the tides would shrink to about one third. Our guess: the water would need a few days to calm down, like in a bathtub, so in just one day you might not even see it.</p>
+<p><b>The animals.</b> Some dung beetles use moonlight to roll their balls in a straight line. Without it, it's harder for them to stay on course. Lions catch the most on dark nights, so zebras should be careful!</p>
+<p><b>Would Earth fly away?</b> No! Earth circles the Sun, not the Moon. Today the Moon tugs Earth around in a small circle. Without the tug, Earth would end up only about 120 km from its usual place after one day. That's 1 hundredth of Earth's width!</p>
+<p><b>And if it never came back?</b> Then Earth's tilt could slowly change, and the seasons would get mixed up. But that takes a very, very long time, not one day.</p>
+<p class="wow">The Moon hides from us every month! At <b>new Moon</b> its sunny side faces away from us, and we can't see it for a day or two. Look for it: a few days later it comes back as a thin, bright smile.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.rmg.co.uk/stories/space-astronomy/what-would-happen-if-moon-disappeared">Royal Museums Greenwich, if the Moon disappeared</a> · <a href="https://www.sciencenews.org/article/moon-animals-light-behavior-lunar-phases">Science News, animals and moonlight</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// The Moon takes a day off: the night (until MZTIDE), the sea (until MZBEETLE), the animals (until MZBACK), and it comes back
+const MZTIDE=.28,MZBEETLE=.54,MZBACK=.8,MZX=430,MZY=88;
+const MZSTARS=Array.from({length:170},(_,i)=>{const band=i%2,x=600*rnd(i+79100);return{x,y:band?250-x*.36+(rnd(i+79300)+rnd(i+79700)-1)*70:270*rnd(i+79300),r:.7+1.5*rnd(i+79500)}});
+const MZWALK=(()=>{let x=0,y=0,a=.2;return Array.from({length:121},(_,i)=>{const p=[x,y];a+=.13+.1*Math.sin(i*.31);x+=4.6*Math.cos(a);y+=3.4*Math.sin(a);return p})})(); // the beetle's crooked way without the Moon
+$('mz').innerHTML=sky(14701)+`<defs><clipPath id="mzk"><rect width="600" height="360"/></clipPath><clipPath id="mza"><rect width="298" height="300"/></clipPath>${glow('mzh',[0,'#fff3dc',.6],[1,'#fff3dc',0])}</defs><g id="mzg"></g>`;
+const mzHour=t=>Math.round(24*clamp((t-.08)/(MZBACK+.02-.08)));
+const mzHill=(there,sec,more)=>`<rect width="600" height="360" fill="${tint([12,7,24],[44,42,82],there)}" opacity=".92"/><g fill="#fff" opacity="${(1-there*.88).toFixed(2)}"><path d="M-20 284L620 54V12L-20 214Z" fill="#b9a8e0" opacity=".13"/><path d="M-20 266L620 40V24L-20 232Z" fill="#e6dcff" opacity=".13"/>${MZSTARS.map(s=>`<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${s.r.toFixed(1)}"/>`).join('')}</g>${there>0?`<g opacity="${there.toFixed(2)}"><circle cx="${MZX}" cy="${MZY}" r="${(92+3*Math.sin(sec*2)).toFixed(1)}" fill="url(#mzh)"/>${moonFace(MZX,MZY,30,Math.PI,'mzm')}</g>`:''}
+  <path d="M0 296Q150 262 320 288T600 276V360H0Z" fill="${tint([20,17,34],[74,84,116],there)}"/>${more}`;
+const mzNight=(t,sec)=>{
+  const k=clamp((t-.08)/.02),there=1-k;
+  return`<g clip-path="url(#mzk)">${mzHill(there,sec,kid(190,296,1.2,'#ff7a59')+kid(232,294,.95,'#6fd0c8'))}${jgPoof(MZX,MZY,34,clamp((t-.08)/.05))}${k>=1?`<circle cx="${MZX}" cy="${MZY}" r="30" fill="none" stroke="#ffd98a" stroke-width="2.5" stroke-dasharray="4 6" opacity=".8"/>`:''}</g><text x="24" y="342">${k<=0?'A full Moon tonight':t<.17?'Poof! Where is the Moon?':'So many more stars!'}</text>`;
+};
+const mzTide=(t,sec)=>{
+  const k=ease(clamp((t-MZTIDE-.07)/.09)),A=mix(46,46/3,k),mid=196,h=mid-A*Math.sin(sec*1.1),mark=(y,o,s)=>`<path d="M372 ${y.toFixed(1)}H452" stroke="#ff7a59" stroke-width="4" stroke-dasharray="7 6" opacity="${o}"/>${s?`<text x="462" y="${(y+8).toFixed(1)}" opacity="${o}" stroke="#110610" stroke-width="6" paint-order="stroke">${s}</text>`:''}`;
+  return`<g clip-path="url(#mzk)"><rect width="600" height="360" fill="#7cc0dc"/><path d="M0 316L150 300L600 118V360H0Z" fill="#e2c48c"/><path d="M0 ${h.toFixed(1)}${Array.from({length:31},(_,i)=>`L${i*20} ${(h+3*Math.sin(i*.9+sec*2)).toFixed(1)}`).join('')}V360H0Z" fill="#2f8fb0" opacity=".82"/>
+  <path d="M340 346V122" stroke="#8c5a46" stroke-width="12" stroke-linecap="round"/>${mark(mid-46,mix(1,.45,k),k<.5?'High tide':'')}${mark(mid+46,mix(1,.45,k),k<.5?'Low tide':'')}${k>.5?`<path d="M356 ${mid-15}h30M356 ${mid+15}h30" stroke="#1b0b18" stroke-width="5" stroke-linecap="round"/><text x="396" y="${mid+8}" stroke="#110610" stroke-width="6" paint-order="stroke">Only this much!</text>`:''}
+  <g transform="translate(${(548+5*Math.sin(sec*1.7)).toFixed(1)} 130)"><path d="M-12 2l-9 8M12 2l9 8M-13-2l-12 2M13-2l12 2M-9-8l-9-9M9-8l9-9" stroke="#c43d45" stroke-width="3.5" stroke-linecap="round"/><ellipse rx="15" ry="10" fill="#ff7a59"/><circle cx="-5" cy="-11" r="3" fill="#fff"/><circle cx="5" cy="-11" r="3" fill="#fff"/><circle cx="-5" cy="-11" r="1.4"/><circle cx="5" cy="-11" r="1.4"/></g></g>
+  <text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">${k<.5?'The Moon pulls on the sea':'Without it: 3 times smaller'}</text>`;
+};
+const mzBug=(x,y,a)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a/DEG).toFixed(0)})"><circle cx="17" r="10" fill="#8a5a3a"/><path d="M-6-7l-4-6M0-8v-6M-6 7l-4 6M0 8v6M5-6l6-3M5 6l6 3" stroke="#0d070e" stroke-width="2.5" stroke-linecap="round"/><ellipse rx="11" ry="8" fill="#4d4a8c"/><path d="M-11 0H6" stroke="#0d070e" stroke-width="1.5"/></g>`;
+const mzBeetle=(t,sec)=>{
+  const f=clamp((t-MZBEETLE-.03)/.18),n=Math.min(119.99,f*120),i=Math.floor(n),[p,q]=[MZWALK[i],MZWALK[i+1]],x=118+mix(p[0],q[0],n-i),y=70+mix(p[1],q[1],n-i),straight=[40+200*f,262-6*f];
+  const eye=.6+.4*Math.min(1,Math.abs(Math.sin(sec*.9))*6);
+  return`<g clip-path="url(#mza)"><rect width="298" height="150" fill="#2b2138"/><rect y="150" width="298" height="150" fill="#6d5a58"/><path d="M40 262L240 256" stroke="#ffd98a" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><path d="M${MZWALK.slice(0,i+2).map(([a,b])=>`${(118+a).toFixed(1)} ${(70+b).toFixed(1)}`).join('L')}" fill="none" stroke="#ffd98a" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/>${mzBug(x,y,Math.atan2(q[1]-p[1],q[0]-p[0]))}${mzBug(...straight,-.03)}${moonFace(268,180,14,Math.PI,'mzn')}<text x="14" y="28">No Moon</text><text x="14" y="184">With the Moon</text></g>
+  <g><rect x="302" width="298" height="300" fill="#15101f"/><path d="M302 262Q380 240 460 254T600 244V300H302Z" fill="#2c2a30"/><g transform="translate(452 176)"><circle r="74" fill="#7a4a2c"/>${Array.from({length:14},(_,j)=>`<circle cx="${(70*Math.cos(j*.4488)).toFixed(1)}" cy="${(70*Math.sin(j*.4488)).toFixed(1)}" r="19" fill="#7a4a2c"/>`).join('')}<circle cx="-38" cy="-42" r="15" fill="#c98a4c"/><circle cx="38" cy="-42" r="15" fill="#c98a4c"/><circle r="54" fill="#d9a05f"/><g fill="#ffe9a0"><ellipse cx="-20" cy="-10" rx="10" ry="${(10*eye).toFixed(1)}"/><ellipse cx="20" cy="-10" rx="10" ry="${(10*eye).toFixed(1)}"/></g><circle cx="-18" cy="-9" r="4.5"/><circle cx="22" cy="-9" r="4.5"/><ellipse cy="20" rx="24" ry="17" fill="#f3dcc0"/><path d="M-9 9H9L0 18Z" fill="#5a2c2a"/><path d="M0 18v5M-13 22q7 9 13 1q6 8 13-1" fill="none" stroke="#5a2c2a" stroke-width="3" stroke-linecap="round"/></g></g>
+  <text x="24" y="342">The beetle goes in circles</text><text x="576" y="342" text-anchor="end">Lions like it dark</text>`;
+};
+const mzBack=(t,sec)=>{
+  const k=clamp((t-MZBACK-.05)/.02),jump=k>=1?Math.abs(Math.sin(sec*4))*9:0;
+  return`<g clip-path="url(#mzk)">${mzHill(k,sec,kid(170,296-jump,1.2,'#ff7a59')+kid(216,294-Math.abs(Math.sin(sec*4+1))*9*(k>=1),.95,'#6fd0c8')+kid(258,294-Math.abs(Math.sin(sec*4+2))*8*(k>=1),1.05,'#ffd98a'))}${jgPoof(MZX,MZY,34,clamp((t-MZBACK-.05)/.05))}</g><text x="24" y="342">${k<=0?'24 hours are over…':'Welcome back, Moon!'}</text>`;
+};
+const drawMZ=(t=$('mzr').value/100,sec=0)=>{
+  const h=mzHour(t);
+  $('mzg').innerHTML=inTurn(t,[0,()=>mzNight(t,sec)],[MZTIDE,()=>mzTide(t,sec)],[MZBEETLE,()=>mzBeetle(t,sec)],[MZBACK,()=>mzBack(t,sec)])+`<g transform="translate(500 14)" opacity="${h>0&&t<MZBACK+.07?1:0}"><rect width="86" height="34" rx="17" fill="#3a1730"/><text x="43" y="25" text-anchor="middle">${h} h</text></g>`;
+  tell('mzo',t<.08?'The full Moon shines, and only the brightest stars can be seen.':t<MZTIDE?'The Moon is gone! The night is very dark, and thousands of stars come out.':t<MZTIDE+.11?'At the beach, the Moon\'s gravity makes high and low tides.':t<MZBEETLE?'Now only the Sun pulls on the sea. The tides get about 3 times smaller.':t<MZBACK?'Some dung beetles use moonlight to walk straight. And lions hunt best on dark nights.'
+    :t<MZBACK+.05?'One day is over. Will it come back?':'There it is! In just one day, almost nothing has changed for Earth.');
+};
+player('mz',[[0,0],[3.5,.08],[6,.13],[10.5,MZTIDE],[15,MZTIDE+.07],[17.5,MZTIDE+.16],[22,MZBEETLE],[23.5,MZBEETLE+.03],[31,MZBEETLE+.22],[33,MZBACK],[35,MZBACK+.05],[36.5,MZBACK+.1],[40,1],[41,1]],drawMZ);
+}
+</script>
+</body>
+</html>
