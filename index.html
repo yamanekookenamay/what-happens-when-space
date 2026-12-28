@@ -2713,7 +2713,7 @@ const hgFly=(t,sec)=>{
   const u=clamp((t-HGFLY-.03)/(1-HGFLY-.04)),up=(from,high)=>high*clamp((u-from)/(1-from))**2,G=300;
   const rocket=(x,y,s,fire)=>`<g transform="translate(${x} ${y.toFixed(1)}) scale(${s})">${fire?`<path d="M-9 0Q0 ${(40+8*Math.sin(sec*30)).toFixed(1)} 9 0Z" fill="#ff7a59"/><path d="M-5 0Q0 ${(22+5*Math.sin(sec*37)).toFixed(1)} 5 0Z" fill="#ffe08a"/>`:''}<path d="M-13-14L-24 4H-10ZM13-14L24 4H10Z" fill="#ff7a59"/><path d="M-13 0V-56Q-11-84 0-94Q11-84 13-56V0Z" fill="#ffeee2"/><path d="M-11-66Q-8-84 0-94Q8-84 11-66Z" fill="#ff7a59"/><circle cy="-50" r="6.5" fill="#6fd0c8" stroke="#3a1730" stroke-width="2.5"/></g>`;
   return`<g clip-path="url(#hgk)"><rect width="600" height="360" fill="#234a6e" opacity=".75"/><path d="M0 306Q150 294 300 300T600 298V360H0Z" fill="#4a8c5c"/><path d="M150 304h92M340 304h140" stroke="#a896a8" stroke-width="8" stroke-linecap="round"/>
-  ${rocket(196,G-up(.12,420),1,u>.08)}${rocket(410,G-up(.45,300),1.62,u>.4)}<g opacity="${(1-clamp(u*3-.4)).toFixed(2)}"><text x="196" y="186" text-anchor="middle">Today</text><text x="410" y="128" text-anchor="middle">Heavy Earth</text></g></g>
+  ${rocket(196,G-up(.12,420),1,u>.08)}${rocket(410,G-up(.45,300),1.62,u>.4)}<g opacity="${(1-clamp(u*7-.4)).toFixed(2)}"><text x="196" y="186" text-anchor="middle">Today</text><text x="410" y="128" text-anchor="middle">Heavy Earth</text></g></g>
   <text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">About 3× more fuel</text>`;
 };
 const drawHG=(t=$('hgr').value/100,sec=0)=>{
