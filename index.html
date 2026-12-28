@@ -2912,7 +2912,7 @@ const lpSky=(t,sec)=>{
 };
 const lpGap=(t,sec)=>{
   const u=clamp((t-LPFIT-.03)/.13),Y=172;let x=20+6371*LPKM+12;
-  const row=[[0,4879],[1,12104],[3,6779],[4,139822],[5,116464],[6,50724],[7,49244]].map(([n,km],i)=>{const r=km*LPKM/2,to=x+r;x+=2*r;const k=ease(clamp(u*2.2-i*.18));return planet(n,to,Y-(1-k)*330,r,sec,90,.1)}).join('');
+  const row=[[0,4879],[1,12104],[3,6779],[4,139822],[5,116464],[6,50724],[7,49244]].map(([n,km],i)=>{const r=km*LPKM/2,to=x+r;x+=2*r;const k=ease(clamp(u*2.2-i*.18));return planet(n,to,Y+(1-k)*330,r,sec,90,.1)}).join('');
   return`<g clip-path="url(#lpk)"><path d="M20 ${Y}H580" stroke="#ffd98a" stroke-width="2.5" stroke-dasharray="4 7"/>${planet(2,20,Y,6371*LPKM,sec)}<circle cx="580" cy="${Y}" r="3" fill="#e6e0ea"/>${row}</g><text x="12" y="${Y-24}">Earth</text><text x="588" y="${Y-48}" text-anchor="end">Moon</text>
   <text x="24" y="342">${u<1?'Will they all fit?':'They fit! True sizes'}</text>`;
 };
@@ -2957,7 +2957,7 @@ player('sz',[[0,0],[3.5,.06],[9,.22],[12,SZHEAVY],[13.5,SZHEAVY+.04],[18,SZHEAVY
 
 // Jupiter vanishes: the map (until JGMOONS), its moons up close (until JGROCKS), with and without Jupiter (until JGNIGHT), and the night sky
 const JGPOOF=.09,JGMOONS=.27,JGROCKS=.52,JGNIGHT=.78,JGGONE=JGMOONS+.07;
-const JGMAP=[[36,4,2.6,.4],[52,6.5,1.7,2.4],[70,7,1.2,4.4],[90,5.5,.8,1.2],[240,19,.13,3.75]]; // Mercury to Mars and Saturn: distance, size, speed, start
+const JGMAP=[[36,4,2.6,.4],[52,6.5,1.7,2.4],[70,7,1.2,4.4],[90,5.5,.8,1.2],[240,19,0,3.75]]; // Mercury to Mars and Saturn: distance, size, speed, start. Saturn moves with the slider, so that it never runs into Jupiter
 const JGBELT=Array.from({length:150},(_,i)=>({d:112+22*rnd(i+72100),a:rnd(i+72300)*6.283,r:.9+1.1*rnd(i+72500)}));
 const JGCAMP=Array.from({length:56},(_,i)=>({d:162+14*rnd(i+72700),a:(i%2?1:-1)*(1.05+.5*(rnd(i+72900)-.5)),v:(rnd(i+73100)-.5)*1.6,r:1+1.1*rnd(i+73300)})); // the rocks that share Jupiter's path
 const JGFOUR=[['Io',84,17.3,'#ffe08a',9,1.2],['Europa',120,13.7,'#f3ece4',8,5.45],['Ganymede',166,10.9,'#b8a596',12,.62],['Callisto',222,8.2,'#8d7f86',11,3.6]]; // distance, speed in km each second, color, size, where it is when Jupiter vanishes
@@ -2969,7 +2969,7 @@ const jgAbove=(t,sec)=>{
   return`<g clip-path="url(#jgk)">${[...JGMAP.map(p=>p[0]),169].map(d=>`<ellipse cx="${X}" cy="${Y}" rx="${d}" ry="${(d*F).toFixed(1)}" fill="none" stroke="${d===169?'#ffc49a':'#6fd0c8'}" stroke-width="2" stroke-dasharray="3 7" opacity=".55"/>`).join('')}
   ${rocks(JGBELT.map(p=>[p.d,p.a+sec*.4,p.r]),'#c9a48c')}${rocks(JGCAMP.map(p=>[p.d,J+p.a+p.v*free,p.r]),'#ffc49a')}
   <circle cx="${X}" cy="${Y}" r="24" fill="#ff7a59" opacity=".3"/><circle cx="${X}" cy="${Y}" r="17" fill="#ffd98a"/>
-  ${JGMAP.map(([d,r,v,a],i)=>planet(i<4?i:5,...spot(d,a+sec*v*.5),r,sec)).join('')}${k<1?`<g opacity="${(1-k).toFixed(2)}">${planet(4,jx,jy,24,sec)}</g>`:`<circle cx="${jx.toFixed(1)}" cy="${jy.toFixed(1)}" r="24" fill="none" stroke="#ffc49a" stroke-width="2.5" stroke-dasharray="5 6"/>`}${jgPoof(jx,jy,28,clamp((t-JGPOOF)/.05))}</g>
+  ${JGMAP.map(([d,r,v,a],i)=>planet(i<4?i:5,...spot(d,i<4?a+sec*v*.5:a+t*1.2),r,sec)).join('')}${k<1?`<g opacity="${(1-k).toFixed(2)}">${planet(4,jx,jy,24,sec)}</g>`:`<circle cx="${jx.toFixed(1)}" cy="${jy.toFixed(1)}" r="24" fill="none" stroke="#ffc49a" stroke-width="2.5" stroke-dasharray="5 6"/>`}${jgPoof(jx,jy,28,clamp((t-JGPOOF)/.05))}</g>
   <text x="24" y="342">${k<=0?'Here is Jupiter':'Poof! The others stay'}</text>`;
 };
 const jgMoons=(t,sec)=>{
