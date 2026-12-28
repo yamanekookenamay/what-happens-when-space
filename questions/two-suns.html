@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Earth has two Suns? · What Happens When… Space</title>
+<meta name="description" content="Imagine that our Sun gets a twin, and the two circle around each other. Earth would travel around both of them.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../earth.html">Earth</a></nav>
+<main>
+<section class="band q" id="two-suns"><div class="in">
+<div class="pic"><svg id="du" viewBox="0 0 600 360" role="img" aria-label="A second Sun appears, and the two Suns circle each other. Earth goes around both of them and gets too hot, so it moves farther out. On the ground a child has two shadows, one Sun hides the other for a while, and then there are two sunsets, one after the other. At the end the second Sun is far away, and it lights up the night like thousands of full Moons."></svg>
+<div class="ctl"><div class="row"><label for="dur">Drag to add a second Sun</label><button id="dub" type="button">Play</button></div><input id="dur" type="range" min="0" max="100" step="0.1" value="0"><output for="dur" id="duo"></output></div></div>
+<div><h1>What happens when Earth has two Suns?</h1>
+<p>Imagine that our Sun gets a twin, and the two circle around each other. Earth would travel around <b>both</b> of them. What's your guess: how many shadows would you have?</p>
+<p><b>Two!</b> Each Sun would make its own shadow. And in the evening you would see two sunsets, one after the other.</p>
+<p><b>Would it get too hot?</b> Yes! Two Suns give twice as much light. If Earth stayed where it is now, the oceans could turn into steam. So we have to move it away:</p>
+<div class="big">150 million km → about 210 million km</div>
+<p>There Earth would get as much light as today. That's our calculation. One year would last about 434 days, so you would wait longer for your birthday!</p>
+<p><b>Would the weather go crazy?</b> Not really. Scientists tried a planet like Earth with two Suns on computers. The average temperature went up and down by only about 2 °C.</p>
+<p><b>Could one Sun hide the other?</b> Yes, that would be a new kind of eclipse. For a few hours, the day would be only half as bright.</p>
+<p><b>What if the second Sun was far away?</b> Let's put it as far as Saturn. For part of the year it would shine at night, about 4,000 times brighter than a full Moon! By our calculation, that is. You could read a book outside at midnight.</p>
+<p class="wow">Planets with two Suns are real! One of them is called Kepler-16b. It is a cold giant, about as big as Saturn, and it goes around two stars in 229 days. A planet must not come too close to its two stars, or they could throw it out into space.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.jpl.nasa.gov/news/earth-sized-tatooine-planets-could-be-habitable/">NASA, an Earth with two Suns</a> · <a href="https://www.scientificamerican.com/article/the-discovery-of-planets-with-two-suns/">Scientific American, planets with two Suns</a> · <a href="https://en.wikipedia.org/wiki/Kepler-16b">Wikipedia, Kepler-16b</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Two Suns: seen from above (until DUDAY), a day on the ground (until DUFAR), then a second Sun as far away as Saturn. The Suns and Earth are drawn too big
+const DUTWO=.05,DUDAY=.4,DUFAR=.76,DUSUNS=['#ffd98a','#ffb066'];
+$('du').innerHTML=sky(9901)+`<defs><clipPath id="duk"><rect width="600" height="360"/></clipPath>${glow('duh',[.2,'#ffc98a',.6],[1,'#ff7a59',0])}${glow('dun',[0,'#fff'],[.12,'#fff6dc',.95],[.3,'#ffe0b0',.35],[1,'#ffe0b0',0])}</defs><g id="dug"></g>`;
+const duMap=(t,sec)=>{
+  const two=ease(clamp((t-DUTWO)/.06)),out=ease(clamp((t-.24)/.08)),hot=ease(clamp((t-DUTWO-.05)/.06))*(1-out),x=300,y=164,flat=.78,turn=sec*1.5,gap=27*two,q=sec*mix(.42,.35,out)+.6;
+  const R=mix(118,167,out)+3.5*two*Math.cos(2*(turn-q)),ex=x+R*Math.cos(q),ey=y+R*flat*Math.sin(q),path=(r,o)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${(r*flat).toFixed(1)}" fill="none" stroke="#6fd0c8" stroke-width="2.5" stroke-dasharray="4 7" opacity="${o}"/>`;
+  const suns=[0,1].map(i=>{const b=turn+i*Math.PI,r=i?21*two:21;return[Math.sin(b),`<circle cx="${(x+gap*Math.cos(b)).toFixed(1)}" cy="${(y+gap*flat*Math.sin(b)).toFixed(1)}" r="${r.toFixed(1)}" fill="${DUSUNS[i]}" stroke="#ff7a59" stroke-width="2.5"/>`]}).sort((a,b)=>a[0]-b[0]).map(s=>s[1]).join('');
+  return`<g clip-path="url(#duk)">${path(118,(1-out*.65).toFixed(2))}${out?path(167,out.toFixed(2)):''}<circle cx="${x}" cy="${y}" r="${(62+34*two+2*Math.sin(sec*2)).toFixed(1)}" fill="url(#duh)"/>${suns}
+  <circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="19" fill="${tint([47,143,176],[196,96,70],hot)}"/><path d="${onGlobe(LANDS,{x:ex,y:ey,r:19,spin:sec,nod:.3})}" fill="${tint([105,179,107],[142,70,52],hot)}"/>${hot>0?[0,1,2,3,4].map(i=>{const f=(sec*.6+i/5)%1;return`<circle cx="${(ex+(i-2)*7+4*Math.sin(f*6+i)).toFixed(1)}" cy="${(ey-14-f*30).toFixed(1)}" r="${(4+5*f).toFixed(1)}" fill="#fff" opacity="${(hot*.75*(1-f)).toFixed(2)}"/>`}).join(''):''}</g>
+  <text x="24" y="342">${two<.5?'One Sun, today':out<=0?hot>.4?'Twice the light: too hot!':'Two Suns!':out<1?'Quick, move away!':'Just right'}</text>`;
+};
+const duDay=(t,sec)=>{
+  // The Suns drift apart and together, one hides the other in the middle, then both go down
+  const u=clamp((t-DUDAY-.02)/(DUFAR-DUDAY-.04)),low=ease(clamp((u-.5)/.4)),apart=u<.5?88*Math.cos(clamp(u/.5)*Math.PI):-88,G=276;
+  const at=[0,1].map(i=>({x:300+(i?1:-1)*apart*(1+low*.25),y:mix(74,250,low)+(i?-1:1)*(apart<0?1:-1)*(20+34*low)*Math.min(1,Math.abs(apart)/88)*(u<.5?low:1)+150*clamp((u-.72)/.28)}));
+  const up=at.map(p=>clamp((G-p.y+16)/32)),cover=clamp(1-Math.abs(at[0].x-at[1].x)/44)*(1-low),light=(up[0]+up[1])/2*(1-.5*cover),red=low*.8,dark=1-clamp(light*1.25+.05);
+  const shade=(x,s,h)=>at.map((p,i)=>{const o=up[i]*(i&&cover>.98?0:1);if(o<=0)return'';const len=mix(34,150,low),lean=-(p.x-x)/150;return`<path d="M${x-9*s} ${h}L${(x-9*s+lean*len).toFixed(1)} ${(h+len*.36).toFixed(1)}q${9*s} 9 ${18*s} 0L${x+9*s} ${h}Z" fill="#143a34" opacity="${(.42*o).toFixed(2)}"/>`}).join('');
+  return`<g clip-path="url(#duk)"><rect width="600" height="360" fill="${dark>.4?tint([214,120,92],[38,24,58],clamp((dark-.4)/.6)):red<.4?tint([mix(124,70,cover),mix(196,110,cover),mix(222,150,cover)],[246,204,170],red/.4):tint([246,204,170],[238,150,104],(red-.4)/.6)}"/>
+  ${at.map((p,i)=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="66" fill="url(#duh)" opacity="${(.55+.4*low).toFixed(2)}"/>`).join('')}${[1,0].map(i=>`<circle cx="${at[i].x.toFixed(1)}" cy="${at[i].y.toFixed(1)}" r="25" fill="${tint(i?[255,206,130]:[255,246,206],i?[255,104,70]:[255,168,84],low)}"/>`).join('')}
+  <path d="M0 ${G+4}Q150 ${G-14} 300 ${G}T600 ${G-4}V360H0Z" fill="${tint([112,186,112],[44,58,66],dark)}"/>${shade(268,1.15,G+18)}${shade(338,.95,G+22)}${kid(268,G+20,1.15,'#ff7a59')}${kid(338,G+24,.95,'#6fd0c8')}</g>
+  <text x="24" y="38" stroke="#110610" stroke-width="6" paint-order="stroke">${u<.17?'Two Suns, two shadows':u<.33?'One Sun hides the other!':u<.52?'Two shadows again':up[0]+up[1]>1.4?'Two sunsets are coming':light>.05?'One down, one to go':'Good night!'}</text>`;
+};
+const duNight=(t,sec)=>{
+  const k=ease(clamp((t-DUFAR-.05)/.08)),G=276,x=300,y=mix(230,84,k),bright=clamp(k*1.2);
+  return`<g clip-path="url(#duk)"><rect width="600" height="360" fill="${tint([20,12,34],[52,82,136],bright)}" opacity=".86"/><circle cx="${x}" cy="${y.toFixed(1)}" r="${(78+3*Math.sin(sec*2)).toFixed(1)}" fill="url(#dun)" opacity="${k.toFixed(2)}"/>
+  <path d="M0 ${G+4}Q150 ${G-14} 300 ${G}T600 ${G-4}V360H0Z" fill="${tint([34,30,50],[62,112,100],bright)}"/><g><path d="M430 ${G-2}v-46h66v46Z" fill="${tint([92,80,104],[206,200,214],bright)}"/><path d="M420 ${G-44}l43-32 43 32Z" fill="${tint([92,44,58],[190,96,86],bright)}"/><rect x="452" y="${G-32}" width="20" height="18" fill="#3a2c50"/></g>
+  <path d="M258 ${G+22}l-20 44q12 8 28 0l10-44Z" fill="#101a30" opacity="${(.45*bright).toFixed(2)}"/>${kid(268,G+20,1.15,'#ff7a59')}<g transform="translate(268 ${G-6})"><path d="M0 0Q-10-6-19-2V-17Q-10-21 0-15Q10-21 19-17V-2Q10-6 0 0Z" fill="#ffeee2" stroke="#8c3d3a" stroke-width="2.5" stroke-linejoin="round"/><path d="M0-15V0M-14-13q5-2 9 0M-14-8q5-2 9 0M5-13q5-2 9 0M5-8q5-2 9 0" fill="none" stroke="#b08a90" stroke-width="1.5"/></g>${kid(338,G+24,.95,'#6fd0c8')}</g>
+  <text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">${k<.3?'A normal dark night':'Midnight, but not dark!'}</text>`;
+};
+const drawDU=(t=$('dur').value/100,sec=0)=>{
+  $('dug').innerHTML=inTurn(t,[0,()=>duMap(t,sec)],[DUDAY,()=>duDay(t,sec)],[DUFAR,()=>duNight(t,sec)]);
+  tell('duo',t<DUTWO?'Today we have one Sun.':t<.12?'A second Sun appears! The two circle each other, and Earth goes around both.':t<.24?'Twice as much light makes Earth too hot.':t<DUDAY?'We move Earth about 60 million km farther out. Now it gets as much light as today.':t<.46?'On the ground, everybody has two shadows!':t<.54?'Sometimes one Sun hides the other. Then the day is only half as bright.':t<.6?'And there they are again, side by side.':t<DUFAR?'In the evening there are two sunsets, one after the other.':t<DUFAR+.06?'What if the second Sun was as far away as Saturn?':'Then it would light up the night like 4,000 full Moons! Time to read a book outside.');
+};
+player('du',[[0,0],[2.5,DUTWO],[5,.12],[9,.24],[12,.33],[14.5,DUDAY],[17.5,.46],[20,.52],[22,.58],[29,DUFAR-.02],[30.5,DUFAR+.03],[33.5,DUFAR+.13],[38,1],[39,1]],drawDU);
+}
+</script>
+</body>
+</html>

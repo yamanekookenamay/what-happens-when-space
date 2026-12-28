@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when a black hole is inside our solar system? · What Happens When… Space</title>
+<meta name="description" content="A black hole is something very heavy squeezed into a very small space. Up close, its gravity is so strong that even light can't get out.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../black-holes.html">Black holes</a></nav>
+<main>
+<section class="band q" id="black-hole-visit"><div class="in">
+<div class="pic"><svg id="bs" viewBox="0 0 600 360" role="img" aria-label="A black hole flies in among the planets. Their paths bend. The Sun is stretched into a glowing stream of gas that swirls around the black hole. One planet falls in, some fly away into space, and Earth and another planet circle the black hole."></svg>
+<div class="ctl"><div class="row"><label for="bsr">Drag the black hole in</label><button id="bsb" type="button">Play</button></div><input id="bsr" type="range" min="0" max="100" step="0.1" value="0"><output for="bsr" id="bso"></output></div></div>
+<div><h1>What happens when a black hole is inside our solar system?</h1>
+<p>A black hole is something very heavy squeezed into a very small space. Up close, its gravity is so strong that even light can't get out.</p>
+<p>The one in our picture is as heavy as 10 Suns, but only about 60 km wide. A car could drive that far in an hour! A computer used the rules of gravity to work out where the planets go.</p>
+<p><b>Our explorer's guess:</b> a black hole will swallow all the planets and the Sun. The Sun could really lose! If it came too close, gravity would stretch it like a noodle, and some of its gas would swirl in.</p>
+<p>But most planets would get away, because a black hole is so small that it's easy to miss. Some would be thrown far out into space. Others would circle the black hole instead of the Sun. Only a planet that came much too close would fall in.</p>
+<div class="big">Same weight, same paths</div>
+<p>A black hole is not a vacuum cleaner! If one as heavy as the Sun took the Sun's place, no planet would fall in. They would all keep going around, but it would be dark and very cold.</p>
+<p>It matters where it is, too. If a heavy one stayed far out past Pluto, it could move the farthest planets, but probably not Earth.</p>
+<p class="wow">Don't worry: this is only a "what if". The closest black hole we know, <b>Gaia BH1</b>, is about 1,560 light-years away. A star like our Sun circles it and doesn't fall in! And our own Sun is too small to ever turn into a black hole.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.nasa.gov/learning-resources/what-is-a-black-hole/">NASA, what is a black hole?</a> · <a href="https://www.livescience.com/space/black-holes/what-would-happen-if-a-black-hole-wandered-into-our-solar-system">Live Science, a black hole in our solar system</a> · <a href="https://export.arxiv.org/pdf/2103.12745">Astronomy &amp; Astrophysics, which planets would fly away</a> · <a href="https://www.nasa.gov/universe/nasa-gets-unusually-close-glimpse-of-black-hole-snacking-on-star/">NASA, a black hole eats a star</a> · <a href="https://www.space.com/closest-black-hole-to-earth-gaia-mission">Space.com, the closest black hole</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Black hole visit: the slider is time, from before the black hole arrives (START) to the calm afterwards (STOP)
+// The planets move by the real gravity of the Sun and the black hole, only with the distances squeezed to fit. The Sun's gas is drawn by hand
+const START=-2,STOP=14,STEP=.004,EVERY=5,PULL=108000,HOLEW=10,SUNR=14; // PULL: the Sun's gravity; HOLEW: the black hole's weight in Suns
+// Planets: distance from the Sun, starting angle, size, color. The third one is Earth
+const WORLDS=[[28,0,3.5,'#c9b0a8'],[40,4.712,5.5,'#ffd98a'],[54,2.618,9,'#2f8fb0'],[68,2.618,4.5,'#e0704a'],[94,1.047,11,'#f2bd7d'],[120,.785,9.5,'#ffe0b5'],[144,2.618,7.5,'#9fe0dc'],[166,2.094,7.5,'#5f8fe0']];
+const runBS=()=>{
+  const dir=-.2354,off=97.52,v=61.48,far=430,c=Math.cos(dir),s=Math.sin(dir),n=Math.round(STOP/STEP);
+  const sun={x:0,y:0,vx:0,vy:0},hole={x:far*c-off*s,y:far*s+off*c,vx:-v*c,vy:-v*s};
+  const worlds=WORLDS.map(([r,a])=>{const w=Math.sqrt(PULL/r);return{x:r*Math.cos(a),y:r*Math.sin(a),vx:w*Math.sin(a),vy:-w*Math.cos(a),path:[]}});
+  const pull=(o,q,m)=>{const x=q.x-o.x,y=q.y-o.y,d=x*x+y*y,k=PULL*m*STEP/(d*Math.sqrt(d));o.vx+=x*k;o.vy+=y*k;return d};
+  const move=o=>{o.x+=o.vx*STEP;o.y+=o.vy*STEP};
+  const out={sun:[],hole:[],worlds,torn:0};
+  let m=HOLEW;
+  for(let i=0;i<=n;i++){
+    if(!out.torn){
+      pull(sun,hole,HOLEW);
+      if(pull(hole,sun,1)<900){
+        // Too close: the Sun comes apart, and part of it joins the black hole
+        out.torn=i*STEP;m=HOLEW+.5;
+        hole.vx=(hole.vx*HOLEW+sun.vx*.5)/m;hole.vy=(hole.vy*HOLEW+sun.vy*.5)/m;
+      }
+    }
+    for(const w of worlds)if(!w.eaten){if(!out.torn)pull(w,sun,1);if(pull(w,hole,m)<30)w.eaten=i*STEP}
+    if(i%EVERY===0){
+      out.sun.push([sun.x,sun.y]);out.hole.push([hole.x,hole.y]);
+      for(const w of worlds)w.path.push([w.x,w.y]);
+    }
+    [hole,...out.torn?[]:[sun],...worlds.filter(w=>!w.eaten)].forEach(move);
+  }
+  out.last=out.hole[Math.floor(out.torn/STEP/EVERY)];
+  return out;
+};
+const VISIT=runBS();
+// Gas leaves the Sun bit by bit (from: when) and winds into a disc around the black hole. Every third bit flies away
+const PEEL=2,GAS=Array.from({length:330},(_,i)=>({from:PEEL*(i+rnd(i+15100)*6)/336,r:1.4+rnd(i+15300)*2.6,o:32+30*rnd(i+15500),j:rnd(i+15700)*2-1,flies:i%3===0}));
+const along=(path,s)=>{const f=Math.max(0,Math.min(path.length-1.001,s/(STEP*EVERY))),i=Math.floor(f),a=path[i],b=path[i+1];return[mix(a[0],b[0],f-i),mix(a[1],b[1],f-i)]};
+$('bs').innerHTML=sky(1907)+`<defs><clipPath id="bsc"><circle r="100"/></clipPath><radialGradient id="bsl"><stop offset="0" stop-color="#ffe9c4" stop-opacity=".8"/><stop offset="1" stop-color="#ff7a59" stop-opacity="0"/></radialGradient></defs><g id="bsg"></g>`;
+const drawBS=(t=$('bsr').value/100)=>{
+  const s=mix(START,STOP,t),torn=VISIT.torn,h=along(VISIT.hole,s),sun=along(VISIT.sun,s),view=ease(clamp((s-torn+1.2)/2.4));
+  // Seen from above at a slant. The camera goes along with the black hole once it has arrived
+  const see=([x,y])=>[300+x-h[0]*view,160+(y-h[1]*view)*.62];
+  const [hx,hy]=see(s<0?[h[0]-s*60,h[1]]:h),[sx,sy]=see(sun),at=(w,i,q)=>{
+    if(q>=0)return along(w.path,q);
+    const[r,a]=WORLDS[i],b=a-Math.sqrt(PULL/r)/r*q;return[r*Math.cos(b),r*Math.sin(b)]; // before START of the visit: plain circles
+  };
+  const calm=1-clamp((s-1)/2.2),disc=ease(clamp((s-torn-.8)/2)),dark=ease(clamp((s-torn)/2)),back=[],front=[];
+  let g=calm?`<g fill="none" stroke="#e0bfc0" stroke-width="1.5" stroke-dasharray="3 7" opacity="${(.55*calm).toFixed(2)}">${WORLDS.map(([r])=>`<ellipse cx="300" cy="160" rx="${r}" ry="${(r*.62).toFixed(1)}"/>`).join('')}</g>`:'';
+  VISIT.worlds.forEach((w,i)=>{
+    const[, ,r,c]=WORLDS[i],[x,y]=see(at(w,i,s)),gone=w.eaten?clamp((s-w.eaten+.1)/.1):0;
+    let d='';for(let k=0;k<=14;k++){const q=s-k*.06;if(w.eaten&&q>w.eaten)continue;const[a,b]=see(at(w,i,q));d+=`${d?'L':'M'}${a.toFixed(1)} ${b.toFixed(1)}`}
+    const trail=clamp((s-1.5)/1.5)*(w.eaten?1-clamp((s-w.eaten)/.8):1);
+    if(trail)g+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round" opacity="${(.5*trail).toFixed(2)}"/>`;
+    if(gone>=1)return;
+    const ball=i===2?`<g id="bse" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${r/100})" clip-path="url(#bsc)"><circle r="100" fill="${tint([47,143,176],[128,170,188],dark)}"/><path d="M-78-62q40-34 74-8 16 26-12 40-10 24-32 26-28-6-30-58ZM-20 8q38-8 48 20-2 36-30 64-20-22-18-84ZM40-66q34-20 70 14v70q-34 8-42-24-34-18-28-60Z" fill="${tint([105,179,107],[214,228,232],dark)}"/></g>`
+      :`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c}" opacity="${1-gone}"/>${i===5?`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="17" ry="5" fill="none" stroke="#d9ab80" stroke-width="3"/>`:''}`;
+    (y<hy?back:front).push(ball+(i===2&&(s<0||s>torn+3)?`<text x="${x.toFixed(1)}" y="${(s<0||y<hy?y-16:y+32).toFixed(1)}" text-anchor="middle">Earth</text>`:''));
+  });
+  // While it comes apart, the Sun moves around the black hole and shrinks
+  const age=s-torn,whole=1-clamp(age/PEEL),near=Math.hypot(sx-hx,sy-hy),stretch=age>0?1:clamp((95-near)/70),bits=['',''];
+  const first=Math.atan2(VISIT.sun.at(-1)[1]-VISIT.last[1],VISIT.sun.at(-1)[0]-VISIT.last[0]),spot=q=>[first-q*1.3,30+46*ease(clamp(q/.8))];
+  const[pa,po]=spot(Math.max(0,age)),[ux,uy]=age>0?[hx+po*Math.cos(pa),hy+po*.62*Math.sin(pa)]:[sx,sy];
+  if(age>0)for(const p of GAS){
+    const q=age-p.from;if(q<=0)continue;
+    const[b,o]=spot(p.from),k=ease(clamp(q/1.5)),r=p.flies?o+q*(70+50*q):mix(o,p.o,k),a=b-(p.flies?1.5*(1-Math.exp(-q)):q*mix(1.6,3.4-p.o*.025,k)),flat=mix(.62,.3,p.flies?0:k);
+    const X=hx+r*Math.cos(a)+p.j*4,Y=hy+r*flat*Math.sin(a)+p.j*3,l=p.flies?1-clamp((q-.8)/1.6):1;
+    if(l>0&&X>-20&&X<620)bits[Math.sin(a)>0?1:0]+=`<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${p.r.toFixed(1)}" fill="${p.r>2.7?'#ffc49a':p.r>2?'#ff9a6c':'#ffeee2'}" opacity="${(l*.9).toFixed(2)}"/>`;
+  }
+  const swirl=f=>disc?`<path d="M${(hx-47).toFixed(1)} ${hy.toFixed(1)}a47 14 0 0 ${f} 94 0" fill="none" stroke="#ff7a59" stroke-width="15" opacity="${(.6*disc).toFixed(2)}"/>`:'';
+  if(whole>0)g+=`<circle cx="${ux.toFixed(1)}" cy="${uy.toFixed(1)}" r="46" fill="url(#bsl)" opacity="${whole.toFixed(2)}"/>`;
+  g+=back.join('')+swirl(1)+bits[0];
+  if(whole>0)g+=`<g transform="translate(${ux.toFixed(1)} ${uy.toFixed(1)}) rotate(${(Math.atan2(hy-uy,hx-ux)*57.3).toFixed(1)}) scale(${((1+.7*stretch)*Math.sqrt(whole)).toFixed(2)} ${((1-.3*stretch)*Math.sqrt(whole)).toFixed(2)})"><circle r="${SUNR}" fill="#ff9a5c"/><circle r="${SUNR-4}" fill="#ffd98a"/></g>`;
+  g+=hole(+hx.toFixed(1),+hy.toFixed(1),14)+swirl(0)+bits[1]+front.join('');
+  if(s>1.2&&s<3.6)g+=`<text x="${Math.min(520,hx).toFixed(1)}" y="${(hy+46).toFixed(1)}" text-anchor="middle" opacity="${clamp(Math.min(s-1.2,3.6-s)*4).toFixed(2)}">Black hole</text>`;
+  g+=`<text x="24" y="342">${s<.8?'Our solar system':s<torn-.3?'A black hole flies in':s<torn+1.6?'The Sun is torn apart!':s<torn+4?'Some planets fly away':'Earth circles the black hole'}</text>`;
+  $('bsg').innerHTML=g;
+  const msg=s<.8?'All the planets circle the Sun. No black hole here!':s<torn-.3?'This black hole is as heavy as 10 Suns. Its gravity bends the paths of the planets.':s<torn+1.6?'Too close! The Sun is stretched like a noodle. Its gas swirls around the black hole.':s<torn+4?'Most planets miss the black hole. It throws some of them far out into space.':'Earth was not swallowed! But without the Sun, it is dark and very cold.';
+  if($('bso').textContent!==msg)$('bso').textContent=msg;
+};
+// One loop as [seconds, slider position]: slower while the Sun comes apart
+const SMOVE=[[0,0],[5,.33],[9,.48],[12.5,.6],[19.5,1]];
+const bsAt=s=>{const i=Math.max(1,SMOVE.findIndex(m=>m[0]>s)),[a,p]=SMOVE[i-1],[e,q]=SMOVE[i];return mix(p,q,(s-a)/(e-a))};
+let bsClock=0,bsLast=0,bsFrame=0,bsWanted=wanted;
+const bsTick=now=>{
+  bsClock=(bsClock+Math.min(.1,(now-bsLast)/1000))%19.5;bsLast=now;
+  const t=bsAt(bsClock);$('bsr').value=t*100;drawBS(t);
+  $('bsg').setAttribute('opacity',clamp(Math.min(bsClock/.6,(19.5-bsClock)/.6)));
+  bsFrame=requestAnimationFrame(bsTick);
+};
+const bsPlay=on=>{
+  cancelAnimationFrame(bsFrame);bsFrame=0;
+  if(on){bsLast=performance.now();bsFrame=requestAnimationFrame(bsTick)}
+  $('bsb').textContent=on?'Pause':'Play';
+};
+$('bsb').addEventListener('click',()=>{bsWanted=!bsFrame;bsPlay(bsWanted)});
+$('bsr').addEventListener('input',()=>{
+  bsWanted=false;bsPlay(false);$('bsg').setAttribute('opacity',1);
+  const t=$('bsr').value/100;
+  bsClock=0;while(bsClock<19.4&&bsAt(bsClock)<t)bsClock+=.05; // Play carries on from here
+  drawBS(t);
+});
+drawBS();
+new IntersectionObserver(([e])=>{if(bsWanted)bsPlay(e.isIntersecting)},{threshold:.35}).observe($('bs'));
+}
+</script>
+</body>
+</html>

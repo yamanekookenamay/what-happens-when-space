@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Mars crashes into Jupiter? · What Happens When… Space</title>
+<meta name="description" content="Jupiter is the biggest planet. It is 21 times wider than Mars and about 3,000 times heavier. So Mars is like a grape hitting a big beach ball!">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../planets.html">Planets</a></nav>
+<main>
+<section class="band q" id="brown-jupiter"><div class="in">
+<div class="pic"><svg id="ju" viewBox="0 0 600 360" role="img" aria-label="Mars flies to giant Jupiter and crashes into it. There is a bright flash and a glowing orange fireball. A dark brown stain spreads over Jupiter with a neon orange glow around it. Then Jupiter's winds stretch the brown into stripes and slowly blow it away."></svg>
+<div class="ctl"><div class="row"><label for="jur">Drag to crash Mars into Jupiter</label><button id="jub" type="button">Play</button></div><input id="jur" type="range" min="0" max="100" step="0.1" value="0"><output for="jur" id="juo"></output></div></div>
+<div><h1>What happens when Mars crashes into Jupiter?</h1>
+<p>Jupiter is the biggest planet. It is 21 times wider than Mars and about 3,000 times heavier. So Mars is like a grape hitting a big beach ball!</p>
+<p><b>Our explorer's guess:</b> Jupiter will turn neon brown!</p>
+<p>Jupiter's strong gravity would pull Mars in faster and faster, to about 60 km every second. That's fast enough to cross a big city in less than a second!</p>
+<div class="big">Mars loses, Jupiter wins</div>
+<p>Jupiter is made mostly of gas, with no hard ground to land on. Mars would plunge in, get super hot and break into pieces. A giant fireball would shoot up, as if a whole month of the Sun's energy came out at once! But Jupiter would still be there, only a tiny bit heavier.</p>
+<p><b>Would it turn brown?</b> Partly, maybe! In 1994, pieces of a comet really hit Jupiter and left dark spots as big as Earth. Mars is much, much bigger than that comet, so it could leave a giant dark stain. Nobody knows exactly how big, so our picture is a guess.</p>
+<p>And <b>neon</b> brown? Brown is really dark orange. If you make it glow, it looks orange, just like a hot fireball!</p>
+<p>The comet's spots were gone after about 5 months, because Jupiter's strong winds pulled them apart. A stain from Mars would probably stay much longer.</p>
+<p class="wow">Don't worry: Mars stays on its own path, far away from Jupiter. But long ago, a baby planet 10 times heavier than Earth may have crashed into young Jupiter! Scientists test big crashes like that on computers to learn what is inside Jupiter.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://science.nasa.gov/jupiter/jupiter-facts/">NASA, what Jupiter is made of</a> · <a href="https://earthsky.org/space/shoemaker-levy-9-impact-jupiter-july-1994/">EarthSky, the comet that hit Jupiter</a> · <a href="https://science.nasa.gov/science-research/planetary-science/the-lasting-impacts-comet-shoemaker-levy-9/">NASA, what the comet did to Jupiter</a> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html">NASA, Jupiter in numbers</a> · <a href="https://arxiv.org/abs/2412.06094">Sandnes and others, big crashes into young Jupiter</a> · <a href="https://link.springer.com/article/10.1007/s11229-022-03956-9">Synthese, why brown is dark orange</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Brown Jupiter: the slider is time. Mars hits at SMACK, Jupiter is brown from BROWN on, then the winds clean it from WINDY on
+const SMACK=.3,BROWN=.6,WINDY=.68,JX=385,JY=168,JR=122; // JX, JY, JR: Jupiter
+const JHX=-52,JHY=-14; // where Mars hits, in Jupiter's own coordinates (its radius is 100)
+const EMBERS=Array.from({length:90},(_,i)=>({a:rnd(i+16100)*6.283,v:.35+rnd(i+16300)*.65,r:2+rnd(i+16500)*5,c:['#ffeee2','#ffc49a','#ff8a1f','#ff7a59'][i%4],late:rnd(i+16700)*.06}));
+const BLOBS=Array.from({length:46},(_,i)=>({a:i*2.4,o:Math.sqrt((i+.5)/46),r:15+rnd(i+18100)*15,c:['#ff8a1f','#ff7a59','#ffc49a','#d9601f'][i%4]}));
+const SMEARS=Array.from({length:44},(_,i)=>({x:rnd(i+17100)*400-200,row:i%8,j:rnd(i+17300),w:12+rnd(i+17500)*20,end:rnd(i+17700)}));
+$('ju').innerHTML=sky(2111)+`<defs><clipPath id="juk"><circle r="100"/></clipPath><radialGradient id="jul"><stop offset=".7" stop-color="#ff8a1f" stop-opacity=".95"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient><radialGradient id="juf"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#ffe9c4"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient></defs><g id="jug"></g>`;
+const drawJU=(t=$('jur').value/100,sec=0)=>{
+  const since=t-SMACK,hot=clamp(since/.02)*(1-ease(clamp((since-.12)/.2))),spread=ease(clamp(since/(BROWN-SMACK)));
+  const paint=since>0?1:0,clean=clamp((t-WINDY)/(.98-WINDY)),neon=spread*(1-ease(clamp((t-WINDY)/.16)));
+  const wave=(y,p,a)=>Array.from({length:14},(_,k)=>{const x=-104+k*16;return`${x} ${(y+a*Math.sin(x*.07+p)).toFixed(1)}`});
+  const edge=STRIPES.map((b,i)=>wave(b.y,sec*b.wind*.02+i*2,i?3:0));
+  const paths=(colors)=>STRIPES.map((b,i)=>`<path d="M${edge[i].join('L')}L104 110H-104Z" fill="${colors(b,i)}"/>`).join('');
+  // Before the winds start, the brown is a growing stain around the hit; afterwards each stripe gets its own color back
+  const bands=paths((b,i)=>clean?tint(b.c,b.brown,1-ease(clamp(clean*2.2-(i*5%8)/8*1.2))):`rgb(${b.c.join(' ')})`)
+    +(paint&&!clean?`<g clip-path="url(#jus)">${paths(b=>`rgb(${b.brown.join(' ')})`)}</g><circle cx="${JHX}" cy="${JHY}" r="${(168*spread).toFixed(1)}" fill="none" stroke="#ff8a1f" stroke-width="7" opacity="${(1-spread*.9).toFixed(2)}"/>`:'');
+  const lines=neon?`<g ${clean?'':'clip-path="url(#jus)"'} fill="none" stroke="#ff8a1f" stroke-width="3.5" opacity="${(neon*(.8+.2*Math.sin(sec*5))).toFixed(2)}">${edge.slice(1).map(e=>`<path d="M${e.join('L')}"/>`).join('')}</g>`:'';
+  // The winds stretch what is left of the brown into long thin streaks
+  const smears=clean&&clean<1?SMEARS.map(s=>{
+    const b=STRIPES[s.row],l=Math.sin(Math.min(1,clean/(.6+.4*s.end))*Math.PI),x=(s.x+clean*b.wind*9+800)%400-200;
+    return l>0?`<ellipse cx="${x.toFixed(1)}" cy="${(b.y+b.h*s.j).toFixed(1)}" rx="${(s.w*(1+clean*2.5)).toFixed(1)}" ry="${mix(8,2.5,clean).toFixed(1)}" fill="#6e3f1c" opacity="${(l*.75).toFixed(2)}"/>`:'';
+  }).join(''):'';
+  const spot=((sec*7+200)%330)-165;
+  const jupiterBall=`${neon?`<circle cx="${JX}" cy="${JY}" r="${(JR*1.36).toFixed(1)}" fill="url(#jul)" opacity="${(neon*(.8+.2*Math.sin(sec*5))).toFixed(2)}"/>`:''}
+  <clipPath id="jus"><circle cx="${JHX}" cy="${JHY}" r="${(168*spread).toFixed(1)}"/></clipPath><g transform="translate(${JX} ${JY}) scale(${JR/100})" clip-path="url(#juk)">${bands}<ellipse cx="${spot.toFixed(1)}" cy="42" rx="24" ry="13" fill="${tint([207,90,58],[122,58,22],neon)}" stroke="#ffeedb" stroke-width="3" stroke-opacity="${(.7*(1-neon)).toFixed(2)}"/>${smears}${lines}
+  <circle cx="-36" r="128" fill="none" stroke="#110610" stroke-width="56" opacity=".22"/></g>`;
+  const hx=JX+JHX*JR/100,hy=JY+JHY*JR/100;
+  // Mars speeds up as Jupiter pulls it in, and looks smaller as it flies away from us
+  const fall=clamp(t/SMACK)**1.8,mx=mix(48,hx,fall),my=mix(64,hy,fall)-26*Math.sin(fall*Math.PI),mr=mix(27,14,fall);
+  const marsBall=since<0?`${fall>.25?`<path d="M${mx.toFixed(1)} ${(my-mr).toFixed(1)}L${(mx-110*fall).toFixed(1)} ${(my-26*fall).toFixed(1)}L${mx.toFixed(1)} ${(my+mr).toFixed(1)}Z" fill="#ff8a1f" opacity="${((fall-.25)*.6).toFixed(2)}"/>`:''}
+  <g id="jum" transform="translate(${mx.toFixed(1)} ${my.toFixed(1)}) rotate(${(sec*14%360).toFixed(1)}) scale(${(mr/100).toFixed(3)})" clip-path="url(#juk)"><circle r="100" fill="#e0704a"/>
+  <path d="M-100-58q60-22 110-6 50 14 100-14v22q-52 24-104 8-50-14-106 8ZM-70 62q60-16 90 0 40 14 80-6l-20 40q-80 30-150-34Z" fill="#be5036"/><g fill="#a84230"><circle cx="38" cy="-24" r="14"/><circle cx="56" cy="26" r="10"/><circle cx="-54" cy="10" r="11"/></g><ellipse cy="-98" rx="40" ry="14" fill="#ffeee2"/></g>`:'';
+  // The fireball: a bright flash, glowing blobs that swell and cool, and embers that fly up and fall back
+  const puff=ease(clamp(since/.13)),flash=since>0?1-clamp(since/.09):0;
+  const boom=since>0?`<g opacity="${hot.toFixed(2)}">${BLOBS.map(p=>`<circle cx="${(hx-14*puff+p.o*62*puff*Math.cos(p.a)).toFixed(1)}" cy="${(hy-20*puff+p.o*54*puff*Math.sin(p.a)).toFixed(1)}" r="${(p.r*mix(.35,1,puff)*(1+.06*Math.sin(sec*6+p.a))).toFixed(1)}" fill="${p.c}" opacity=".85"/>`).join('')}</g>
+  ${EMBERS.map(p=>{const q=(since-p.late)/.26;if(q<=0||q>=1)return'';return`<circle cx="${(hx-150*p.v*q*(.35-Math.cos(p.a))).toFixed(1)}" cy="${(hy+130*p.v*q*Math.sin(p.a)-150*p.v*q*(1-q)).toFixed(1)}" r="${(p.r*(1-q*.6)).toFixed(1)}" fill="${p.c}" opacity="${Math.min(1,(1-q)*2).toFixed(2)}"/>`}).join('')}
+  ${flash?`<circle cx="${hx}" cy="${hy.toFixed(1)}" r="${mix(150,60,flash).toFixed(1)}" fill="url(#juf)" opacity="${flash.toFixed(2)}"/>`:''}`:'';
+  const jolt=since>0&&since<.12?5*(1-since/.12)*Math.sin(sec*60):0;
+  $('jug').innerHTML=`<g transform="translate(${jolt.toFixed(1)} 0)">${jupiterBall}</g>${marsBall}${boom}<text x="24" y="342">${t<SMACK*.5?'Mars':since<0?'Faster and faster!':since<.2?'CRASH!':clean<.1?'Neon brown!':clean<.95?'The winds clean up':'Mars is gone'}</text>
+  <text x="576" y="342" text-anchor="end">Jupiter</text>`;
+  const msg=t<.06?'Little Mars flies toward giant Jupiter. (Real Mars would look even smaller!)':since<0?'Jupiter\'s gravity pulls Mars in, faster and faster…':since<.2?'Crash! Mars plunges into the gas, and a giant fireball shoots up.':t<WINDY?'A dark brown stain spreads, and we made it glow. Neon brown looks orange!':clean<.95?'Jupiter\'s fast winds stretch the brown into thin streaks.':'Much later: the stain is gone. Mars is somewhere inside Jupiter now!';
+  if($('juo').textContent!==msg)$('juo').textContent=msg;
+};
+// One loop as [seconds, slider position]
+const JMOVE=[[0,0],[5.5,SMACK],[7.5,.38],[12,BROWN],[15.5,WINDY],[21.5,1],[24,1]];
+const juAt=s=>{const i=Math.max(1,JMOVE.findIndex(m=>m[0]>s)),[a,p]=JMOVE[i-1],[e,q]=JMOVE[i];return mix(p,q,(s-a)/(e-a))};
+let juClock=0,juSpin=0,juLast=0,juFrame=0,juHeld=false,juWanted=wanted;
+const juTick=now=>{
+  const step=Math.min(.1,(now-juLast)/1000);juLast=now;juSpin+=step;
+  if(!juHeld){juClock=(juClock+step)%24;$('jur').value=juAt(juClock)*100}
+  drawJU(juHeld?undefined:juAt(juClock),juSpin);
+  $('jug').setAttribute('opacity',juHeld?1:clamp(Math.min(juClock/.5,(24-juClock)/.5)));
+  juFrame=requestAnimationFrame(juTick);
+};
+const juPlay=on=>{
+  cancelAnimationFrame(juFrame);juFrame=0;
+  if(on){juLast=performance.now();juFrame=requestAnimationFrame(juTick)}
+  $('jub').textContent=on?'Pause':'Play';
+};
+$('jub').addEventListener('click',()=>{juWanted=!juFrame;if(juWanted)juHeld=false;else $('jug').setAttribute('opacity',1);juPlay(juWanted)});
+$('jur').addEventListener('input',()=>{
+  juHeld=true; // The crash stays where the slider is, and Jupiter keeps turning
+  const t=$('jur').value/100;
+  juClock=0;while(juClock<21.5&&juAt(juClock)<t)juClock+=.05; // Play carries on from here
+  $('jug').setAttribute('opacity',1);
+  drawJU(t,juSpin);
+});
+drawJU();
+new IntersectionObserver(([e])=>{if(juWanted)juPlay(e.isIntersecting)},{threshold:.35}).observe($('ju'));
+}
+</script>
+</body>
+</html>

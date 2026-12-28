@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when the Sun becomes a white dwarf? · What Happens When… Space</title>
+<meta name="description" content="This is really going to happen! In about 5 billion years the Sun will start to run out of fuel. First it will swell into a red giant.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../stars.html">Stars</a></nav>
+<main>
+<section class="band q" id="white-dwarf-sun"><div class="in">
+<div class="pic"><svg id="wd" viewBox="0 0 600 360" role="img" aria-label="The Sun swells into a red giant, its outside drifts away and a tiny white star stays behind. Next to Earth, the Sun shrinks from 109 Earths wide to about the size of Earth. On a seesaw, one teaspoon of the white dwarf weighs as much as an elephant. At the end the little star slowly cools and dims, while two big planets circle it."></svg>
+<div class="ctl"><div class="row"><label for="wdr">Drag to shrink the Sun</label><button id="wdb" type="button">Play</button></div><input id="wdr" type="range" min="0" max="100" step="0.1" value="0"><output for="wdr" id="wdo"></output></div></div>
+<div><h1>What happens when the Sun becomes a white dwarf?</h1>
+<p>This is really going to happen! In about 5 billion years the Sun will start to run out of fuel. First it will swell into a red giant. Then its outside will drift away as a glowing cloud. Only the hot middle will be left: a <b>white dwarf</b>.</p>
+<p><b>How small will it become?</b> About as small as Earth! Today 109 Earths fit side by side across the Sun. Look how much it shrinks:</p>
+<div class="big">109 Earths wide → about 1 Earth wide</div>
+<p><b>Will it be light, too?</b> No, it will be super heavy for its size. About half of everything the Sun is made of will still be packed inside. One teaspoon of it would weigh about 5 tons, as much as an elephant!</p>
+<p><b>Will it still shine?</b> Yes, but it won't make new heat. It will glow like a hot stone after a campfire. A new white dwarf is hotter than 100,000 °C. Then it cools down and gets dimmer, for billions of years.</p>
+<p><b>What about the planets?</b> The red giant will probably swallow Mercury and Venus, and maybe Earth. Planets farther out may stay. Astronomers have already found a planet as big as Jupiter that circles a white dwarf. The planet is about 7 times wider than its star!</p>
+<p class="wow">When a white dwarf gets old, its insides slowly turn into crystal. So one day our Sun may be a giant crystal ball in space! Don't worry: 5 billion years is a very, very long time. The Sun is only about halfway through its life.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://imagine.gsfc.nasa.gov/science/objects/dwarfs2.html">NASA, white dwarfs</a> · <a href="https://www.st-andrews.ac.uk/physics-astronomy/news/title-333044-en.php">University of St Andrews, a planet that outlived its star</a> · <a href="https://www.space.com/42949-sun-crystal-white-dwarf-stars-lifecycle.html">Space.com, the crystal Sun</a> · <a href="https://www.space.com/14732-sun-burns-star-death.html">Space.com, the Sun's future</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// The Sun becomes a white dwarf: its life in fast motion (until WDNEXT), next to Earth at true size (until WDHEAVY), a teaspoon of it (until WDFADE), then it cools down
+const WDNEXT=.34,WDHEAVY=.62,WDFADE=.8,WDWIDE=1.25; // WDWIDE: the white dwarf next to Earth. The Sun today is 109 Earths wide
+const WDPUFFS=Array.from({length:46},(_,i)=>({a:i*2.4+rnd(i+26100),o:.62+.38*rnd(i+26300),r:20+24*rnd(i+26500),c:['#ff7a59','#6fd0c8','#d43d51'][i%3]}));
+$('wd').innerHTML=sky(6301)+`<defs><clipPath id="wdk"><rect width="600" height="360"/></clipPath>${glow('wdh',[0,'#dff1ff',.95],[.25,'#a9d4ff',.45],[1,'#a9d4ff',0])}${glow('wdp',[0,'#fff',.5],[1,'#fff',0])}</defs><g id="wdg"></g>`;
+const wdLife=(t,sec)=>{
+  const x=300,y=160,big=ease(clamp((t-.04)/.13)),off=clamp((t-.19)/.14),out=1-(1-off)**2,r=mix(mix(40,132,big),5,ease(clamp(off*2.2)))+1.2*Math.sin(sec*2),color=tint([255,217,138],[232,96,64],big);
+  const cloud=off>0?WDPUFFS.map(p=>{const d=mix(60,p.o*250,out),a=p.a+sec*.02;return`<circle cx="${(x+d*Math.cos(a)).toFixed(1)}" cy="${(y+d*.62*Math.sin(a)).toFixed(1)}" r="${(p.r*(.6+out*.7)).toFixed(1)}" fill="${p.c}" opacity="${(.34*Math.min(1,off*5)*(1-.45*out)).toFixed(2)}"/>`}).join(''):'';
+  return`${cloud}${off<.45?`<g opacity="${(1-off/.45).toFixed(2)}"><circle cx="${x}" cy="${y}" r="${(r*1.2+6).toFixed(1)}" fill="${color}" opacity=".28"/><circle cx="${x}" cy="${y}" r="${r.toFixed(1)}" fill="${color}"/><circle cx="${x}" cy="${y}" r="${(r*.7).toFixed(1)}" fill="url(#wdp)"/></g>`:''}
+  ${off>.1?`<circle cx="${x}" cy="${y}" r="${(34+3*Math.sin(sec*2)).toFixed(1)}" fill="url(#wdh)" opacity="${clamp(off*3-.3).toFixed(2)}"/><circle cx="${x}" cy="${y}" r="5" fill="#fff" opacity="${clamp(off*3-.3).toFixed(2)}"/>`:''}
+  <text x="24" y="342">${t<.04?'The Sun today':t<.19?'A red giant':off<1?'The outside drifts away':'A white dwarf is left'}</text>`;
+};
+const wdSize=(t,sec)=>{
+  const shrink=ease(clamp((t-WDNEXT-.05)/.07)),zoom=ease(clamp((t-WDNEXT-.13)/.1)),k=1.5*Math.exp(Math.log(62/1.5)*zoom),x=mix(196,190,zoom),y=164,r=k*109*Math.exp(Math.log(WDWIDE/109)*shrink),ex=mix(420,416,zoom),R=109*k;
+  return`<g clip-path="url(#wdk)">${shrink>0&&R<900?`<circle cx="${x.toFixed(1)}" cy="${y}" r="${R.toFixed(1)}" fill="none" stroke="#ffd98a" stroke-width="2.5" stroke-dasharray="4 8" opacity="${(.8*shrink).toFixed(2)}"/>`:''}
+  ${shrink<1?'':`<circle cx="${x.toFixed(1)}" cy="${y}" r="${(r*1.7+8).toFixed(1)}" fill="url(#wdh)"/>`}<circle cx="${x.toFixed(1)}" cy="${y}" r="${Math.max(2,r).toFixed(1)}" fill="${tint([255,217,138],[236,246,255],shrink)}"/>
+  <circle cx="${ex.toFixed(1)}" cy="${y}" r="${k.toFixed(1)}" fill="#2f8fb0"/>${k>4?landOn({x:ex,y,r:k,spin:sec*.4,nod:.3}):''}
+  ${zoom<.05?`<path d="M${ex} ${y-8}v-26" stroke="#ffeee2" stroke-width="2.5"/>`:''}<text x="${ex.toFixed(1)}" y="${(y-mix(44,k+22,ease(zoom))).toFixed(1)}" text-anchor="middle">Earth</text>${zoom>.9?`<text x="${x}" y="${y-100}" text-anchor="middle">The Sun</text>`:''}</g>
+  <text x="576" y="342" text-anchor="end">${shrink<=0?'109 Earths fit across':zoom<=0?'It shrinks…':zoom<1?'Zooming in…':'Almost the same size!'}</text>`;
+};
+// A spoon and an elephant on a seesaw. They weigh about the same, 5 tons each
+const wdSpoon=(t,sec)=>{
+  const drop=ease(clamp((t-WDHEAVY-.02)/.06)),tilt=mix(11,0,drop)+1.2*Math.sin(sec*1.6)*drop;
+  return`<path d="M300 236l34 64h-68Z" fill="#ff7a59"/><path d="M60 300H540" stroke="#e0bfc0" stroke-width="4" stroke-linecap="round"/>
+  <g transform="rotate(${tilt.toFixed(2)} 300 232)"><rect x="70" y="226" width="460" height="12" rx="6" fill="#ffeee2"/>
+  <g transform="translate(436 226) scale(1.1)" fill="#a896a8"><rect x="-46" y="-34" width="17" height="34" rx="6"/><rect x="-22" y="-32" width="16" height="32" rx="6" fill="#927f94"/><rect x="8" y="-32" width="16" height="32" rx="6" fill="#927f94"/><rect x="26" y="-34" width="17" height="34" rx="6"/><ellipse cy="-54" rx="52" ry="34"/><path d="M50-62q13 8 9 26" fill="none" stroke="#927f94" stroke-width="4" stroke-linecap="round"/>
+  <path d="M-72-70q-20 20-14 46 2 14-8 16" fill="none" stroke="#a896a8" stroke-width="13" stroke-linecap="round"/><circle cx="-56" cy="-76" r="27"/><path d="M-66-52l-17 9" stroke="#ffeee2" stroke-width="6" stroke-linecap="round"/><ellipse cx="-36" cy="-74" rx="18" ry="24" fill="#c4b0c0"/><circle cx="-66" cy="-82" r="3.6" fill="#2a0a10"/></g>
+  <g transform="translate(150 ${mix(120,212,drop).toFixed(1)})"><path d="M20-3L104-34" stroke="#e0bfc0" stroke-width="8" stroke-linecap="round"/><circle cy="-10" r="42" fill="url(#wdh)"/><path d="M-22-10a22 9 0 0 0 44 0q-2 22-22 22t-22-22Z" fill="#e0bfc0"/><path d="M-20-10q20-24 40 0a20 7 0 0 1-40 0Z" fill="#fff"/></g></g>
+  <text x="150" y="${mix(66,142,drop).toFixed(1)}" text-anchor="middle">One teaspoon</text><text x="438" y="96" text-anchor="middle">One elephant</text><text x="300" y="342" text-anchor="middle">About 5 tons each</text>`;
+};
+const wdCool=(t,sec)=>{
+  const u=clamp((t-WDFADE-.02)/.15),x=300,y=156,c=u<.5?tint([236,246,255],[255,214,150],u*2):tint([255,214,150],[176,74,58],u*2-1),glare=1-u;
+  const world=(d,q,s,v)=>{const a=sec*v+q;return[Math.sin(a),`<g transform="translate(${(x+d*Math.cos(a)).toFixed(1)} ${(y+d*.34*Math.sin(a)).toFixed(1)})"><circle r="${s}" fill="${d<200?'#d9a27c':'#f2bd7d'}"/><path d="M${-s*.96} ${-s*.25}q${s*.96} ${s*.4} ${s*1.92} 0M${-s*.9} ${s*.35}q${s*.9} ${s*.4} ${s*1.8} 0" fill="none" stroke="#b9704a" stroke-width="${s*.2}"/>${d<200?'':`<ellipse rx="${s*2}" ry="${s*.55}" fill="none" stroke="#ffe0b5" stroke-width="4"/>`}<circle r="${s+.5}" fill="#110610" opacity="${(.15+.5*u).toFixed(2)}"/></g>`]};
+  const all=[world(150,1,19,.35),world(238,3.6,15,.22)];
+  return`<g fill="none" stroke="#e0bfc0" stroke-width="2" stroke-dasharray="3 8" opacity=".5"><ellipse cx="${x}" cy="${y}" rx="150" ry="51"/><ellipse cx="${x}" cy="${y}" rx="238" ry="81"/></g>${all.filter(w=>w[0]<0).map(w=>w[1]).join('')}
+  <circle cx="${x}" cy="${y}" r="${mix(36,84,glare).toFixed(1)}" fill="url(#wdh)" opacity="${(glare*.9).toFixed(2)}"/><circle cx="${x}" cy="${y}" r="10" fill="${c}"/>${all.filter(w=>w[0]>=0).map(w=>w[1]).join('')}
+  <text x="24" y="342">${u<.05?'White-hot':u<1?'Billions of years go by…':'Cooler and dimmer'}</text>`;
+};
+const drawWD=(t=$('wdr').value/100,sec=0)=>{
+  $('wdg').innerHTML=inTurn(t,[0,()=>wdLife(t,sec)],[WDNEXT,()=>wdSize(t,sec)],[WDHEAVY,()=>wdSpoon(t,sec)],[WDFADE,()=>wdCool(t,sec)]);
+  tell('wdo',t<.04?'This is our Sun today.':t<.19?'In about 5 billion years the Sun runs out of fuel and swells into a red giant.':t<.31?'Its outside drifts away into space as a glowing cloud.':t<WDNEXT?'Only the hot middle is left. That is a white dwarf!':t<WDNEXT+.05?'Now let\'s compare. Today 109 Earths fit side by side across the Sun.'
+    :t<WDNEXT+.13?'The Sun shrinks and shrinks, until it is just a tiny dot. The dashed ring shows its old size.':t<WDHEAVY?'Zoom in: the whole Sun is now only about as big as Earth!':t<WDFADE?'It is packed very tightly. One teaspoon of it weighs as much as an elephant!':'It makes no new heat, so it slowly cools down. Planets that were far enough away can still circle it.');
+};
+player('wd',[[0,0],[2.5,.04],[7,.17],[8.5,.19],[13,.33],[15,WDNEXT+.05],[18,WDNEXT+.13],[21,WDNEXT+.23],[23.5,WDHEAVY],[25,WDHEAVY+.08],[28.5,WDFADE],[35,1],[36,1]],drawWD);
+}
+</script>
+</body>
+</html>

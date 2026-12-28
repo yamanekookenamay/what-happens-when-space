@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Uranus becomes as hot as the Sun? · What Happens When… Space</title>
+<meta name="description" content="Uranus has the coldest air of all the planets: down to −224 °C. The outside of the Sun is about 5,500 °C hot. Let's heat Uranus up!">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../planets.html">Planets</a></nav>
+<main>
+<section class="band q" id="hot-uranus"><div class="in">
+<div class="pic"><svg id="uh" viewBox="0 0 600 360" role="img" aria-label="Icy blue Uranus lies on its side with thin rings. It heats up, glows red, then yellow like the Sun, its rings vanish and its moons steam. Next to the real Sun it is only a small ball. At night on Earth it is a bright dot, a bit brighter than the full Moon, and a child reads a book. At the end it cools down and gets dark."></svg>
+<div class="ctl"><div class="row"><label for="uhr">Drag to heat up Uranus</label><button id="uhb" type="button">Play</button></div><input id="uhr" type="range" min="0" max="100" step="0.1" value="0"><output for="uhr" id="uho"></output></div></div>
+<div><h1>What happens when Uranus becomes as hot as the Sun?</h1>
+<p>Uranus has the coldest air of all the planets: down to −224 °C. The outside of the Sun is about 5,500 °C hot. Let's heat Uranus up! What's your guess: would it be too hot on Earth?</p>
+<div class="big">−224 °C → 5,500 °C</div>
+<p><b>No, we would be fine.</b> Uranus is very far away, and it is 27 times narrower than the Sun. So it would shine about 750 times weaker than the Sun. We wouldn't feel any warmth.</p>
+<p><b>But our nights would change!</b> Today you can hardly see Uranus. Hot Uranus would be a tiny dot, but by our calculation it would shine a bit brighter than the full Moon! You could see your shadow, and you would see the dot in the daytime too.</p>
+<p><b>What would happen near Uranus?</b> Its thin rings would turn into gas. Its big moons are about half ice, so they would steam like kettles. The closest big one, Miranda, would get about 1,800 times more light than Earth gets from the Sun!</p>
+<p><b>Would Uranus become a star?</b> No. A star makes new heat deep inside, and for that it has to be super heavy. Uranus would need to be about 1,750 times heavier! So it would puff up, lose gas and cool down again. Our rough calculation says that takes about 100 years.</p>
+<p class="wow">Here is a secret: Uranus is already hot inside! Near its center it is almost 5,000 °C, nearly as hot as the outside of the Sun. We just can't see it under the cold clouds.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.astronomy.com/science/ask-astro-why-is-jupiter-not-a-star-or-a-brown-dwarf/">Astronomy, how heavy a star has to be</a> · <a href="https://openstax.org/books/astronomy-2e/pages/17-2-colors-of-stars">OpenStax, colors of stars</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Uranus as hot as the Sun: it heats up (until UHSIZE), next to the Sun at true size (until UHNIGHT), in our night sky (until UHCOOL), and it cools down again
+const UHSIZE=.32,UHNIGHT=.53,UHCOOL=.78;
+const UHSTEAM=Array.from({length:24},(_,i)=>({a:rnd(i+73100)*6.283,f:rnd(i+73300),r:2+3*rnd(i+73500)}));
+$('uh').innerHTML=sky(12501)+`<defs><clipPath id="uhk"><rect width="600" height="360"/></clipPath>${glow('uhw',[.4,'#ffd98a',.7],[1,'#ff7a59',0])}${glow('uhn',[0,'#fff'],[.1,'#fff6dc',.95],[.3,'#ffe0b0',.35],[1,'#ffe0b0',0])}</defs><g id="uhg"></g>`;
+const uhColor=h=>h<700?tint([159,224,224],[96,52,60],clamp((h+224)/924)):h<2700?tint([96,52,60],STARS[0][1],(h-700)/2000):starColor(h);
+// Uranus lies on its side, so its stripes and rings stand upright. h: how hot it is, dust: how much of the rings is left
+const uhBall=(x,y,r,h,dust,sec)=>{
+  const c=uhColor(h),bands=1-clamp((h+100)/1500),shine=clamp((h-900)/3500),ring=f=>dust>0?`<path d="M${-r*2} 0A${r*2} ${r*.5} 0 0 ${f} ${r*2} 0" fill="none" stroke="#c9d6da" stroke-width="3" opacity="${dust.toFixed(2)}"/><path d="M${-r*1.75} 0A${r*1.75} ${r*.43} 0 0 ${f} ${r*1.75} 0" fill="none" stroke="#c9d6da" stroke-width="1.5" opacity="${(dust*.7).toFixed(2)}"/>`:'';
+  return`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(82)">${ring(1)}${shine>0?`<circle r="${(r*1.75+2*Math.sin(sec*2)).toFixed(1)}" fill="url(#uhw)" opacity="${shine.toFixed(2)}"/>`:''}<circle r="${r.toFixed(1)}" fill="${c}"/>${bands>0?`<g transform="scale(${(r/100).toFixed(3)})" opacity="${bands.toFixed(2)}"><path d="M-94-34Q0-10 94-34L98-16Q0 10-98-16Z" fill="#c4f0ec"/><path d="M-90 44Q0 66 90 44L80 60Q0 82-80 60Z" fill="#7cc8cc"/></g>`:''}${ring(0)}</g>`;
+};
+const uhMoon=(x,y,r,hot,sec)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${tint([214,220,226],[190,120,96],hot)}"/>${hot>0?UHSTEAM.map(p=>{const f=(sec*.5+p.f)%1;return`<circle cx="${(x+r*Math.cos(p.a)*(.6+f*1.8)+(x>300?1:-1)*f*24).toFixed(1)}" cy="${(y+r*Math.sin(p.a)*(.6+f*1.8)).toFixed(1)}" r="${(p.r*(.6+f)).toFixed(1)}" fill="#fff" opacity="${(hot*.7*(1-f)).toFixed(2)}"/>`}).join(''):''}`;
+const uhDegrees=h=>`${h<0?'−':''}${Math.abs(h).toLocaleString('en-US')} °C`;
+const uhHeat=(t,sec)=>{
+  const u=ease(clamp((t-.05)/.2)),h=mix(-224,5500,u),hot=clamp((h-300)/2500),x=300,y=162,n=u>=1?5500:u<=0?-224:Math.round(h/10)*10;
+  return`<g clip-path="url(#uhk)">${uhBall(x,y,mix(64,76,hot),h,1-clamp((h-900)/1500),sec)}${uhMoon(108,110,12,hot,sec)}${uhMoon(486,86,15,hot,sec)}${uhMoon(508,238,10,hot,sec)}<text x="506" y="54" text-anchor="middle">Icy moons</text></g>
+  <text x="24" y="342">${uhDegrees(n)}</text><text x="576" y="342" text-anchor="end">${u<=0?'Uranus lies on its side':u<1?'Hotter and hotter…':'As hot as the Sun!'}</text>`;
+};
+const uhSun=(t,sec)=>{
+  const k=ease(clamp((t-UHSIZE-.03)/.08)),x=206,y=160,R=144,r=R/27.4,c=starColor(5500);
+  return`<g clip-path="url(#uhk)"><circle cx="${x}" cy="${y}" r="${(R*1.12+2*Math.sin(sec*2)).toFixed(1)}" fill="#ff7a59" opacity=".3"/><circle cx="${x}" cy="${y}" r="${R}" fill="${c}"/><circle cx="470" cy="${y}" r="${(r*2.6).toFixed(1)}" fill="url(#uhw)"/><circle cx="470" cy="${y}" r="${r.toFixed(1)}" fill="${c}"/></g>
+  <text x="${x}" y="${y+8}" text-anchor="middle" style="fill:#2a0a10">The Sun</text><text x="470" y="${y+44}" text-anchor="middle">Hot Uranus</text><g opacity="${k.toFixed(2)}" text-anchor="middle"><text x="470" y="76" style="fill:#ffd98a">27 times narrower</text><text x="470" y="104" style="fill:#ffd98a">750 times less light</text></g><text x="24" y="342">Equally hot, but tiny</text>`;
+};
+const uhNight=(t,sec)=>{
+  const k=ease(clamp((t-UHNIGHT-.05)/.07)),G=276,x=404,y=82;
+  return`<g clip-path="url(#uhk)"><rect width="600" height="360" fill="${tint([20,12,34],[48,62,108],k)}" opacity=".86"/>${moonFace(150,84,17,Math.PI,'uhm')}<circle cx="${x}" cy="${y}" r="${(82+3*Math.sin(sec*2)).toFixed(1)}" fill="url(#uhn)" opacity="${k.toFixed(2)}"/><circle cx="${x}" cy="${y}" r="${mix(1.3,3.5,k).toFixed(1)}" fill="#fff"/>
+  <path d="M0 ${G+4}Q150 ${G-14} 300 ${G}T600 ${G-4}V360H0Z" fill="${tint([34,30,50],[58,92,92],k)}"/><path d="M268 ${G+22}l-42 40q12 9 30 0l32-40Z" fill="#101a30" opacity="${(.5*k).toFixed(2)}"/>${kid(278,G+20,1.15,'#ff7a59')}<g transform="translate(278 ${G-6})"><path d="M0 0Q-10-6-19-2V-17Q-10-21 0-15Q10-21 19-17V-2Q10-6 0 0Z" fill="#ffeee2" stroke="#8c3d3a" stroke-width="2.5" stroke-linejoin="round"/><path d="M0-15V0M-14-13q5-2 9 0M-14-8q5-2 9 0M5-13q5-2 9 0M5-8q5-2 9 0" fill="none" stroke="#b08a90" stroke-width="1.5"/></g></g>
+  <text x="150" y="134" text-anchor="middle">Full Moon</text><text x="${x}" y="134" text-anchor="middle">Uranus</text><text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">${k<.3?'Today: hard to see':'A bit brighter than the full Moon!'}</text>`;
+};
+const uhCool=(t,sec)=>{
+  const u=clamp((t-UHCOOL-.04)/.15),h=mix(5500,-100,1-(1-u)**1.6),hot=clamp((h-300)/2500),n=Math.round(u*100);
+  return`<g clip-path="url(#uhk)">${uhBall(300,162,mix(66,76,hot),h,0,sec)}${uhMoon(108,110,10,hot*.6,sec)}${uhMoon(486,86,13,hot*.6,sec)}${uhMoon(508,238,8,hot*.6,sec)}</g><text x="24" y="342">${n<1?'No new heat inside':n<100?`${n} year${n>1?'s':''} later…`:'About 100 years later'}</text><text x="576" y="342" text-anchor="end">${u<.05?'':u<1?'Cooling down':'Dark again'}</text>`;
+};
+const drawUH=(t=$('uhr').value/100,sec=0)=>{
+  $('uhg').innerHTML=inTurn(t,[0,()=>uhHeat(t,sec)],[UHSIZE,()=>uhSun(t,sec)],[UHNIGHT,()=>uhNight(t,sec)],[UHCOOL,()=>uhCool(t,sec)]);
+  tell('uho',t<.05?'Uranus today: icy cold, with thin rings. It rolls around the Sun on its side.':t<.25?'It heats up and starts to glow. The rings vanish, and the icy moons steam.':t<UHSIZE?'5,500 °C! Now Uranus is as hot as the outside of the Sun.':t<UHNIGHT?'Next to the Sun, Uranus is just a small ball. So it gives much less light.':t<UHNIGHT+.05?'Today Uranus is so faint that you can hardly find it.'
+    :t<UHCOOL?'Hot Uranus is only a dot, but it lights up the night like a full Moon. Time to read!':t<.97?'Uranus is too light to be a star. It makes no new heat, so it cools down.':'Dark again. It takes about 100 years, by our rough calculation.');
+};
+player('uh',[[0,0],[3,.05],[10,.25],[12,UHSIZE],[13.5,UHSIZE+.03],[18.5,UHNIGHT],[20.5,UHNIGHT+.05],[23,UHNIGHT+.12],[27,UHCOOL],[28.5,UHCOOL+.04],[34.5,.97],[36,1],[37,1]],drawUH);
+}
+</script>
+</body>
+</html>

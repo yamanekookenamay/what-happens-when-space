@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when a teaspoon of neutron star lands on Earth? · What Happens When… Space</title>
+<meta name="description" content="When a giant star explodes, its middle can stay behind as a neutron star. It is heavier than our Sun, but only as wide as a city!">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../stars.html">Stars</a></nav>
+<main>
+<section class="band q" id="neutron-star-spoon"><div class="in">
+<div class="pic"><svg id="ts" viewBox="0 0 600 360" role="img" aria-label="Atoms with lots of empty space get squeezed into a tight ball of neutrons. On a seesaw, one teaspoon of neutron star weighs as much as all the people on Earth four times over. Then a glowing drop falls through Earth and back, again and again. At the end, far away from Earth, the drop springs apart into a sparkling cloud."></svg>
+<div class="ctl"><div class="row"><label for="tsr">Drag to fill the spoon</label><button id="tsb" type="button">Play</button></div><input id="tsr" type="range" min="0" max="100" step="0.1" value="0"><output for="tsr" id="tso"></output></div></div>
+<div><h1>What happens when a teaspoon of neutron star lands on Earth?</h1>
+<p>When a giant star explodes, its middle can stay behind as a <b>neutron star</b>. It is heavier than our Sun, but only as wide as a city!</p>
+<p><b>How much would the spoon weigh?</b> About 2 billion tons, by our calculation. The deeper you dig in the star, the heavier a spoonful gets, so you may read other numbers too.</p>
+<div class="big">All the people on Earth × 4</div>
+<p>That's how heavy one teaspoon is!</p>
+<p><b>Why is it so dense?</b> You and everything around you are made of atoms, and atoms are almost empty. If an atom was as big as a stadium, its middle would be as small as a bead! In a neutron star, gravity has squeezed that empty space away. Tiny bits called neutrons sit side by side.</p>
+<p><b>What if the spoonful landed here?</b> Let's pretend that it stays packed. No ground could hold it! It would sink through rock like a pebble through water, fall past the center of Earth and come up on the other side. Then it would fall back, again and again.</p>
+<p><b>But would it stay packed?</b> No! Only the star's strong gravity holds it together. Without that squeeze it would burst apart, like a shaken soda can when you open it, but far more powerful. That would be terrible for Earth, so we tried it far away in space.</p>
+<p class="wow">Don't worry: this can't happen. Nothing could scoop up a spoonful and carry it out of the star. And the closest neutron star we know is about 400 light-years away.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.astronomy.com/science/what-would-happen-if-tablespoonful-neutron-star-was-brought-to-earth/">Astronomy, a spoonful of neutron star</a> · <a href="https://askdruniverse.wsu.edu/2025/06/18/happen-put-piece-neutron-star-earth/">Ask Dr. Universe, a piece of neutron star on Earth</a> · <a href="https://www.nap.edu/jhp/oneuniverse/matter_68-69.html">One Universe, how empty atoms are</a> · <a href="https://en.wikipedia.org/wiki/RX_J1856.5%E2%88%923754">Wikipedia, the closest neutron star</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// A teaspoon of neutron star: why it is so heavy (until TSWEIGH), how heavy (until TSFALL), falling through Earth (until TSPOP), and what it would really do, tried out far from Earth
+const TSWEIGH=.28,TSFALL=.5,TSPOP=.78;
+const TSATOMS=Array.from({length:12},(_,i)=>({x:(i%4)*112-168,y:Math.floor(i/4)*100-100,p:rnd(i+27100)*6.283}));
+const TSCORE=Array.from({length:61},(_,i)=>{const o=Math.sqrt(i/61),a=i*2.39996;return[o*Math.cos(a),o*Math.sin(a)]});
+const TSBITS=Array.from({length:120},(_,i)=>({a:rnd(i+27300)*6.283,o:.25+.75*Math.sqrt(rnd(i+27500)),r:1.5+3.5*rnd(i+27700),c:['#ffeee2','#6fd0c8','#ffd98a','#ff9a6a'][i%4]}));
+$('ts').innerHTML=sky(6601)+`<defs><clipPath id="tsk"><rect width="600" height="360"/></clipPath>${glow('tsh',[0,'#dffaf5',.95],[.3,'#6fd0c8',.45],[1,'#6fd0c8',0])}</defs><g id="tsg"></g>`;
+const tsSpoon=(x,y,s,full=1)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s})"><path d="M20-3L104-34" stroke="#e0bfc0" stroke-width="8" stroke-linecap="round"/>${full>0?`<circle cy="-10" r="42" fill="url(#tsh)" opacity="${full.toFixed(2)}"/>`:''}<path d="M-22-10a22 9 0 0 0 44 0q-2 22-22 22t-22-22Z" fill="#e0bfc0"/>${full>0?`<path d="M-20-10q20-24 40 0a20 7 0 0 1-40 0Z" fill="#6fd0c8" opacity="${full.toFixed(2)}"/>`:''}</g>`;
+const tsAtoms=(t,sec)=>{
+  const u=ease(clamp((t-.09)/.13)),x=300,y=156;
+  const atoms=u<1?TSATOMS.map(p=>{
+    const R=mix(44,5,u),X=x+p.x*mix(1,.1,u),Y=y+p.y*mix(1,.1,u);
+    return`<g transform="translate(${X.toFixed(1)} ${Y.toFixed(1)})"><circle r="${R.toFixed(1)}" fill="#6fd0c8" fill-opacity=".08" stroke="#6fd0c8" stroke-width="1.8" stroke-dasharray="3 5"/><circle r="${mix(3.2,5,u).toFixed(1)}" fill="#ff7a59"/>${[0,2.1,4.2].map(q=>`<circle cx="${(R*Math.cos(sec*1.6+p.p+q)).toFixed(1)}" cy="${(R*Math.sin(sec*1.6+p.p+q)).toFixed(1)}" r="2.6" fill="#ffd98a" opacity="${(1-u).toFixed(2)}"/>`).join('')}</g>`}).join(''):'';
+  const pack=ease(clamp((t-.19)/.04)),size=mix(20,66,pack);
+  const arrows=u>0&&pack<1?`<g fill="none" stroke="#ffeee2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="${(1-pack).toFixed(2)}">${[0,60,120,180,240,300].map(a=>`<path transform="translate(${x} ${y}) rotate(${a}) translate(${mix(212,70,u).toFixed(1)}) scale(${mix(1,.8,u).toFixed(2)})" d="M34 0H0M12-11L0 0L12 11"/>`).join('')}</g>`:'';
+  return`<g clip-path="url(#tsk)">${atoms}${arrows}${pack>0?`<g opacity="${pack.toFixed(2)}"><circle cx="${x}" cy="${y}" r="${(size*1.7).toFixed(1)}" fill="url(#tsh)"/>${TSCORE.map(([a,b],i)=>`<circle cx="${(x+a*size+.7*Math.sin(sec*9+i)).toFixed(1)}" cy="${(y+b*size+.7*Math.cos(sec*8+i*2)).toFixed(1)}" r="${(size*.13).toFixed(1)}" fill="${i%2?'#6fd0c8':'#4fb3ad'}" stroke="#123c44" stroke-width="1.2"/>`).join('')}</g>`:''}</g>
+  <text x="24" y="342">${t<.09?'Atoms are almost empty':pack<.5?'Gravity squeezes them!':'No empty space left'}</text>`;
+};
+const TSMAN='M-3.2 0v-8q0-5 3.2-5t3.2 5v8ZM0-20.4a3.4 3.4 0 1 1-.01 0Z';
+const tsScale=(t,sec)=>{
+  const u=clamp((t-TSWEIGH-.04)/.13),groups=Math.min(4,Math.floor(u*4+.02)),tilt=-10*(1-ease(clamp(u*1.05)))+.8*Math.sin(sec*1.7)*u;
+  const crowd=g=>`<g transform="translate(${372+(g%2)*84} ${g<2?0:-44})">${Array.from({length:10},(_,i)=>`<path transform="translate(${(i%5)*15-30} ${i<5?-10:0})" d="${TSMAN}" fill="${['#ff7a59','#ffd98a','#69b36b','#e0bfc0','#6fd0c8'][(i*2+g)%5]}"/>`).join('')}<path d="M-40 3h80" stroke="#7a4d3c" stroke-width="5" stroke-linecap="round"/></g>`;
+  return`<path d="M300 236l34 64h-68Z" fill="#ff7a59"/><path d="M60 300H540" stroke="#e0bfc0" stroke-width="4" stroke-linecap="round"/>
+  <g transform="rotate(${tilt.toFixed(2)} 300 232)"><rect x="70" y="226" width="460" height="12" rx="6" fill="#ffeee2"/>${tsSpoon(150,212,1)}<g transform="translate(0 221)">${Array.from({length:groups},(_,g)=>crowd(g)).join('')}</g></g>
+  <text x="152" y="120" text-anchor="middle">One teaspoon</text><text x="414" y="96" text-anchor="middle">${groups?`All people on Earth${groups>1?` × ${groups}`:''}`:''}</text><text x="300" y="342" text-anchor="middle">${groups<1?'Is it heavy?':groups<4?'Still too light…':'About 2 billion tons'}</text>`;
+};
+// Cut in half, Earth shows its layers. The spoonful swings through it, about 42 minutes each way: with nothing in the way, that is how long any fall through Earth takes
+const tsThrough=(t,sec)=>{
+  const x=300,y=172,r=128,u=clamp((t-TSFALL-.03)/(TSPOP-TSFALL-.05)),a=u*4*Math.PI,at=v=>y-(r+6)*Math.cos(v),py=at(a),before=u<=0;
+  const trail=Array.from({length:14},(_,k)=>{const v=a-k*.09;return v<0?'':`<circle cx="${x}" cy="${at(v).toFixed(1)}" r="${(7-k*.4).toFixed(1)}" fill="#6fd0c8" opacity="${(.5*(1-k/14)).toFixed(2)}"/>`}).join('');
+  const drop=before?mix(-60,0,ease(clamp((t-TSFALL)/.03))):0;
+  return`<g clip-path="url(#tsk)"><circle cx="${x}" cy="${y}" r="${r+7}" fill="#9fdcf0" opacity=".25"/><circle cx="${x}" cy="${y}" r="${r}" fill="#2f8fb0"/>${landOn({x,y,r,spin:.4,nod:.2})}
+  <circle cx="${x}" cy="${y}" r="${r-7}" fill="#a84a34"/><circle cx="${x}" cy="${y}" r="${r*.8}" fill="#c4603f"/><circle cx="${x}" cy="${y}" r="${r*.55}" fill="#ff9a5c"/><circle cx="${x}" cy="${y}" r="${r*.19}" fill="#ffe08a"/>
+  <path d="M${x} ${y-r}V${y+r}" stroke="#2a0a10" stroke-width="3" stroke-dasharray="3 6" opacity=".5"/>${trail}<circle cx="${x}" cy="${(py+drop).toFixed(1)}" r="20" fill="url(#tsh)"/><circle cx="${x}" cy="${(py+drop).toFixed(1)}" r="6.5" fill="#dffaf5"/></g>
+  <text x="24" y="342">${before?'Here it comes!':'Down, up, down, up…'}</text>${u>0?`<text x="452" y="${y-6}">Earth's</text><text x="452" y="${y+20}">center</text><path d="M446 ${y}H${x+30}" stroke="#ffeee2" stroke-width="2.5"/>`:''}`;
+};
+const tsPop=(t,sec)=>{
+  const u=clamp((t-TSPOP-.08)/.12),out=1-(1-u)**3,x=250,y=160;
+  const squeeze=1-ease(clamp((t-TSPOP-.05)/.03));
+  return`<g clip-path="url(#tsk)">${u>0?`<circle cx="${x}" cy="${y}" r="${(40+210*out).toFixed(1)}" fill="url(#tsh)" opacity="${(1-.75*u).toFixed(2)}"/>${TSBITS.map(p=>`<circle cx="${(x+p.o*out*250*Math.cos(p.a+sec*.03)).toFixed(1)}" cy="${(y+p.o*out*180*Math.sin(p.a+sec*.03)).toFixed(1)}" r="${p.r.toFixed(1)}" fill="${p.c}" opacity="${(.95-.35*u).toFixed(2)}"/>`).join('')}`:''}
+  ${squeeze>0?`<g fill="none" stroke="#ffeee2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="${squeeze.toFixed(2)}">${[45,135,225,315].map(a=>`<path transform="translate(${x} ${y}) rotate(${a}) translate(${(46+3*Math.sin(sec*4)).toFixed(1)})" d="M30 0H0M12-11L0 0L12 11"/>`).join('')}</g>`:''}
+  ${u<1?`<circle cx="${x}" cy="${y}" r="${(34*(1-u)).toFixed(1)}" fill="url(#tsh)"/><circle cx="${x}" cy="${y}" r="${(13*(1-out)).toFixed(1)}" fill="#dffaf5"/>`:''}
+  <g transform="translate(540 64)"><circle r="17" fill="#2f8fb0"/>${landOn({x:0,y:0,r:17,spin:sec*.4,nod:.3})}</g><text x="540" y="108" text-anchor="middle">Earth</text></g>
+  <text x="24" y="342">${squeeze>0?'The star\'s gravity holds it':'It springs apart!'}</text>`;
+};
+const drawTS=(t=$('tsr').value/100,sec=0)=>{
+  $('tsg').innerHTML=inTurn(t,[0,()=>tsAtoms(t,sec)],[TSWEIGH,()=>tsScale(t,sec)],[TSFALL,()=>tsThrough(t,sec)],[TSPOP,()=>tsPop(t,sec)]);
+  tell('tso',t<.09?'Everything is made of atoms, and atoms are almost empty inside. (The real middle is far too small to draw.)':t<.21?'In a dying giant star, gravity squeezes all that empty space away.':t<TSWEIGH?'Only tiny neutrons are left, packed side by side. That is what a neutron star is made of!':t<.45?'How much does one teaspoon weigh? Let\'s put people on the other side…':t<TSFALL?'It weighs about 4 times as much as all the people on Earth together!'
+    :t<TSPOP?'If it stayed packed, no ground could hold it. It would fall through Earth and back, again and again.':t<TSPOP+.07?'Let\'s try the real thing far away from Earth. In the star, strong gravity holds it together…':'…and without that squeeze it springs apart, like a shaken bottle of soda. Good thing we did it far away!');
+};
+player('ts',[[0,0],[4,.09],[8,.22],[11.5,TSWEIGH],[13,TSWEIGH+.04],[18.5,.45],[21.5,TSFALL],[23,TSFALL+.03],[33,TSPOP],[36,TSPOP+.05],[41,1],[43,1]],drawTS);
+}
+</script>
+</body>
+</html>

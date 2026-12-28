@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Earth has rings made of ice? · What Happens When… Space</title>
+<meta name="description" content="We already gave Earth rings of rock. Now let's make them of ice, like Saturn's! What's your guess: what would be different? They would sparkle!">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../earth.html">Earth</a></nav>
+<main>
+<section class="band q" id="ice-rings"><div class="in">
+<div class="pic"><svg id="ir" viewBox="0 0 600 360" role="img" aria-label="Rings of dull rock around Earth turn into bright, sparkling ice. At night on the ground a white arch lights up the sky, and a child reads a book. Then the warm Sun turns the ice into gas, and the rings fade away. At the end a small icy moon sprays out new ice and makes a misty ring."></svg>
+<div class="ctl"><div class="row"><label for="irr">Drag to turn the rings into ice</label><button id="irb" type="button">Play</button></div><input id="irr" type="range" min="0" max="100" step="0.1" value="0"><output for="irr" id="iro"></output></div></div>
+<div><h1>What happens when Earth has rings made of ice?</h1>
+<p>We already gave Earth <a href="earth-rings.html">rings of rock</a>. Now let's make them of ice, like Saturn's! What's your guess: what would be different?</p>
+<p><b>They would sparkle!</b> Rock is dark, but clean ice sends back about 5 times more sunlight. By our rough calculation, a summer night could be as bright as a cloudy day. You could read a book outside! But it would be hard to see the stars.</p>
+<div class="big">Goodbye, ice!</div>
+<p><b>Would the rings stay?</b> No. Saturn is almost 10 times farther from the Sun, so its ice stays frozen. Here the Sun is too warm. In space, warm ice doesn't melt into water. It turns straight into gas! By our calculation, our ice rings would be gone in a few years, or even faster.</p>
+<p><b>What if all that ice fell down as water?</b> Our rings would be as big for Earth as Saturn's are for Saturn. If they were just as thick, there would be enough ice to make all the seas about half a meter higher.</p>
+<p><b>Could we keep them?</b> Our idea: a little moon that sprays out new ice all the time. It would have to work very hard!</p>
+<p class="wow">A moon like that is real! Saturn's moon <b>Enceladus</b> shoots water ice into space through cracks near its south pole, and the ice makes one of Saturn's rings. Saturn loses ice, too: every half an hour, enough water to fill a big swimming pool rains down from its rings. But don't worry, they should last for about 100 million years or more.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://science.nasa.gov/missions/cassini/put-a-ring-on-it/">NASA, the moon that makes a ring of ice</a> · <a href="https://science.nasa.gov/missions/cassini/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/">NASA, Saturn's ring rain</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Earth with rings of ice: rock turns to ice (until IRNIGHT), a bright night on the ground (until IRGAS), the Sun turns the ice into gas (until IRSPRAY), and a small moon that sprays new ice
+const IRNIGHT=.26,IRGAS=.5,IRSPRAY=.77;
+const IRICE=[[218,232,246],[250,253,255],[232,242,252]]; // the colors of BANDS when they are made of ice
+const IRGLINTS=Array.from({length:26},(_,i)=>({o:1.26+rnd(i+74100),a:rnd(i+74300)*6.283,p:rnd(i+74500)*6.283}));
+$('ir').innerHTML=sky(13101)+`<defs><clipPath id="irk"><rect width="600" height="360"/></clipPath></defs><g id="irg"></g>`;
+// ice: 0 is a ring of rock, 1 a ring of ice. keep: how much of the ring is left
+const irEarth=(x,y,r,ice,keep,sec,over='')=>{
+  const F=.3,half=f=>keep>0?`<g transform="translate(${x} ${y}) scale(1 ${F})" opacity="${keep.toFixed(2)}">${BANDS.map(([a,b,c],i)=>`<path d="M${-b*r} 0A${b*r} ${b*r} 0 0 ${f} ${b*r} 0L${a*r} 0A${a*r} ${a*r} 0 0 ${1-f} ${-a*r} 0Z" fill="${tint(c.map(v=>v*.62),IRICE[i],ice)}"/>`).join('')}</g>`:'';
+  const shine=front=>ice*keep>0?IRGLINTS.map(p=>{const a=p.a+sec*.5/p.o**1.5;return Math.sin(a)>0===front?glint(x+p.o*r*Math.cos(a),y+p.o*r*F*Math.sin(a),4+4*Math.sin(sec*2+p.p),ice*keep*(.55+.45*Math.sin(sec*2+p.p))):''}).join(''):'';
+  return`<g transform="rotate(-12 ${x} ${y})">${half(1)}${shine(false)}<circle cx="${x}" cy="${y}" r="${r}" fill="#2f8fb0"/>${landOn({x,y,r,spin:sec*.25,nod:.3})}${half(0)}${shine(true)}${over}</g>`;
+};
+const irMake=(t,sec)=>{
+  const k=ease(clamp((t-.06)/.12));
+  return`<g clip-path="url(#irk)">${irEarth(300,162,78,k,1,sec)}</g><text x="24" y="342">${k<=0?'Rings of rock: a bit dull':k<1?'Rock turns into ice…':'Rings of ice: sparkling!'}</text>`;
+};
+const irNight=(t,sec)=>{
+  const k=ease(clamp((t-IRNIGHT-.06)/.08)),G=276,arch=(a,b,c)=>`<path d="M${300-b} 330A${b} ${b*.98} 0 0 1 ${300+b} 330H${300+a}A${a} ${a*.98} 0 0 0 ${300-a} 330Z" fill="${c}"/>`;
+  return`<g clip-path="url(#irk)"><rect width="600" height="360" fill="${tint([20,12,34],[92,116,160],k)}" opacity="${mix(.7,.94,k).toFixed(2)}"/>${[[196,228],[232,274],[284,302]].map(([a,b],i)=>arch(a,b,tint(BANDS[i][2].map(v=>v*.62),IRICE[i],k))).join('')}
+  ${k>0?IRGLINTS.map((p,i)=>{const a=Math.PI*(.12+.76*((i*.618)%1)),d=200+100*((i*.37)%1);return glint(300+d*Math.cos(a),330-d*.98*Math.sin(a),5+3*Math.sin(sec*2+p.p),k*(.5+.5*Math.sin(sec*2+p.p)))}).join(''):''}
+  <path d="M0 ${G+4}Q150 ${G-14} 300 ${G}T600 ${G-4}V360H0Z" fill="${tint([34,30,50],[88,130,108],k)}"/>${kid(300,G+20,1.15,'#ff7a59')}<g transform="translate(300 ${G-6})"><path d="M0 0Q-10-6-19-2V-17Q-10-21 0-15Q10-21 19-17V-2Q10-6 0 0Z" fill="#ffeee2" stroke="#8c3d3a" stroke-width="2.5" stroke-linejoin="round"/><path d="M0-15V0M-14-13q5-2 9 0M-14-8q5-2 9 0M5-13q5-2 9 0M5-8q5-2 9 0" fill="none" stroke="#b08a90" stroke-width="1.5"/></g></g>
+  <text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">${k<.4?'A summer night, rock rings':'With ice: like a cloudy day!'}</text>`;
+};
+const irGas=(t,sec)=>{
+  const k=clamp((t-IRGAS-.05)/(IRSPRAY-IRGAS-.09)),x=300,y=160,r=70,blow=clamp(k*8)*(1-ease(clamp((k-.75)/.25)));
+  const gas=blow>0?SSGAS.map(p=>{const f=(sec*.4+p.f)%1,X=x+r*p.o*Math.cos(p.a)+f*f*210,Y=y+r*p.o*.3*Math.sin(p.a)-12*Math.cos(p.a)+p.up*90*f;return`<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${(p.r*(.6+1.6*f)).toFixed(1)}" fill="#e6f1ff" opacity="${(blow*.6*Math.sin(Math.PI*f)).toFixed(2)}"/>`}).join(''):'';
+  return`<g clip-path="url(#irk)">${[60,110,160,210,260].map(h=>`<path d="M16 ${h}h66" stroke="#ffd98a" stroke-width="6" stroke-linecap="round" stroke-dasharray="16 12" stroke-dashoffset="${(-sec*34%28).toFixed(1)}"/>`).join('')}${irEarth(x,y,r,1,1-ease(k),sec)}${gas}</g>
+  <text x="24" y="342">${k<=0?'But the Sun is warm…':k<1?'The ice turns into gas':'All gone after a few years'}</text>`;
+};
+const irSpray=(t,sec)=>{
+  const k=ease(clamp((t-IRSPRAY-.04)/.13)),x=300,y=160,r=62,d=2.75,a=sec*.55+1,mx=x+d*r*Math.cos(a),my=y+d*r*.3*Math.sin(a),front=Math.sin(a)>0;
+  const jets=Array.from({length:30},(_,i)=>{const f=(sec*.7+rnd(i+75100))%1,w=(rnd(i+75300)-.5)*2;return`<circle cx="${(mx+w*(4+22*f)).toFixed(1)}" cy="${(my+11+44*f).toFixed(1)}" r="${(1.4+2.6*f).toFixed(1)}" fill="#fff" opacity="${(.85*(1-f)).toFixed(2)}"/>`}).join('');
+  const moon=`<g>${jets}<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="13" fill="#eef5fb"/><path d="M-8-4q6 4 12 0M-6 5q5-3 11 1" transform="translate(${mx.toFixed(1)} ${my.toFixed(1)})" fill="none" stroke="#8fbccb" stroke-width="2"/></g>`;
+  const mist=f=>`<path d="M${x-d*r} ${y}A${d*r} ${d*r*.3} 0 0 ${f} ${x+d*r} ${y}" fill="none" stroke="#dcecff" stroke-width="${mix(3,22,k).toFixed(1)}" opacity="${(.12+.33*k).toFixed(2)}"/>`;
+  return`<g clip-path="url(#irk)"><g transform="rotate(-12 ${x} ${y})">${mist(1)}${front?'':moon}<circle cx="${x}" cy="${y}" r="${r}" fill="#2f8fb0"/>${landOn({x,y,r,spin:sec*.25,nod:.3})}${mist(0)}${front?moon:''}</g></g><text x="24" y="342">${k<.5?'A little moon sprays ice…':'…and makes a new, misty ring!'}</text>`;
+};
+const drawIR=(t=$('irr').value/100,sec=0)=>{
+  $('irg').innerHTML=inTurn(t,[0,()=>irMake(t,sec)],[IRNIGHT,()=>irNight(t,sec)],[IRGAS,()=>irGas(t,sec)],[IRSPRAY,()=>irSpray(t,sec)]);
+  tell('iro',t<.06?'These rings are made of rock. Rock is dark and doesn\'t shine much.':t<IRNIGHT?'Now they are made of ice, like Saturn\'s rings. Ice sends back much more sunlight!':t<IRNIGHT+.09?'It is a summer night, and we look up at rings of rock.':t<IRGAS?'With rings of ice, the night is so bright that you can read outside!':t<IRGAS+.05?'Earth is close to the Sun, and that is a problem for ice.'
+    :t<IRSPRAY-.05?'The warm ice turns straight into gas, and the gas blows away.':t<IRSPRAY?'No more ice rings. Earth is too warm for them.':'Our idea: a little moon that sprays new ice all the time. Saturn\'s moon Enceladus really does that!');
+};
+player('ir',[[0,0],[3,.06],[6.5,.18],[9,IRNIGHT],[11.5,IRNIGHT+.06],[14.5,IRNIGHT+.15],[17.5,IRGAS],[19.5,IRGAS+.05],[26,IRSPRAY-.04],[28,IRSPRAY],[30,IRSPRAY+.04],[35,IRSPRAY+.18],[38,1],[39,1]],drawIR);
+}
+</script>
+</body>
+</html>

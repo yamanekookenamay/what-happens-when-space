@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when we live on a comet? · What Happens When… Space</title>
+<meta name="description" content="Let's move to a real one: comet 67P! It is about 4 km wide and looks a bit like a rubber duck. A spacecraft called Rosetta flew next to it for two years.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../comets-and-galaxies.html">Comets and galaxies</a></nav>
+<main>
+<section class="band q" id="comet-home"><div class="in">
+<div class="pic"><svg id="cl" viewBox="0 0 600 360" role="img" aria-label="A comet follows a long oval path around the Sun and grows tails when it is close. A child in a space suit jumps on the comet, flies up high and is held by a rope. Inside the ice there is a cozy home with a lamp, plants and a cup of water. Near the Sun, gas and dust shoot out of the comet."></svg>
+<div class="ctl"><div class="row"><label for="clr">Drag to move to a comet</label><button id="clb" type="button">Play</button></div><input id="clr" type="range" min="0" max="100" step="0.1" value="0"><output for="clr" id="clo"></output></div></div>
+<div><h1>What happens when we live on a comet?</h1>
+<p>Let's move to a real one: comet <b>67P</b>! It is about 4 km wide and looks a bit like a rubber duck. A spacecraft called <b>Rosetta</b> flew next to it for two years. What's your guess: what would be the most fun there?</p>
+<p><b>Jumping!</b> A comet is so small that its gravity is super weak. You would weigh less than a paper clip! But be careful: one good jump, and you would fly into space and never fall back. So always use a rope!</p>
+<div class="big">1 comet year = 6½ Earth years</div>
+<p><b>When is your birthday?</b> Not often! But the days are short. The comet turns once in about 12 hours.</p>
+<p><b>Where would we live?</b> There is no air, and the ground is about −70 °C cold. Our idea: a warm home inside the comet. It has lots of ice, so we could make water to drink. We could even split water to get oxygen to breathe.</p>
+<p><b>What does it smell like?</b> Yuck! Scientists found gases there that smell like rotten eggs and a horse stable.</p>
+<p><b>What is the most dangerous time?</b> When the comet comes close to the Sun. The ice turns into gas and shoots out with lots of dust. Everybody stay inside! From Earth, people would see your home grow long, beautiful tails.</p>
+<p class="wow">A robot has already been there! In 2014 a small lander called <b>Philae</b> touched down on 67P. It bounced 1 km up and needed almost 2 hours to come down again. And in 2061 you can see a famous comet yourself: <b>Halley's Comet</b> comes back. How old will you be?</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.dlr.de/en/research-and-transfer/projects-and-missions/rosetta/rosetta-in-figures">DLR, comet 67P in numbers</a> · <a href="https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Rosetta_takes_comet_s_temperature">ESA, how cold the comet is</a> · <a href="https://www.space.com/27607-comet-has-awful-stench-rosetta-spacecraft.html">Space.com, the smelly comet</a> · <a href="https://www.jpl.nasa.gov/news/rosettas-comet-lander-landed-three-times/">NASA, how Philae bounced</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Living on a comet: its path (until CLJUMP), a jump (until CLHOME), a home inside (until CLSUN), and the busy time close to the Sun
+const CLJUMP=.27,CLHOME=.51,CLSUN=.76;
+const CLJETS=Array.from({length:120},(_,i)=>({j:i%6,f:rnd(i+80100),w:rnd(i+80300)*2-1,v:.25+.25*rnd(i+80500),r:2+5*rnd(i+80700)}));
+const CLSHAPE='M-96 8Q-104-34-66-46Q-34-54-20-30Q-8-20 6-32Q14-74 54-72Q98-66 96-22Q92 14 56 14Q40 14 34 24Q30 58-22 58Q-84 56-96 8Z';
+$('cl').innerHTML=sky(15101)+`<defs><clipPath id="clk"><rect width="600" height="360"/></clipPath><linearGradient id="clt"><stop offset="0" stop-color="#cfe6ff" stop-opacity=".85"/><stop offset="1" stop-color="#cfe6ff" stop-opacity="0"/></linearGradient><linearGradient id="cld"><stop offset="0" stop-color="#ffe0b0" stop-opacity=".8"/><stop offset="1" stop-color="#ffe0b0" stop-opacity="0"/></linearGradient>${glow('clw',[0,'#ffe9b0',.8],[1,'#ffd98a',0])}</defs><g id="clg"></g>`;
+const comet=(x,y,s,turn=0)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(1)}) scale(${s})"><path d="${CLSHAPE}" fill="#6d6070"/><path d="M-96 8Q-60 30-20 22T34 24Q30 58-22 58Q-84 56-96 8Z" fill="#544858"/><g fill="#544858"><ellipse cx="-58" cy="-18" rx="13" ry="9"/><ellipse cx="60" cy="-42" rx="15" ry="10"/><ellipse cx="72" cy="-8" rx="8" ry="6"/><ellipse cx="-26" cy="2" rx="9" ry="6"/></g><g fill="#e6f1ff"><circle cx="-76" cy="4" r="4"/><circle cx="38" cy="-20" r="4.5"/><circle cx="-2" cy="38" r="4"/></g></g>`;
+const clRide=(t,sec)=>{
+  // Its real oval: 1.24 to 5.68 times as far from the Sun as Earth, with Kepler's law for the speed
+  const e=.641,A=3.46*56,B=A*Math.sqrt(1-e*e),X=410,Y=164,m=Math.PI*(1.05+2*clamp((t-.03)/.21)*.98);let E=m;for(let i=0;i<8;i++)E=m+e*Math.sin(E);
+  const cx=X-A*e,x=cx+A*Math.cos(E),y=Y+B*Math.sin(E),d=Math.hypot(x-X,y-Y),out=Math.atan2(y-Y,x-X)/DEG,busy=clamp((190-d)/110);
+  return`<g clip-path="url(#clk)"><ellipse cx="${cx.toFixed(1)}" cy="${Y}" rx="${A.toFixed(1)}" ry="${B.toFixed(1)}" fill="none" stroke="#e0bfc0" stroke-width="2.5" stroke-dasharray="4 7" opacity=".6"/><circle cx="${X}" cy="${Y}" r="56" fill="none" stroke="#6fd0c8" stroke-width="2" stroke-dasharray="3 7" opacity=".6"/><circle cx="${X}" cy="${Y}" r="${(26+2*Math.sin(sec*2)).toFixed(1)}" fill="#ff7a59" opacity=".3"/><circle cx="${X}" cy="${Y}" r="17" fill="#ffd98a"/>${planet(2,X+56*Math.cos(sec*.8+1),Y+56*Math.sin(sec*.8+1),8,sec)}
+  ${busy>0?`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${out.toFixed(1)})" opacity="${busy.toFixed(2)}"><path d="M0-6L${(120*busy).toFixed(1)}-9V9L0 6Z" fill="url(#clt)"/><path d="M0-7Q${(50*busy).toFixed(1)} 4 ${(96*busy).toFixed(1)} 40L${(74*busy).toFixed(1)} 46Q${(34*busy).toFixed(1)} 16 0 7Z" fill="url(#cld)"/></g>`:''}${comet(x,y,.17,sec*30)}</g>
+  <text x="24" y="342">${d>190?'Far away: cold and calm':'Near the Sun: it grows tails!'}</text>`;
+};
+const clGround='M0 262Q70 226 150 244T300 236T440 250T600 226V360H0Z';
+const clJump=(t,sec)=>{
+  const u=clamp((t-CLJUMP-.05)/.15),up=170*Math.sin(Math.PI*Math.min(1,u*1.02)),x=300+30*Math.sin(u*3),y=236-Math.max(0,up),pull=clamp((u-.45)/.1),hx=214,hy=236;
+  return`<g clip-path="url(#clk)">${planet(2,520,60,7,sec)}<path d="${clGround}" fill="#6d6070"/><path d="M0 300Q120 270 260 292T600 276V360H0Z" fill="#544858"/><g fill="#e6f1ff"><circle cx="86" cy="262" r="6"/><circle cx="452" cy="270" r="7"/><circle cx="540" cy="256" r="5"/></g><ellipse cx="380" cy="262" rx="26" ry="7" fill="#544858"/>
+  <path d="M${hx} ${hy+6}V${hy-26}" stroke="#ff7a59" stroke-width="6" stroke-linecap="round"/><path d="M${hx} ${hy-20}Q${mix(hx,(hx+x)/2,.6).toFixed(1)} ${(mix(hy+10,(hy+y)/2,pull)).toFixed(1)} ${x.toFixed(1)} ${(y-22).toFixed(1)}" fill="none" stroke="#ffd98a" stroke-width="3.5" stroke-linecap="round"/>${kid(x,y,1.25,'#ff7a59',1,u>0&&u<1?14*Math.sin(u*9):0)}</g>
+  <text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">${u<=0?'Ready to jump?':u<.45?'Wheee! Up, up, up…':u<1?'Lucky that there is a rope!':'Always use a rope'}</text>`;
+};
+const clHome=(t,sec)=>{
+  const k=ease(clamp((t-CLHOME-.04)/.06)),drop=(sec*.6)%1;
+  return`<g clip-path="url(#clk)"><circle cx="96" cy="62" r="4" fill="#fff3c8"/><circle cx="96" cy="62" r="13" fill="#fff3c8" opacity=".25"/><path d="M0 128Q120 92 250 112T460 104T600 122V360H0Z" fill="#6d6070"/><g fill="#e6f1ff"><path d="M36 210q24-22 52-6t10 38q-30 18-54 2t-8-34Z"/><path d="M528 236q22-14 38 4t-6 32q-24 6-34-8t2-28Z"/></g>
+  <g opacity="${k.toFixed(2)}"><rect x="286" y="84" width="34" height="86" rx="8" fill="#e8e3ea"/><rect x="294" y="94" width="18" height="16" rx="4" fill="#ffd98a"/><rect x="128" y="152" width="356" height="136" rx="34" fill="#ffeee2"/><rect x="138" y="162" width="336" height="116" rx="26" fill="#5a3048"/><circle cx="306" cy="186" r="60" fill="url(#clw)"/><circle cx="306" cy="180" r="8" fill="#ffe9b0"/><path d="M142 270h328" stroke="#a8705a" stroke-width="7"/>
+  ${kid(270,266,1.15,'#ff7a59')}${kid(326,266,.95,'#6fd0c8')}<g transform="translate(424 266)"><rect x="-30" y="-14" width="60" height="14" rx="4" fill="#8c5a46"/>${[-20,-4,12].map((x,i)=>`<path d="M${x} -14q${(3*Math.sin(sec+i)).toFixed(1)}-14 4-26M${x+2} -26q-10-2-12-10 10 0 12 10M${x+3} -30q10-2 12-10-10 0-12 10" fill="#69b36b" stroke="#69b36b" stroke-width="2.5"/>`).join('')}</g>
+  <path d="M92 228H172V240" fill="none" stroke="#9fdcf0" stroke-width="7" stroke-linejoin="round"/><path d="M156 246h34l-4 22h-26Z" fill="#bfe9ff" opacity=".75"/><path d="M158 254h30l-3 13h-24Z" fill="#2f8fb0"/><circle cx="172" cy="${(240+12*drop).toFixed(1)}" r="3" fill="#9fdcf0"/></g></g>
+  <text x="576" y="40" text-anchor="end">Outside: −70 °C</text><text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">Ice gives us water and air</text>`;
+};
+const clSun=(t,sec)=>{
+  const k=ease(clamp((t-CLSUN-.04)/.1)),X=250,Y=176,vents=[[-70,-40,-2.0],[-30,-34,-1.7],[14,-46,-1.5],[52,-70,-1.35],[-92,-4,-2.7],[90,-46,-.7]];
+  return`<g clip-path="url(#clk)"><circle cx="-34" cy="60" r="${(118+3*Math.sin(sec*2)).toFixed(1)}" fill="#ff7a59" opacity=".3"/><circle cx="-34" cy="60" r="90" fill="#ffd98a"/><g opacity="${k.toFixed(2)}"><path d="M${X+40} ${Y-40}L640 210V340L${X+20} ${Y+44}Z" fill="url(#clt)" opacity=".5"/><path d="M${X+30} ${Y-10}Q430 260 640 390H470Q330 300 ${X-20} ${Y+50}Z" fill="url(#cld)" opacity=".5"/></g>
+  ${k>0?CLJETS.map(p=>{const[vx,vy,a]=vents[p.j],f=(p.f+sec*p.v)%1,d=f*95,q=a+p.w*.36;return`<circle cx="${(X+1.3*vx+d*Math.cos(q)+f*f*90).toFixed(1)}" cy="${(Y+1.3*vy+d*Math.sin(q)+f*f*34).toFixed(1)}" r="${(p.r*(.5+f)).toFixed(1)}" fill="${p.j%2?'#eaf5ff':'#ffe6c8'}" opacity="${(k*.75*(1-f)).toFixed(2)}"/>`}).join(''):''}${comet(X,Y,1.3,2*Math.sin(sec*.5))}
+  <g transform="translate(${X-20} ${Y+20})"><rect x="-13" y="-10" width="26" height="20" rx="6" fill="#ffeee2"/><rect x="-7" y="-5" width="14" height="10" rx="3" fill="#ffd98a"/></g></g><text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">${k<.1?'Now it gets warm…':'Stay inside: gas and dust!'}</text>`;
+};
+const drawCL=(t=$('clr').value/100,sec=0)=>{
+  $('clg').innerHTML=inTurn(t,[0,()=>clRide(t,sec)],[CLJUMP,()=>clJump(t,sec)],[CLHOME,()=>clHome(t,sec)],[CLSUN,()=>clSun(t,sec)]);
+  tell('clo',t<CLJUMP?'Our comet goes around the Sun once in about 6 and a half years. Its path is a long oval.':t<CLJUMP+.05?'On a comet you would weigh less than a paper clip!':t<CLHOME?'One good jump, and you would fly into space and never fall back. So hold on to the rope!':t<CLSUN?'Our idea: a warm home inside the comet. Its ice can be turned into water to drink and air to breathe.':t<CLSUN+.06?'Every time the comet comes close to the Sun, its ice warms up.':'The ice turns into gas and shoots out, with lots of dust. That is how a comet gets its tails!');
+};
+player('cl',[[0,0],[2,.03],[10,.24],[11.5,CLJUMP],[13.5,CLJUMP+.05],[20,CLJUMP+.2],[22,CLHOME],[24,CLHOME+.05],[29,CLSUN],[31,CLSUN+.04],[33.5,CLSUN+.14],[38,1],[39,1]],drawCL);
+}
+</script>
+</body>
+</html>

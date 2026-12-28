@@ -1,0 +1,57 @@
+:root{color-scheme:dark;--bg:#1b0b18;--deep:#110610;--plum:#3a1730;--ink:#ffeee2;--soft:#e0bfc0;--coral:#ff7a59;--teal:#6fd0c8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:32px}
+a{color:var(--teal)}:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.band{padding:clamp(36px,6vw,76px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+svg{display:block;width:100%;height:auto}svg text{font:800 23px Nunito,sans-serif;fill:var(--ink)}
+
+/* Home page */
+header{position:relative;background:var(--deep);overflow:hidden}
+header .in{padding:clamp(28px,5vw,60px) 0 0}
+header h1{font-size:clamp(40px,8vw,52px);max-width:11em}
+header p{max-width:32em;margin:14px 0 0;color:var(--soft)}
+header>svg{margin-top:-10px;min-height:260px}
+
+/* Way back, on every page but the home page */
+.crumbs{display:flex;flex-wrap:wrap;gap:10px;padding:14px max(5vw,16px,(100vw - 1120px)/2);background:var(--deep)}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:24px;background:var(--plum);color:var(--ink);font-weight:800;text-decoration:none}
+.crumbs a::before{content:"";width:8px;height:8px;margin-right:10px;border:solid var(--coral);border-width:0 0 3px 3px;transform:rotate(45deg)}
+
+/* Picture cards: topics, questions, "More about" */
+.lead{margin:8px 0 0;color:var(--soft);font-size:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:24px}
+.card{display:block;border-radius:22px;overflow:hidden;background:var(--plum);color:var(--ink);text-decoration:none;transition:transform .15s}
+.card:hover{transform:translateY(-4px)}
+.card img{display:block;width:100%;height:auto;aspect-ratio:5/3;background:var(--deep)}
+.card b,.card span{display:block;padding:0 18px}
+.card b{margin:14px 0 16px;font-size:19px;line-height:1.3}
+.card span{margin:-12px 0 16px;color:var(--soft)}
+@media(min-width:900px){#topics,.more .cards{grid-template-columns:repeat(3,1fr)}}
+#topics b{font:400 26px/1.1 "Lilita One",Impact,sans-serif}
+
+/* Question pages */
+.q .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:start}
+.pic{background:var(--deep);border-radius:22px;overflow:hidden}
+@media(min-width:761px) and (min-height:620px){.pic{position:sticky;top:16px}} /* stays in view while the text scrolls */
+.ctl{padding:14px 18px 18px}.ctl label{font-weight:800}
+.ctl output{display:block;min-height:3.2em;margin-top:4px;color:var(--ink)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--coral);cursor:pointer}
+.big{font:400 clamp(26px,4vw,36px)/1.1 "Lilita One",Impact,sans-serif;color:var(--coral);margin:18px 0 4px}
+.q p{margin:12px 0 0}.wow{border-top:2px solid #ffffff2b;padding-top:14px;margin-top:18px!important}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.row button{background:var(--coral);color:#2a0a10;font:800 17px Nunito,system-ui,sans-serif;border:0;border-radius:24px;min-height:44px;min-width:96px;padding:0 20px;cursor:pointer}
+.video{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:8px 20px;border-radius:24px;background:var(--teal);color:#0b2a2c;font-weight:800;text-decoration:none}
+.twinkle{animation:tw 1.3s ease-in-out infinite alternate}@keyframes tw{to{opacity:.72}}
+.more{background:var(--plum)}.more .card{background:var(--bg)}
+.all{display:inline-flex;align-items:center;min-height:44px;margin-top:24px;padding:8px 20px;border-radius:24px;background:var(--coral);color:#2a0a10;font-weight:800;text-decoration:none}
+
+footer{background:var(--deep);color:var(--soft)}footer p{max-width:44em;margin:10px 0 0}footer h2{color:var(--ink)}footer a{display:inline-block;padding:6px 0}
+
+@media(max-width:760px){
+.q .in{grid-template-columns:minmax(0,1fr)}
+.cards{grid-template-columns:1fr 1fr;gap:12px}
+.card b,.card span{padding:0 12px}.card b{font-size:17px}#topics b{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

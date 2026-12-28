@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Saturn gets closer to the Sun? · What Happens When… Space</title>
+<meta name="description" content="Saturn is almost 10 times farther from the Sun than Earth. It is cold and dark there. Let's bring it in, step by step!">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../planets.html">Planets</a></nav>
+<main>
+<section class="band q" id="close-saturn"><div class="in">
+<div class="pic"><svg id="ss" viewBox="0 0 600 360" role="img" aria-label="Saturn slides from far away to Earth's distance from the Sun. Its icy rings turn into gas and blow away, and white clouds cover the planet. On its moon Titan the icy ground melts into a sea with a small boat on it. At the end Saturn is right next to the Sun, puffed up wider than Jupiter, with a tail of gas."></svg>
+<div class="ctl"><div class="row"><label for="ssr">Drag to bring Saturn closer</label><button id="ssb" type="button">Play</button></div><input id="ssr" type="range" min="0" max="100" step="0.1" value="0"><output for="ssr" id="sso"></output></div></div>
+<div><h1>What happens when Saturn gets closer to the Sun?</h1>
+<p>Saturn is almost 10 times farther from the Sun than Earth. It is cold and dark there. Let's bring it in, step by step! What's your guess: what would disappear first?</p>
+<div class="big">Goodbye, rings!</div>
+<p><b>Step 1: as close as Earth.</b> Saturn would get about 90 times more sunlight. Its rings are made of ice, and in space warm ice doesn't melt into water. It turns straight into gas, like the ice of a comet. By our calculation, the rings would be gone in just a few years or a few tens of years.</p>
+<p><b>Would Saturn still be yellow?</b> Maybe not! Its yellowish clouds are made of frozen ammonia. That would be too warm for them, and clouds of water ice could grow instead. So our guess is a bright white Saturn.</p>
+<p><b>What about its moon Titan?</b> Its ground is water ice, frozen as hard as rock. Our guess: the ice would melt, and Titan would get a deep sea.</p>
+<p><b>Would it bother Earth?</b> Yes. Saturn is 95 times heavier than Earth. In our picture it sits safely behind the Sun, but its gravity would soon push Earth off its path.</p>
+<p><b>Step 2: super close.</b> Let's put it 8 times closer to the Sun than Mercury. A year on Saturn would last 4 days instead of 29 years! The heat would puff it up like a marshmallow, until it was wider than Jupiter.</p>
+<p class="wow">A planet like that is real! It is called <b>WASP-39b</b>. It is about as heavy as Saturn, but it is 1.3 times wider than Jupiter, because its star heats it so much. The Webb space telescope has looked at its air. Don't worry: our Saturn stays where it is.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://science.nasa.gov/universe/exoplanets/nasas-webb-reveals-an-exoplanet-atmosphere-as-never-seen-before">NASA, the puffy planet WASP-39b</a> · <a href="https://spaceplace.nasa.gov/comets/en/">NASA Space Place, how comet ice turns into gas</a> · <a href="https://en.wikipedia.org/wiki/Sudarsky%27s_gas_giant_classification">Wikipedia, clouds of warm gas giants</a> · <a href="https://www.discovermagazine.com/space-watch-hot-times-on-titan-14452">Discover, a warm Titan</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Saturn comes closer: the map (until SSNEAR), the rings turn into gas (until SSTITAN), on its moon Titan (until SSHOT), then right next to the Sun, compared with Jupiter
+const SSNEAR=.28,SSTITAN=.55,SSHOT=.78;
+$('ss').innerHTML=sky(12101)+`<defs>${EDGES}<clipPath id="ssk"><rect width="600" height="360"/></clipPath><clipPath id="ssc"><ellipse rx="100" ry="92"/></clipPath>${glow('ssh',[.55,'#ffb27a',.75],[1,'#ff7a59',0])}</defs><g id="ssg"></g>`;
+// white: how far white clouds have covered Saturn
+const ssSaturn=(x,y,r,keep,white,sec,between)=>`${ringed(x.toFixed(1),y.toFixed(1),r,.3,-12,()=>keep,between)}${white>0?`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(-12) scale(${(r/100).toFixed(3)})" opacity="${white.toFixed(2)}"><g clip-path="url(#ssc)"><rect x="-100" y="-100" width="200" height="200" fill="#f4f1ee" opacity=".88"/><g fill="none" stroke="#d3dbe4" stroke-width="9">${[-58,-24,12,48].map((h,i)=>`<path d="M-104 ${h}q52 ${(26+6*Math.sin(sec+i)).toFixed(1)} 104 16t104-16"/>`).join('')}</g></g></g>`:''}`;
+const ssMap=(t,sec)=>{
+  const u=ease(clamp((t-.05)/.17)),x=150,y=166,F=.7,far=9.54**(1-u),years=far**1.5,path=(d,c)=>`<ellipse cx="${x}" cy="${y}" rx="${d}" ry="${d*F}" fill="none" stroke="${c}" stroke-width="2.5" stroke-dasharray="4 7" opacity=".6"/>`;
+  return`<g clip-path="url(#ssk)">${path(96,'#6fd0c8')}${path(236,'#e0bfc0')}${path(396,'#ffc98a')}<circle cx="${x}" cy="${y}" r="${(36+2*Math.sin(sec*2)).toFixed(1)}" fill="#ff7a59" opacity=".3"/><circle cx="${x}" cy="${y}" r="26" fill="#ffd98a"/>
+  ${planet(2,x-96,y,13,sec)}${planet(4,x+236*Math.cos(.9),y-236*F*Math.sin(.9),22,sec)}${planet(5,mix(x+396,x+96,u),y,18,sec,-12)}<text x="${x-96}" y="${y-24}" text-anchor="middle">Earth</text><text x="${mix(x+384,x+110,u).toFixed(1)}" y="${y+52}" text-anchor="middle">Saturn</text></g>
+  <text x="24" y="342">One trip around the Sun: ${years<1.05?'1 year':`${Math.round(years)} years`}</text>`;
+};
+const ssIce=(t,sec)=>{
+  const k=clamp((t-SSNEAR-.04)/(SSTITAN-SSNEAR-.09)),gone=ease(clamp(k*1.25)),x=300,y=160,r=66,blow=clamp(k*8)*(1-ease(clamp((k-.72)/.28)));
+  const gas=SSGAS.map(p=>{const f=(sec*.4+p.f)%1,X=x+r*p.o*Math.cos(p.a)+f*f*210,Y=y+r*p.o*.3*Math.sin(p.a)-12*Math.cos(p.a)+p.up*90*f;return`<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${(p.r*(.6+1.6*f)).toFixed(1)}" fill="#e6f1ff" opacity="${(blow*.6*Math.sin(Math.PI*f)).toFixed(2)}"/>`}).join('');
+  return`<g clip-path="url(#ssk)">${[60,110,160,210,260].map(h=>`<path d="M16 ${h}h66" stroke="#ffd98a" stroke-width="6" stroke-linecap="round" stroke-dasharray="16 12" stroke-dashoffset="${(-sec*34%28).toFixed(1)}"/>`).join('')}${ssSaturn(x,y,r,1-gone,ease(clamp((k-.45)/.5)),sec)}${blow>0?gas:''}</g>
+  <text x="24" y="342">${k<=0?'90 times more sunlight!':k<.75?'The icy rings turn into gas':'A white Saturn without rings'}</text>`;
+};
+const ssTitan=(t,sec)=>{
+  const k=ease(clamp((t-SSTITAN-.05)/.1)),wave=(h,p,a)=>`M0 ${h}${Array.from({length:12},(_,i)=>`Q${i*50+25} ${(h+a*Math.sin(sec*1.6+p+i*1.7)).toFixed(1)} ${i*50+50} ${h}`).join('')}V360H0Z`,rock=1-k,bob=3*Math.sin(sec*1.8);
+  return`<g clip-path="url(#ssk)"><rect width="600" height="360" fill="${tint([150,92,48],[236,188,128],k)}"/><circle cx="440" cy="84" r="46" fill="#fff3dc" opacity=".45"/>
+  <path d="M0 236L60 206L130 230L214 ${(190+34*k).toFixed(1)}L300 232L396 ${(198+30*k).toFixed(1)}L480 230L548 208L600 226V360H0Z" fill="${tint([176,150,140],[150,128,122],k)}"/>
+  <path d="M0 262Q150 244 300 258T600 252V360H0Z" fill="#d9d3da" opacity="${rock.toFixed(2)}"/><g fill="#b9b2c0" opacity="${rock.toFixed(2)}"><ellipse cx="120" cy="300" rx="34" ry="13"/><ellipse cx="450" cy="288" rx="28" ry="11"/><ellipse cx="520" cy="322" rx="40" ry="14"/></g>
+  <g opacity="${k.toFixed(2)}"><path d="${wave(256,0,8)}" fill="#3f9fc0"/></g>
+  <g transform="translate(290 ${mix(296,282,k).toFixed(1)}) translate(0 ${(bob*k).toFixed(1)}) rotate(${(2.5*Math.sin(sec*1.3)*k).toFixed(1)})">${kid(0,0,1.25,'#ff7a59',1)}<g opacity="${k.toFixed(2)}"><path d="M-62-10H62Q50 24 24 26H-24Q-50 24-62-10Z" fill="#8c3d3a"/><path d="M-62-10H62L58 0H-58Z" fill="#c9705c"/></g></g>
+  <g opacity="${k.toFixed(2)}"><path d="${wave(296,2,9)}" fill="#1f6f96"/></g></g>
+  <text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">${k<.05?'Titan today: hard as rock':k<.95?'The ice melts…':'A sea on Titan!'}</text>`;
+};
+const ssHot=(t,sec)=>{
+  const k=ease(clamp((t-SSHOT-.05)/.1)),x=236,y=160,r=mix(56,85,k),tail=Array.from({length:40},(_,i)=>{const f=(sec*.35+rnd(i+72100))%1,a=(rnd(i+72300)-.5)*2;return`<circle cx="${(x+r*.7+f*150).toFixed(1)}" cy="${(y+a*r*.75*(1-f*.4)).toFixed(1)}" r="${(4+9*f).toFixed(1)}" fill="#ffc49a" opacity="${(k*.4*Math.sin(Math.PI*f)).toFixed(2)}"/>`}).join('');
+  return`<g clip-path="url(#ssk)"><circle cx="-60" cy="${y}" r="${(160+3*Math.sin(sec*2)).toFixed(1)}" fill="#ff7a59" opacity=".35"/><circle cx="-60" cy="${y}" r="138" fill="#ffd98a"/>${tail}<circle cx="${x}" cy="${y}" r="${(r*1.45).toFixed(1)}" fill="url(#ssh)" opacity="${k.toFixed(2)}"/>${ssSaturn(x,y,r,0,0,sec)}<ellipse cx="${x}" cy="${y}" rx="${r.toFixed(1)}" ry="${(r*.92).toFixed(1)}" transform="rotate(-12 ${x} ${y})" fill="#ff5a3c" opacity="${(.45*k).toFixed(2)}"/>
+  <circle cx="${x}" cy="${y}" r="56" fill="none" stroke="#ffeee2" stroke-width="2.5" stroke-dasharray="5 7" opacity="${(.8*k).toFixed(2)}"/>${planet(4,500,y,66,sec)}</g>
+  <text x="${x}" y="284" text-anchor="middle">Saturn</text><text x="500" y="284" text-anchor="middle">Jupiter</text><text x="24" y="342">${k<.05?'Super close to the Sun':k<.95?'Puff!':'Wider than Jupiter!'}</text><text x="576" y="342" text-anchor="end">1 year = 4 days</text>`;
+};
+const drawSS=(t=$('ssr').value/100,sec=0)=>{
+  $('ssg').innerHTML=inTurn(t,[0,()=>ssMap(t,sec)],[SSNEAR,()=>ssIce(t,sec)],[SSTITAN,()=>ssTitan(t,sec)],[SSHOT,()=>ssHot(t,sec)]);
+  tell('sso',t<.05?'Today Saturn is almost 10 times farther from the Sun than Earth. (The distances are not to scale.)':t<.22?'Here it comes! The closer it gets, the shorter its year.':t<SSNEAR?'Now Saturn is as close to the Sun as Earth, on the other side.':t<.45?'The sunlight turns the icy rings into gas, and it blows away like the tail of a comet.':t<SSTITAN?'No more rings! Our guess: white clouds of water ice cover Saturn.'
+    :t<SSTITAN+.05?'This is Saturn\'s moon Titan. Its ground is ice, as hard as rock.':t<SSHOT?'In the warm sunlight the ice melts into a sea. That\'s our guess!':t<SSHOT+.05?'Even closer! Now Saturn is 8 times closer to the Sun than Mercury.':'The heat puffs Saturn up, and some of its gas flies away. The dashed ring shows its old size.');
+};
+player('ss',[[0,0],[3,.05],[8.5,.22],[10.5,SSNEAR],[12.5,SSNEAR+.04],[20,SSTITAN-.05],[22,SSTITAN],[24,SSTITAN+.05],[27,SSTITAN+.15],[30,SSHOT],[32,SSHOT+.05],[35.5,SSHOT+.15],[39,1],[40,1]],drawSS);
+}
+</script>
+</body>
+</html>

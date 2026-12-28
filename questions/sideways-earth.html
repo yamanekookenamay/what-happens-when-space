@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Earth tilts on its side? · What Happens When… Space</title>
+<meta name="description" content="Earth leans a little, by about 23 degrees. That lean gives us summer and winter!">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../earth.html">Earth</a></nav>
+<main>
+<section class="band q" id="sideways-earth"><div class="in">
+<div class="pic"><svg id="ti" viewBox="0 0 600 360" role="img" aria-label="Earth tips over until it lies on its side. Then a year goes by: first the North Pole points at the Sun and has endless day, later the equator gets the light, and then the South Pole has endless day while the north is dark and icy. A little map shows Earth going around the Sun."></svg>
+<div class="ctl"><div class="row"><label for="tir">Drag to tip Earth over</label><button id="tib" type="button">Play</button></div><input id="tir" type="range" min="0" max="100" step="0.1" value="0"><output for="tir" id="tio"></output></div></div>
+<div><h1>What happens when Earth tilts on its side?</h1>
+<p>Earth leans a little, by about 23 degrees. That lean gives us summer and winter! Now let's tip it by 90 degrees, so that it rolls around the Sun lying on its side.</p>
+<p><b>Where would day last for six months?</b> At the poles, and then night would last for six months. That already happens there today! But now the Sun stays low at the poles. On a sideways Earth it would climb until it was right above your head.</p>
+<div class="big">3 months without a night</div>
+<p>That's what cities like London would get. In summer the Sun wouldn't set for more than 3 months. In winter it wouldn't rise for more than 3 months!</p>
+<p><b>How would the seasons change?</b> They would be much wilder. Far from the equator, summers on land would get very hot and winters very cold. Oceans would help, because water stores the summer heat and lets it out in winter.</p>
+<p>The equator would have two summers and two winters every year! Twice a year the Sun would be high above it. Twice a year it would only creep along the horizon.</p>
+<p><b>Our guess:</b> ice would grow on the dark side and melt on the sunny side, as in our picture. Scientists' computer models don't all agree on where the ice would be.</p>
+<p class="wow">A sideways planet is real! <b>Uranus</b> is tipped by 98 degrees, and its winters are dark for 21 years. Don't worry about Earth: its tilt only rocks slowly between about 22 and 24.5 degrees, and one rock takes 41,000 years.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://whimcproject.web.illinois.edu/?p=426">WHIMC, a sideways Earth</a> · <a href="https://pure.psu.edu/en/publications/habitable-planets-with-high-obliquities/">Williams and Kasting, wild seasons on tilted planets</a> · <a href="https://pog.mit.edu/src/ferreira_climate_high_obliquity_2014.pdf">Ferreira and others, oceans on a sideways planet</a> · <a href="https://science.nasa.gov/uranus/facts/">NASA, Uranus and its seasons</a> · <a href="https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/">NASA, how Earth's tilt rocks</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Sideways Earth: first it tips over (until TIPPED), then the slider goes through one year
+$('ti').innerHTML=sky(3601)+`<defs><clipPath id="tik"><circle cx="${TX}" cy="${TY}" r="${TR}"/></clipPath></defs><g id="tig"></g>`;
+const drawTI=(t=$('tir').value/100,sec=0)=>{
+  const tip=ease(clamp((t-.05)/(TIPPED-.08))),lean=mix(23.4,90,tip)*DEG,year=clamp((t-TIPPED)/(1-TIPPED)),go=year*2*Math.PI;
+  // Seen from above, Earth goes around the Sun the other way than a clock. Its axis always points the same way, to the left
+  const to=Math.PI+go,sx=Math.cos(to),sy=-Math.sin(to); // from Earth toward the Sun
+  const north=Math.cos(go),o={x:TX,y:TY,r:TR,spin:sec*.8,lean}; // north: 1 when the north pole points at the Sun
+  const warm=[.5+.5*Math.cos(go-.6),.5-.5*Math.cos(go-.6)],cap=k=>mix(48,84,ease(clamp(k*1.25))); // the ice comes and goes a little later than the light
+  const ice=tip<1?[mix(72,cap(warm[0]),tip),mix(72,cap(warm[1]),tip)]:warm.map(cap),deg=(Math.atan2(sy,sx)/DEG).toFixed(1);
+  const pole=(d,c)=>{const ux=-Math.sin(lean)*d,uy=-Math.cos(lean)*d;return`<path d="M${(TX+ux*TR).toFixed(1)} ${(TY+uy*TR).toFixed(1)}L${(TX+ux*(TR+26)).toFixed(1)} ${(TY+uy*(TR+26)).toFixed(1)}" stroke="${c}" stroke-width="6" stroke-linecap="round"/>
+    <text x="${(TX+ux*(TR+44)).toFixed(1)}" y="${(TY+uy*(TR+44)+8).toFixed(1)}" text-anchor="middle">${d>0?'N':'S'}</text>`};
+  const rays=[-60,-20,20,60].map(w=>{const f=(sec*.5+w*.013+2)%1,d=TR+mix(56,18,f);return`<path d="M${d.toFixed(1)} ${w}h-16" opacity="${Math.sin(f*Math.PI).toFixed(2)}"/>`}).join('');
+  const ex=YX-YR*sx,ey=YY-YR*sy;
+  $('tig').innerHTML=`<circle cx="${YX}" cy="${YY}" r="${YR}" fill="none" stroke="#e0bfc0" stroke-width="2" stroke-dasharray="3 7" opacity=".7"/><circle cx="${YX}" cy="${YY}" r="34" fill="#ff7a59" opacity=".35"/><circle cx="${YX}" cy="${YY}" r="20" fill="#ffd2b0"/>
+  <g transform="translate(${ex.toFixed(1)} ${ey.toFixed(1)})"><path d="M${(-22*Math.sin(lean)).toFixed(1)} ${(-22*Math.cos(lean)).toFixed(1)}L${(22*Math.sin(lean)).toFixed(1)} ${(22*Math.cos(lean)).toFixed(1)}" stroke="#ff7a59" stroke-width="4" stroke-linecap="round"/><circle r="13" fill="#2f8fb0"/><path d="M0-13A13 13 0 0 1 0 13Z" fill="#110610" opacity=".75" transform="rotate(${(+deg+180).toFixed(1)})"/></g>
+  <g transform="translate(${TX} ${TY}) rotate(${deg})" stroke="#ffd98a" stroke-width="5" stroke-linecap="round">${rays}</g>${pole(1,'#ff7a59')}${pole(-1,'#6fd0c8')}
+  <g clip-path="url(#tik)"><circle cx="${TX}" cy="${TY}" r="${TR}" fill="#2f8fb0"/>${landOn(o)}<g fill="#eef6f5"><path d="${onGlobe([circleAt(ice[0])],o)}"/><path d="${onGlobe([circleAt(-ice[1])],o)}"/></g>
+  <path d="${onGlobe([Array.from({length:25},(_,i)=>[i*7.5-90-sec*.8/DEG,.7]).concat(Array.from({length:25},(_,i)=>[90-i*7.5-sec*.8/DEG,-.7]))],o)}" fill="#ffd98a"/>
+  <path d="M0-${TR+2}A${TR+2} ${TR+2} 0 0 1 0 ${TR+2}Z" fill="#110610" opacity=".72" transform="translate(${TX} ${TY}) rotate(${(+deg+180).toFixed(1)})"/></g>
+  <text x="${YX}" y="342" text-anchor="middle">${t<TIPPED?(tip<.02?'Tilt today: 23°':`Tilt: ${Math.round(lean/DEG)}°`):['June','September','December','March','June'][Math.round(year*4)]}</text>
+  <text x="${TX}" y="342" text-anchor="middle">${t<TIPPED?'':north>.6?'North: always day':north<-.6?'North: always night':'Day and night for all'}</text>`;
+  tell('tio',t<.05?'Today Earth leans only a little. The yellow line is the equator.':t<TIPPED?'Earth tips over until it lies on its side…':year<.12?'June: the North Pole points at the Sun. Day never ends in the north, and night never ends in the south.':year<.38?'September: the Sun shines on the equator. Now everyone has day and night.':year<.62?'December: everything flips! The north is dark and icy, and the south has endless day.':year<.88?'March: the Sun is over the equator again. It is the equator\'s second summer this year!':'June again. One wild year is over!');
+};
+player('ti',[[0,0],[2.5,.05],[6.5,TIPPED],[9.5,TIPPED+.01],[14,TIPPED+.74*.25],[15.5,TIPPED+.74*.27],[20,TIPPED+.74*.5],[23,TIPPED+.74*.51],[27.5,TIPPED+.74*.75],[29,TIPPED+.74*.77],[33,1],[35.5,1]],drawTI);
+}
+</script>
+</body>
+</html>

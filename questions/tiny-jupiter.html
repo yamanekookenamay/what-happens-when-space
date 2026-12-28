@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Jupiter becomes the smallest planet? · What Happens When… Space</title>
+<meta name="description" content="Today the smallest planet is Mercury, 4,879 km wide. Let's make Jupiter a bit smaller than that: 4,800 km. It would be 29 times narrower than now!">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../planets.html">Planets</a></nav>
+<main>
+<section class="band q" id="tiny-jupiter"><div class="in">
+<div class="pic"><svg id="tj" viewBox="0 0 600 360" role="img" aria-label="Giant Jupiter shrinks until it is smaller than Mercury. It stands next to Mercury and its own moon Ganymede, which is now wider than Jupiter. Two pictures show two ways to do it: squeezed Jupiter keeps its moons, and a Jupiter that lost its stuff loses them too. At the end the squeezed Jupiter puffs back up into a giant."></svg>
+<div class="ctl"><div class="row"><label for="tjr">Drag to shrink Jupiter</label><button id="tjb" type="button">Play</button></div><input id="tjr" type="range" min="0" max="100" step="0.1" value="0"><output for="tjr" id="tjo"></output></div></div>
+<div><h1>What happens when Jupiter becomes the smallest planet?</h1>
+<p>Today the smallest planet is Mercury, 4,879 km wide. Let's make Jupiter a bit smaller than that: 4,800 km. It would be 29 times narrower than now! Then <b>Saturn</b> would be the biggest planet.</p>
+<p>And something funny happens: Jupiter's own moon <b>Ganymede</b> is 5,262 km wide. So the moon would be bigger than its planet! What's your guess: would Jupiter keep its moons?</p>
+<p>That depends on <b>how</b> we shrink it. There are two ways, and we did the math for both.</p>
+<div class="big">Way 1: squeeze it</div>
+<p>All of Jupiter's stuff stays inside, packed super tightly. One teaspoon of it would weigh about 160 kg, like two grown-ups! Jupiter would still be just as heavy, so all its moons would keep circling as if nothing happened. But on top of it, gravity would be more than 2,000 times stronger than on Earth.</p>
+<div class="big">Way 2: take most of it away</div>
+<p>Then tiny Jupiter would weigh only about as much as our Moon. Its pull would be too weak, and its moons would fly away. Its gas would drift off into space too.</p>
+<p><b>Could we still see it?</b> Hardly. It would be about 850 times dimmer: only a faint dot on a very dark night.</p>
+<p><b>Would squeezed Jupiter stay small?</b> Our guess is no. Gas pushes back when you squeeze it, like a balloon. As soon as we let go, Jupiter would puff up again. Boing!</p>
+<p class="wow">Jupiter really is shrinking, but only by about 1 mm a year. You would never notice! Scientists think that when Jupiter was a baby, it was about twice as wide as it is now.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.space.com/astronomy/jupiter/jupiter-used-to-be-twice-as-big-as-it-is-now-it-could-have-held-2-000-earths">Space.com, baby Jupiter was twice as wide</a> · <a href="https://en.wikipedia.org/wiki/Kelvin%E2%80%93Helmholtz_mechanism">Wikipedia, why Jupiter shrinks</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Jupiter becomes the smallest planet: it shrinks (until TJNEXT), next to Mercury and its own moon (until TJWAYS), two ways to do it (until TJBOING), and it puffs up again
+const TJNEXT=.26,TJWAYS=.46,TJBOING=.76,TJKM=.0145; // TJKM: pixels for each km of radius in the close-up
+$('tj').innerHTML=sky(11901)+`<defs>${EDGES}<clipPath id="tjk"><rect width="600" height="360"/></clipPath><clipPath id="tja"><rect width="298" height="300"/></clipPath><clipPath id="tjc"><rect x="302" y="46" width="298" height="192"/></clipPath>${glow('tjh',[0,'#fff',.9],[.5,'#ffc49a',.6],[1,'#ff7a59',0])}</defs><g id="tjg"></g>`;
+const tjMoon=(x,y,r)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(r/100).toFixed(4)})"><circle r="100" fill="#b8a596"/><path d="M-90-40Q-30-80 30-60T60 10Q0 40-50 14T-90-40Z" fill="#8a776e"/><path d="M-20 60Q30 40 74 54Q40 96-6 92Z" fill="#8a776e"/><g fill="#f3ece4"><circle cx="38" cy="-24" r="9"/><circle cx="-52" cy="44" r="8"/><circle cx="8" cy="28" r="6"/></g></g>`;
+const tjShrink=(t,sec)=>{
+  const u=ease(clamp((t-.05)/.16)),r=122*(4.12/122)**u,X=190,Y=160;
+  return`${u>.02?`<circle cx="${X}" cy="${Y}" r="122" fill="none" stroke="#ffc49a" stroke-width="2.5" stroke-dasharray="5 7" opacity=".7"/>`:''}${planet(4,X,Y,r,sec)}${planet(2,410,Y,11.1,sec)}${planet(0,520,Y,4.26,sec)}
+  <text x="410" y="${Y+44}" text-anchor="middle">Earth</text><text x="520" y="${Y+44}" text-anchor="middle">Mercury</text><text x="${X}" y="${Y+44}" text-anchor="middle" opacity="${clamp((u-.9)*10).toFixed(2)}">Jupiter</text><text x="24" y="342">${u<=0?'True sizes today':u<1?'Shrink!':'29 times narrower'}</text>`;
+};
+const tjNext=(t,sec)=>{
+  const k=ease(clamp((t-TJNEXT-.02)/.05)),win=ease(clamp((t-TJNEXT-.09)/.04)),Y=158,one=(x,km,s,draw)=>`${draw(x,Y,km*TJKM*k)}<text x="${x}" y="${Y+110}" text-anchor="middle">${s}</text><text x="${x}" y="${Y+138}" text-anchor="middle" style="fill:#6fd0c8">${km.toLocaleString('en-US')} km</text>`;
+  return`${one(110,4800,'Jupiter',(x,y,r)=>planet(4,x,y,r,sec))}${one(300,4879,'Mercury',(x,y,r)=>planet(0,x,y,r,sec))}${one(490,5262,'Ganymede',tjMoon)}<text x="490" y="50" text-anchor="middle" opacity="${win.toFixed(2)}" style="fill:#ffd98a">Jupiter’s moon!</text><text x="24" y="342">Who is the smallest?</text>`;
+};
+const tjWays=(t,sec)=>{
+  const u=clamp((t-TJWAYS-.06)/(TJBOING-TJWAYS-.09)),Y=150,moons=[[52,2.6,.6,6,'#ffe08a'],[80,1.7,3.4,6,'#f3ece4'],[112,1.1,5.2,8,'#b8a596']];
+  const half=(X,keep)=>moons.map(([d,v,a,r,c])=>{const q=a+(keep?sec*v*.6:0),go=keep?0:u*u*260;return`<ellipse cx="${X}" cy="${Y}" rx="${d}" ry="${d*.6}" fill="none" stroke="#6fd0c8" stroke-width="2" stroke-dasharray="3 7" opacity="${keep?.6:(.6*(1-u)).toFixed(2)}"/><circle cx="${(X+d*Math.cos(q)-Math.sin(q)*go).toFixed(1)}" cy="${(Y+.6*(d*Math.sin(q)+Math.cos(q)*go)).toFixed(1)}" r="${r}" fill="${c}"/>`}).join('');
+  const gas=`<g fill="#ffdcc0">${SZPUFF.slice(0,26).map(p=>{const f=(p.p+sec*p.v)%1,d=16+f*50;return`<circle cx="${(450+d*Math.cos(p.a)).toFixed(1)}" cy="${(Y+d*Math.sin(p.a)).toFixed(1)}" r="${(p.r*.6).toFixed(1)}" opacity="${(.55*clamp(u*4)*Math.sin(Math.PI*f)).toFixed(2)}"/>`}).join('')}</g>`;
+  return`<g clip-path="url(#tja)">${half(150,true)}${planet(4,150,Y,18,sec)}</g><g clip-path="url(#tjc)">${half(450,false)}${gas}<g opacity=".8">${planet(4,450,Y,18,sec)}</g></g><path d="M300 16V300" stroke="#e0bfc0" stroke-width="2" stroke-dasharray="3 9" opacity=".6"/>
+  <text x="150" y="38" text-anchor="middle">1. Squeezed</text><text x="450" y="38" text-anchor="middle">2. Taken away</text><g text-anchor="middle"><text x="150" y="262">1 teaspoon = 160 kg</text><text x="150" y="292" style="fill:#6fd0c8">The moons stay</text><text x="450" y="262">Light as our Moon</text><text x="450" y="292" style="fill:#ffc49a">The moons fly away</text></g><text x="24" y="342">Two ways to shrink Jupiter</text>`;
+};
+const tjBoing=(t,sec)=>{
+  const u=clamp((t-TJBOING-.07)/.11),X=300,Y=162,big=u>0?1+Math.exp(-u*4)*-Math.cos(u*11):0,r=Math.max(8,8+122*big),shake=u>0?0:2.5*Math.sin(sec*30)*clamp((t-TJBOING-.02)/.04),hot=u>0?1-u*.85:.5;
+  return`<g clip-path="url(#tjk)"><circle cx="${X}" cy="${Y}" r="${(r*1.6+20).toFixed(1)}" fill="url(#tjh)" opacity="${hot.toFixed(2)}"/>${planet(4,X+shake,Y,r,sec)}</g><text x="24" y="342">${u<=0?'It wants to grow…':u<1?'Boing!':'Hello again, giant!'}</text>`;
+};
+const drawTJ=(t=$('tjr').value/100,sec=0)=>{
+  $('tjg').innerHTML=inTurn(t,[0,()=>tjShrink(t,sec)],[TJNEXT,()=>tjNext(t,sec)],[TJWAYS,()=>tjWays(t,sec)],[TJBOING,()=>tjBoing(t,sec)]);
+  tell('tjo',t<.05?'Today Jupiter is the biggest planet, and Mercury is the smallest.':t<.21?'Jupiter shrinks and shrinks. The dashed ring shows its old size.':t<TJNEXT?'Now it is even smaller than Mercury!':t<TJNEXT+.09?'Let\'s zoom in and compare.':t<TJWAYS?'Jupiter\'s own moon Ganymede is now wider than Jupiter!'
+    :t<TJBOING?'If Jupiter is squeezed, it is still heavy and keeps its moons. If most of it is taken away, the moons fly off.':t<TJBOING+.07?'Squeezed gas pushes back, like in a balloon. What happens when we let go?':'Boing! Jupiter puffs up again and glows from the heat. That\'s our guess!');
+};
+player('tj',[[0,0],[3,.05],[9,.21],[11,TJNEXT],[13,TJNEXT+.07],[18.5,TJWAYS],[20.5,TJWAYS+.05],[30,TJBOING],[31.5,TJBOING+.03],[33,TJBOING+.07],[37,TJBOING+.18],[40,1],[41,1]],drawTJ);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Earth orbits Jupiter? · What Happens When… Space</title>
+<meta name="description" content="In another question Jupiter came to us. Now we go to Jupiter! It is 5 times farther from the Sun than Earth.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../earth.html">Earth</a></nav>
+<main>
+<section class="band q" id="earth-orbits-jupiter"><div class="in">
+<div class="pic"><svg id="oj" viewBox="0 0 600 360" role="img" aria-label="Earth and the Moon leave the Sun and move to Jupiter. Earth circles Jupiter together with the moons Io, Europa and Ganymede, and our Moon is pulled away. On the shore the Sun is just a bright dot, giant Jupiter hangs in the sky, and the sea freezes. At the end Earth and the moon Europa are cut open: both have a sea under the ice."></svg>
+<div class="ctl"><div class="row"><label for="ojr">Drag to move Earth to Jupiter</label><button id="ojb" type="button">Play</button></div><input id="ojr" type="range" min="0" max="100" step="0.1" value="0"><output for="ojr" id="ojo"></output></div></div>
+<div><h1>What happens when Earth orbits Jupiter?</h1>
+<p>In <a href="jupiter-moon.html">another question</a> Jupiter came to us. Now we go to Jupiter! It is 5 times farther from the Sun than Earth. Let's fly in a circle around it, as far away as its moon <b>Callisto</b>. What's your guess: what would our sky look like?</p>
+<p><b>Giant Jupiter, tiny Sun.</b> Jupiter would look about 8 times wider than our Moon does now. The Sun would be just a small, very bright dot. And we could watch Jupiter's other big moons fly by!</p>
+<div class="big">1 trip = 17 days</div>
+<p><b>What about our Moon?</b> We would lose it. Jupiter is so heavy that it would pull the Moon away from us. Then the Moon would circle Jupiter too.</p>
+<p><b>Would it be cold?</b> Very! We would get 27 times less sunlight than now. By our rough calculation it would be about −160 °C, and the seas would freeze over.</p>
+<p><b>Could anything live there?</b> Maybe! Heat from inside Earth would keep some water liquid, deep under the ice. Tiny living things near hot vents on the sea floor don't need any sunlight.</p>
+<p><b>Would the other moons mind?</b> Yes. Earth is 40 times heavier than <b>Ganymede</b>, Jupiter's biggest moon. Its gravity would slowly mess up their paths.</p>
+<p class="wow">There may be a hidden sea like that right now! Scientists think that Jupiter's moon <b>Europa</b> has more water under its ice than all the seas on Earth. The spacecraft <b>Europa Clipper</b> is flying there to find out more. It should get to Jupiter in April 2030.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://science.nasa.gov/jupiter/jupiter-moons/callisto/facts/">NASA, Callisto</a> · <a href="https://jpl.nasa.gov/press-kits/europa-clipper/quick-facts">NASA, Europa Clipper and the hidden sea</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Earth moves to Jupiter: the way there (until OJTRIP), one trip around it (until OJSHORE), the sea freezes (until OJICE), and the water under the ice, next to Jupiter's moon Europa
+const OJTRIP=.25,OJSHORE=.52,OJICE=.78;
+const OJMOONS=[['Io',74,17,8,'#ffe08a',2.2],['Europa',104,9.4,7,'#f3ece4',5.2],['Ganymede',146,4.67,10,'#b8a596',.4]]; // distance on the picture, trips while Earth makes two, size, color, start
+const OJFLAKES=Array.from({length:60},(_,i)=>({x:rnd(i+76100)*600,p:rnd(i+76300),v:.1+.1*rnd(i+76500),r:1.4+2.4*rnd(i+76700)}));
+$('oj').innerHTML=sky(13501)+`<defs>${EDGES}<clipPath id="ojk"><rect width="600" height="360"/></clipPath><clipPath id="ojc"><circle r="100"/></clipPath>${glow('ojh',[0,'#fff6dc',.95],[.3,'#ffd98a',.4],[1,'#ffd98a',0])}</defs><g id="ojg"></g>`;
+const ojMove=(t,sec)=>{
+  const u=ease(clamp((t-.05)/.15)),x=70,y=166,F=.72,path=(d,c)=>`<ellipse cx="${x}" cy="${y}" rx="${d}" ry="${d*F}" fill="none" stroke="${c}" stroke-width="2.5" stroke-dasharray="4 7" opacity=".6"/>`,ex=mix(x+84,x+330,u),ey=y+30*Math.sin(Math.PI*u);
+  return`<g clip-path="url(#ojk)">${path(84,'#6fd0c8')}${path(405,'#ffc49a')}<circle cx="${x}" cy="${y}" r="${(36+2*Math.sin(sec*2)).toFixed(1)}" fill="#ff7a59" opacity=".3"/><circle cx="${x}" cy="${y}" r="26" fill="#ffd98a"/>${planet(4,x+405,y,46,sec)}
+  ${planet(2,ex,ey,14,sec)}<circle cx="${(ex+24*Math.cos(sec*1.4)).toFixed(1)}" cy="${(ey+16*Math.sin(sec*1.4)).toFixed(1)}" r="4" fill="#f3e4da"/><text x="${ex.toFixed(1)}" y="${(ey-28).toFixed(1)}" text-anchor="middle">Earth</text><text x="${x+405}" y="${y+76}" text-anchor="middle">Jupiter</text></g>
+  <text x="24" y="342">${u<=0?'Earth today':u<1?'Off to Jupiter!':'5 times farther from the Sun'}</text>`;
+};
+const ojTrip=(t,sec)=>{
+  const X=300,Y=164,F=.52,R=212,f=clamp((t-OJTRIP-.04)/(OJSHORE-OJTRIP-.07)),a=Math.PI*.15+f*4*Math.PI,free=clamp((f-.12)/.25),spot=(d,q)=>[X+d*Math.cos(q),Y+d*F*Math.sin(q)];
+  const[ex,ey]=spot(R,a),q=a+free*free*2.4+Math.max(0,f-.37)*3,[lx,ly]=spot(mix(R,262,ease(free)),q),near=1-ease(clamp(free*3)),mx=mix(lx,ex+27*Math.cos(sec*2),near),my=mix(ly,ey+18*Math.sin(sec*2),near);
+  const things=OJMOONS.map(([name,d,v,r,c,s])=>{const b=s+f*2*2*Math.PI*Math.min(v,17)/2*.45,[x,y]=spot(d,b);return[Math.sin(b),`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c}"/>`]});
+  things.push([Math.sin(a),`${planet(2,ex,ey,16,sec)}<text x="${ex.toFixed(1)}" y="${(ey-24).toFixed(1)}" text-anchor="middle" stroke="#110610" stroke-width="5" paint-order="stroke">Earth</text>`],[Math.sin(q),`<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="5" fill="#f3e4da"/>${free>.6?`<text x="${Math.max(56,Math.min(544,mx)).toFixed(1)}" y="${(my+26).toFixed(1)}" text-anchor="middle" stroke="#110610" stroke-width="5" paint-order="stroke">Our Moon</text>`:''}`]);
+  const side=front=>things.filter(m=>m[0]>0===front).map(m=>m[1]).join('');
+  return`<g clip-path="url(#ojk)">${[...OJMOONS.map(m=>m[1]),R].map(d=>`<ellipse cx="${X}" cy="${Y}" rx="${d}" ry="${(d*F).toFixed(1)}" fill="none" stroke="${d===R?'#6fd0c8':'#e0bfc0'}" stroke-width="2" stroke-dasharray="3 7" opacity=".6"/>`).join('')}${side(false)}${planet(4,X,Y,44,sec)}${side(true)}</g>
+  <text x="24" y="342">Around Jupiter: ${Math.round(f*34)} days</text><text x="576" y="342" text-anchor="end">${free>.3?'Bye, Moon!':''}</text>`;
+};
+const ojShore=(t,sec)=>{
+  const k=clamp((t-OJSHORE-.05)/(OJICE-OJSHORE-.09)),ice=ease(clamp(k*1.3-.15)),dark=ease(clamp(k*2)),G=214,wave=Array.from({length:31},(_,i)=>`L${i*20} ${(G+4*(1-clamp(ice*4))*Math.sin(i*.9+sec*1.8)).toFixed(1)}`).join('');
+  return`<g clip-path="url(#ojk)"><rect width="600" height="360" fill="${tint([92,140,176],[38,40,74],dark)}"/><g transform="rotate(-8 390 104)">${jove(390,104,64,sec,sec*.35)}</g><circle cx="120" cy="66" r="42" fill="url(#ojh)"/><circle cx="120" cy="66" r="3" fill="#fff"/><circle cx="246" cy="58" r="5" fill="#b8a596"/><circle cx="500" cy="150" r="3.5" fill="#f3ece4"/><circle cx="292" cy="142" r="3.5" fill="#ffe08a"/>
+  <path d="M0 ${G}${wave}V360H0Z" fill="${tint([47,143,176],[190,216,232],ice)}"/>${ice>0?`<path d="M30 ${G+34}l70 12 40-14 60 20M330 ${G+22}l50 16 70-10M170 ${G+66}l60-12 50 18" fill="none" stroke="#8fbccb" stroke-width="3" stroke-linejoin="round" opacity="${ice.toFixed(2)}"/>`:''}
+  <path d="M0 316Q150 288 320 308T600 298V360H0Z" fill="${tint([200,168,120],[232,240,246],ice)}"/>${kid(190,314,1.2,'#ff7a59',1)}${kid(236,312,.95,'#6fd0c8',1)}
+  <g fill="#eef5ff" opacity="${(clamp(k*5)*(1-clamp((k-.85)*7))).toFixed(2)}">${OJFLAKES.map(p=>{const f=(p.p+sec*p.v)%1;return`<circle cx="${(p.x+8*Math.sin(f*9+p.p*7)).toFixed(1)}" cy="${(f*330).toFixed(1)}" r="${p.r.toFixed(1)}"/>`}).join('')}</g></g>
+  <text x="120" y="118" text-anchor="middle">The Sun</text><text x="576" y="34" text-anchor="end">Jupiter</text><text x="24" y="346" stroke="#110610" stroke-width="6" paint-order="stroke">${ice<.05?'A tiny Sun, a giant Jupiter':ice<.95?'The sea freezes…':'About −160 °C'}</text>`;
+};
+// A ball of ice with a slice cut out, so that the water inside can be seen
+const ojBall=(x,y,r,rock,sec,marks)=>`<g transform="translate(${x} ${y}) scale(${(r/100).toFixed(3)})"><circle r="100" fill="#e4eef6"/><g clip-path="url(#ojc)">${marks}<path d="M0 0L-30 110H110V-30Z" fill="#cfe0ec"/><path d="M0 0L-25 92A95 95 0 0 0 92-25Z" fill="#1f7fa6"/><path d="M0 0L${-rock*.26} ${rock*.966}A${rock} ${rock} 0 0 0 ${rock*.966} ${-rock*.26}Z" fill="#7a4d3c"/></g>${[[.35,0],[.8,1],[1.25,2]].map(([a,i])=>{const f=(sec*.35+i*.3)%1,d=rock+2+f*(86-rock);return`<circle cx="${(rock*Math.cos(a)).toFixed(1)}" cy="${(rock*Math.sin(a)).toFixed(1)}" r="7" fill="#ff7a59"/><circle cx="${(rock*Math.cos(a)).toFixed(1)}" cy="${(rock*Math.sin(a)).toFixed(1)}" r="3.5" fill="#ffe08a"/><circle cx="${(d*Math.cos(a+.05)).toFixed(1)}" cy="${(d*Math.sin(a+.05)).toFixed(1)}" r="3" fill="#ffeee2" opacity="${(.8*Math.sin(Math.PI*f)).toFixed(2)}"/>`}).join('')}</g>`;
+const ojIce=(t,sec)=>{
+  const k=ease(clamp((t-OJICE-.04)/.06)),fish=(a,d,c)=>`<g transform="translate(${(176+1.12*d*Math.cos(a+.12*Math.sin(sec*.8+d))).toFixed(1)} ${(160+1.12*d*Math.sin(a+.12*Math.sin(sec*.8+d))).toFixed(1)}) rotate(${(a*57+90).toFixed(0)})"><ellipse rx="6" ry="3" fill="${c}"/><path d="M5 0l5-4v8Z" fill="${c}"/></g>`;
+  return`<g clip-path="url(#ojk)">${ojBall(176,160,112,72,sec,`<path d="${onGlobe(LANDS,{r:100,spin:.6,nod:.25})}" fill="#fff"/>`)}${fish(.25,82,'#ffd98a')}${fish(.62,80,'#69b36b')}${fish(1.05,83,'#ff9a6a')}
+  <g opacity="${k.toFixed(2)}">${ojBall(452,160,76,64,sec,'<g fill="none" stroke="#b9704f" stroke-width="5"><path d="M-100-30Q-20-60 60-104M-104 20Q-30-20 40-20T110-60M-80 70Q-50 0 0-100M-104-60Q-40-40 20-70"/></g>')}</g></g>
+  <text x="176" y="304" text-anchor="middle">Icy Earth</text><text x="452" y="304" text-anchor="middle" opacity="${k.toFixed(2)}">Jupiter’s moon Europa</text><text x="24" y="342">Water hides under the ice!</text>`;
+};
+const drawOJ=(t=$('ojr').value/100,sec=0)=>{
+  $('ojg').innerHTML=inTurn(t,[0,()=>ojMove(t,sec)],[OJTRIP,()=>ojTrip(t,sec)],[OJSHORE,()=>ojShore(t,sec)],[OJICE,()=>ojIce(t,sec)]);
+  tell('ojo',t<.05?'Today Earth circles the Sun. Jupiter is 5 times farther away from it. (Sizes and distances are not to scale.)':t<OJTRIP?'Earth moves to Jupiter, and the Moon comes along.':t<OJTRIP+.09?'Now Earth is a moon! One trip around Jupiter takes 17 days.':t<OJSHORE?'Jupiter pulls our Moon away from us. Now it circles Jupiter too.':t<OJSHORE+.08?'Jupiter looks 8 times wider than our Moon does today. The Sun is just a small, bright dot.'
+    :t<OJICE?'We get 27 times less sunlight. It snows, and the sea freezes over.':'Deep under the ice, heat from inside Earth keeps some water liquid. Europa probably has a sea like that too!');
+};
+player('oj',[[0,0],[3,.05],[7.5,.2],[9.5,OJTRIP],[11.5,OJTRIP+.04],[21,OJSHORE-.03],[23,OJSHORE],[25.5,OJSHORE+.05],[32,OJICE-.04],[34,OJICE],[36,OJICE+.05],[40,1],[41,1]],drawOJ);
+}
+</script>
+</body>
+</html>

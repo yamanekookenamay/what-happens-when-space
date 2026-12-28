@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Earth is twice as heavy? · What Happens When… Space</title>
+<meta name="description" content="Let's pretend that Earth stays the same size, but has twice as much stuff packed inside. Then its gravity gets twice as strong too!">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../earth.html">Earth</a></nav>
+<main>
+<section class="band q" id="heavy-earth"><div class="in">
+<div class="pic"><svg id="hg" viewBox="0 0 600 360" role="img" aria-label="Earth stays the same size but becomes twice as heavy, and the Moon starts to swing around it in a long oval. On the ground, a child feels as if another child sits on their back, jumps only half as high, and apples fall faster. A tall tree bends and breaks. A mountain slowly sinks to half its height. At the end, a small rocket and a much bigger one stand side by side."></svg>
+<div class="ctl"><div class="row"><label for="hgr">Drag to make Earth heavier</label><button id="hgb" type="button">Play</button></div><input id="hgr" type="range" min="0" max="100" step="0.1" value="0"><output for="hgr" id="hgo"></output></div></div>
+<div><h1>What happens when Earth is twice as heavy?</h1>
+<p>Let's pretend that Earth stays the same size, but has twice as much stuff packed inside. Then its <b>gravity</b> gets twice as strong too! What's your guess: could you still jump?</p>
+<div class="big">You weigh 25 kg? It would feel like 50!</div>
+<p>It would be like carrying another you on your back, all day long. You could still walk, but you would get tired fast. With the same push, you would jump only half as high. And when you trip, you would hit the ground harder. Ouch!</p>
+<p><b>Could people live there?</b> Probably yes! Scientists think that trained people could walk in gravity up to 3 or 4 times stronger than ours. The strongest man in their study could take a few steps at more than 4 times.</p>
+<p><b>What about trees and animals?</b> The tallest trees could break under their own weight. Over a very long time, animals might get shorter and grow thick, strong legs.</p>
+<p><b>And mountains?</b> Mountains can only grow until they get too heavy. On Mars gravity is weaker, so its biggest volcano is almost 3 times higher than Mount Everest. With double gravity it's the other way around: our guess is that the highest mountains would slowly sink to about half.</p>
+<p><b>Would we lose the Moon?</b> No, but its path would change. By our calculation, it would swing in a long oval and come 3 times closer to us every 10 or 11 days. Hello, giant tides!</p>
+<p><b>Could we still fly to space?</b> It would be much harder. By our rough calculation, a rocket would need about 3 times more fuel.</p>
+<p class="wow">What if gravity got twice as strong <b>everywhere</b>, not only on Earth? Then the Sun would pull harder too. By our calculation, Earth would swoop 3 times closer to the Sun on every trip around it. Way too hot! Don't worry: gravity stays the same every day.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://livescience.com/33294-what-if-earth-twice-size-big.html">Live Science, Earth with double gravity</a> · <a href="https://www.discovermagazine.com/whats-the-maximum-gravity-we-could-survive-197">Discover, how much gravity people can take</a> · <a href="https://www.livescience.com/how-tall-can-mountains-get.html">Live Science, how tall mountains can get</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Earth twice as heavy: the pull and the Moon's path (until HGLAND), on the ground (until HGHILL), a mountain (until HGFLY), two rockets
+const HGMORE=.05,HGLAND=.3,HGHILL=.66,HGFLY=.83;
+const hgOval=(()=>{ // the Moon's new path: it starts where the old one was and comes three times closer. The angle for each part of a round, by Kepler's law
+  const e=.497;return f=>{const M=f*2*Math.PI+Math.PI;let E=M;for(let i=0;i<9;i++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));return[Math.cos(E)-e,Math.sqrt(1-e*e)*Math.sin(E)]};
+})();
+$('hg').innerHTML=sky(9601)+`<defs><clipPath id="hgk"><rect width="600" height="360"/></clipPath>${glow('hgc',[0,'#fff0b8'],[.45,'#ff9a4c',.9],[1,'#ff7a59',0])}</defs><g id="hgg"></g>`;
+const hgMoon=(t,sec)=>{
+  const heavy=ease(clamp((t-HGMORE)/.06)),x=290,y=172,D=196,flat=.62,r=46,a=.668*D,go=Math.max(0,t-HGMORE-.06)*13;
+  // On the old circle the Moon waits on the left, then it falls into the oval from there
+  const [mx,my]=go>0?hgOval(go).map((v,i)=>v*a*(i?flat:1)):[-D*Math.cos(Math.min(0,t-HGMORE-.06)*9),-D*flat*Math.sin(Math.min(0,t-HGMORE-.06)*9)],near=Math.hypot(mx,my/flat)<D*.5;
+  const pulls=Array.from({length:12},(_,i)=>{const q=i*30*DEG,f=(sec*mix(.4,.9,heavy)+i*.37)%1,d=r+mix(34+16*heavy,10,f);return`<path transform="translate(${(x+d*Math.cos(q)).toFixed(1)} ${(y+d*Math.sin(q)).toFixed(1)}) rotate(${i*30+180})" d="M-5-6L4 0L-5 6" fill="none" stroke="#ffd98a" stroke-width="${mix(3,5.5,heavy).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" opacity="${Math.sin(f*Math.PI).toFixed(2)}"/>`}).join('');
+  return`<g clip-path="url(#hgk)"><ellipse cx="${x}" cy="${y}" rx="${D}" ry="${(D*flat).toFixed(1)}" fill="none" stroke="#e0bfc0" stroke-width="2" stroke-dasharray="3 7" opacity="${mix(.7,.3,heavy).toFixed(2)}"/>
+  ${heavy?`<ellipse cx="${(x-.497*a).toFixed(1)}" cy="${y}" rx="${a.toFixed(1)}" ry="${(a*.868*flat).toFixed(1)}" fill="none" stroke="#6fd0c8" stroke-width="3" stroke-dasharray="4 7" opacity="${heavy.toFixed(2)}"/>`:''}
+  <circle cx="${x}" cy="${y}" r="${r}" fill="#2f8fb0"/>${landOn({x,y,r,spin:sec*.5,nod:.3})}<circle cx="${x}" cy="${y}" r="${(r*.86*heavy).toFixed(1)}" fill="url(#hgc)" opacity="${(heavy*(.75+.1*Math.sin(sec*3))).toFixed(2)}"/>${pulls}
+  ${moonFace(x+mx,y+my,15,Math.PI,'hg1')}<text x="${(x+mx+(mx>0?54:0)).toFixed(1)}" y="${(y+my+(mx>0?8:my>20?36:-22)).toFixed(1)}" text-anchor="middle">Moon</text></g>
+  <text x="24" y="342">${heavy<.5?'Earth today':near?'The Moon is 3× closer!':'Same size, twice as heavy'}</text>`;
+};
+const hgGround=(t,sec)=>{
+  const u=clamp((t-HGLAND)/(HGHILL-HGLAND)),on=ease(clamp((u-.24)/.08)),g=1+on,G=270,snap=ease(clamp((u-.72)/.06)),bend=7*on;
+  // The same push up lasts half as long and goes half as high
+  const jump=(p,high)=>{const f=(sec*(on>.5?.95:.7)+p)%1,k=f/.7;return k<1?high/g*4*k*(1-k):0};
+  const j=jump(0,62),j2=jump(.5,50),sag=on>.5&&j<2?3:0;
+  const apple=(x,p)=>{const f=(sec*.42+p)%1,k=clamp(f*2.6*Math.sqrt(g)),y=mix(150,G-6,k*k);return f<.9?`<circle cx="${x}" cy="${y.toFixed(1)}" r="7" fill="#e2483c"/>${k<1&&k>.2?`<path d="M${x} ${(y-13).toFixed(1)}v-${(26*k*on+6).toFixed(1)}" stroke="#ffeee2" stroke-width="3" stroke-linecap="round" opacity=".7"/>`:''}`:''};
+  const marker=(y,c)=>`<path d="M186 ${y}H338" stroke="${c}" stroke-width="3.5" stroke-dasharray="8 7" stroke-linecap="round"/>`;
+  return`<g clip-path="url(#hgk)"><rect width="600" height="360" fill="#7fc0d8"/><g fill="#fff">${[[110,64],[330,44],[520,78]].map(([x,y],i)=>`<path transform="translate(${(x+8*Math.sin(sec*.3+i)).toFixed(1)} ${(y+34*on).toFixed(1)}) scale(1 ${(1-.35*on).toFixed(2)})" d="M-34 10q-12 0-12-11t14-11q4-16 20-14t18 14q18-4 20 10t-14 12Z"/>`).join('')}</g>
+  <path d="M0 292Q120 262 260 270T600 266V360H0Z" fill="#69b36b"/>
+  <g transform="translate(112 272)"><path d="M-7 4L-5-92H5L7 4Z" fill="#7a4d3c"/><g transform="translate(0 -88) rotate(${(-bend-78*snap).toFixed(1)}) translate(0 0)"><path d="M-5 4L-3-76H3L5 4Z" fill="#7a4d3c"/><circle cy="-70" r="36" fill="#4a8c5c"/><circle cx="-20" cy="-44" r="24" fill="#4a8c5c"/><circle cx="21" cy="-46" r="25" fill="#5a9c6a"/></g></g>
+  <path d="M440 270v-94h13v94Z" fill="#7a4d3c"/><circle cx="446" cy="${(142+6*on).toFixed(1)}" r="50" fill="#4a8c5c"/><circle cx="414" cy="${(162+6*on).toFixed(1)}" r="28" fill="#5a9c6a"/>${apple(406,0)}${apple(478,.45)}
+  ${marker(G-62-46,'#ffeee2')}${on>.5?marker(G-31-46,'#ff7a59'):''}
+  ${on>.02?`<g opacity="${(.62*on).toFixed(2)}">${kid(233,G-13-j+sag,1,'#6fd0c8',0,-10)}</g>`:''}${kid(246,G-j+sag,1,'#ff7a59',0,on*5)}${kid(306,G-1-j2,.8,'#ffd98a')}</g>
+  <text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">${on<.5?'Gravity today':snap<.3?u<.5?'Like carrying another you':'Jumps are half as high':'Crack! Too heavy'}</text>`;
+};
+const hgHill=(t,sec)=>{
+  const k=ease(clamp((t-HGHILL-.05)/(HGFLY-HGHILL-.08))),h=mix(200,104,k),G=300,peak=(x,q,w)=>`M${x-w} ${G}L${x-w*.55} ${(G-q*.42).toFixed(1)}L${x-w*.4} ${(G-q*.5).toFixed(1)}L${x} ${(G-q).toFixed(1)}L${x+w*.3} ${(G-q*.62).toFixed(1)}L${x+w*.45} ${(G-q*.55).toFixed(1)}L${x+w} ${G}Z`,wide=mix(170,215,k);
+  return`<g clip-path="url(#hgk)"><rect width="600" height="360" fill="#7fc0d8"/><g fill="#fff" opacity=".9">${[0,1,2].map(i=>`<ellipse cx="${((i*260+sec*46)%780-90).toFixed(1)}" cy="${60+i*26}" rx="58" ry="13"/>`).join('')}</g><path d="${peak(300,200,170)}" fill="none" stroke="#3a1730" stroke-width="3.5" stroke-dasharray="8 8" opacity="${clamp(k*4).toFixed(2)}"/>
+  <path d="${peak(300,h,wide)}" fill="#8d7f92"/><path d="M300 ${(G-h).toFixed(1)}L${(300+wide*.3).toFixed(1)} ${(G-h*.62).toFixed(1)}L${300+wide} ${G}H300Z" fill="#6d5f78"/><path d="M300 ${(G-h).toFixed(1)}L${(300-wide*.2).toFixed(1)} ${(G-h*.75).toFixed(1)}l14 5l14-7l16 9l14-10l${(wide*.1).toFixed(1)} 6Z" fill="#fff"/><path d="M0 306Q150 286 300 298T600 292V360H0Z" fill="#69b36b"/></g>
+  <text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">${k<.03?'Too heavy to stay so high':k<1?'Sinking, very slowly…':'About half as high'}</text>`;
+};
+const hgFly=(t,sec)=>{
+  const u=clamp((t-HGFLY-.03)/(1-HGFLY-.04)),up=(from,high)=>high*clamp((u-from)/(1-from))**2,G=300;
+  const rocket=(x,y,s,fire)=>`<g transform="translate(${x} ${y.toFixed(1)}) scale(${s})">${fire?`<path d="M-9 0Q0 ${(40+8*Math.sin(sec*30)).toFixed(1)} 9 0Z" fill="#ff7a59"/><path d="M-5 0Q0 ${(22+5*Math.sin(sec*37)).toFixed(1)} 5 0Z" fill="#ffe08a"/>`:''}<path d="M-13-14L-24 4H-10ZM13-14L24 4H10Z" fill="#ff7a59"/><path d="M-13 0V-56Q-11-84 0-94Q11-84 13-56V0Z" fill="#ffeee2"/><path d="M-11-66Q-8-84 0-94Q8-84 11-66Z" fill="#ff7a59"/><circle cy="-50" r="6.5" fill="#6fd0c8" stroke="#3a1730" stroke-width="2.5"/></g>`;
+  return`<g clip-path="url(#hgk)"><rect width="600" height="360" fill="#234a6e" opacity=".75"/><path d="M0 306Q150 294 300 300T600 298V360H0Z" fill="#4a8c5c"/><path d="M150 304h92M340 304h140" stroke="#a896a8" stroke-width="8" stroke-linecap="round"/>
+  ${rocket(196,G-up(.12,420),1,u>.08)}${rocket(410,G-up(.45,300),1.62,u>.4)}<g opacity="${(1-clamp(u*7-.4)).toFixed(2)}"><text x="196" y="186" text-anchor="middle">Today</text><text x="410" y="128" text-anchor="middle">Heavy Earth</text></g></g>
+  <text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">About 3× more fuel</text>`;
+};
+const drawHG=(t=$('hgr').value/100,sec=0)=>{
+  $('hgg').innerHTML=inTurn(t,[0,()=>hgMoon(t,sec)],[HGLAND,()=>hgGround(t,sec)],[HGHILL,()=>hgHill(t,sec)],[HGFLY,()=>hgFly(t,sec)]);
+  tell('hgo',t<HGMORE?'Earth today. The arrows show how gravity pulls everything down.':t<.13?'We pack in twice as much stuff. Same size, but gravity is twice as strong!':t<HGLAND?'The Moon feels it too. Now it swings in a long oval and comes 3 times closer.':t<HGLAND+.08?'On the ground today: jumping is easy!':t<.48?'Double gravity! It feels as if another you sits on your back.':t<.56?'With the same push you jump half as high, and apples fall faster.':t<HGHILL?'The tallest trees could break under their own weight.'
+    :t<HGFLY?'A mountain gets too heavy for the ground below. Our guess: after a very long time it would be half as high.':'To leave the heavy Earth, a rocket would need about 3 times more fuel. That\'s our rough calculation.');
+};
+player('hg',[[0,0],[2.5,HGMORE],[5,HGMORE+.06],[14,HGLAND],[18,HGLAND+.08],[23,.48],[27,.56],[31.5,HGHILL],[33,HGHILL+.04],[37.5,HGFLY],[39,HGFLY+.03],[44,1],[45,1]],drawHG);
+}
+</script>
+</body>
+</html>

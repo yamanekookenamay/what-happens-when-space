@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Saturn crashes into Jupiter? · What Happens When… Space</title>
+<meta name="description" content="These are the two biggest planets we have! Jupiter is as heavy as 318 Earths, and Saturn is as heavy as 95. What's your guess: who wins?">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../planets.html">Planets</a></nav>
+<main>
+<section class="band q" id="saturn-jupiter"><div class="in">
+<div class="pic"><svg id="sj" viewBox="0 0 600 360" role="img" aria-label="Saturn with its rings and giant Jupiter fall toward each other, faster and faster. Jupiter breaks through the rings, then there is a bright flash and the two planets splash together. Ice and glowing gas fly around. The planets mix into one hot orange ball, which cools down and gets new stripes. At the end it sits next to old Jupiter, and both are almost the same size."></svg>
+<div class="ctl"><div class="row"><label for="sjr">Drag to crash Saturn into Jupiter</label><button id="sjb" type="button">Play</button></div><input id="sjr" type="range" min="0" max="100" step="0.1" value="0"><output for="sjr" id="sjo"></output></div></div>
+<div><h1>What happens when Saturn crashes into Jupiter?</h1>
+<p>These are the two biggest planets we have! Jupiter is as heavy as 318 Earths, and Saturn is as heavy as 95. What's your guess: who wins?</p>
+<p>They would pull on each other and fall together, faster and faster. When they touch, they would be moving at about 50 km every second. And Jupiter would hit Saturn's <b>rings</b> first, because they stick out so far! The ice would be thrown around. Some of it would fall into the planets.</p>
+<div class="big">Not a bang of rocks, but a giant splash</div>
+<p>Both planets are made mostly of gas and liquid, with no hard ground. So they would splash into each other like two huge drops. By our calculation, the crash would let out as much energy as the Sun does in more than 40 years!</p>
+<p><b>Who wins?</b> Nobody. They would become <b>one</b> planet! Scientists crash giant planets on computers. When two of them meet at about this speed, almost all of the gas can stay together. A faster crash would throw much more of it into space.</p>
+<p><b>Would the new planet be huge?</b> At first it would be super hot and puffed up. But after it cools down, it would be about as wide as Jupiter is now. More gas also means stronger gravity, and that squeezes the planet tighter.</p>
+<p><b>Would it become a star?</b> No. It would be as heavy as about 413 Earths, or 1.3 Jupiters. To shine like the smallest stars, it would need to be as heavy as about 80 Jupiters!</p>
+<p class="wow">Don't worry: Saturn and Jupiter always stay more than 500 million km apart. But about every 20 years they look close together in our sky. In December 2020 they almost seemed to touch, and the next time they meet is in 2040. Far away, a crash like this may be real! Scientists saw a strange glow near a star 1,800 light-years from us. They think two giant icy planets probably crashed there.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html">NASA, Saturn in numbers</a> · <a href="https://www.sciencefocus.com/space/gas-planets-collide">BBC Science Focus, when gas planets collide</a> · <a href="https://arxiv.org/abs/2006.10067">Li and others, giant planets crashed on computers</a> · <a href="https://bigthink.com/starts-with-a-bang/whats-the-largest-planet-in-the-universe/">Big Think, how big a planet can get</a> · <a href="https://www.skyatnightmagazine.com/space-science/is-jupiter-a-failed-star">Sky at Night, is Jupiter a failed star?</a> · <a href="https://www.nasa.gov/missions/the-great-conjunction-of-jupiter-and-saturn/">NASA, Jupiter and Saturn meet in the sky</a> · <a href="https://en.wikipedia.org/wiki/Great_conjunction">Wikipedia, when they meet next</a> · <a href="https://bristol.ac.uk/news/2023/october/exoplanet-collision.html">University of Bristol, the glow of a planet crash</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Saturn crashes into Jupiter: the slider is time. The rings and the splashed gas are worked out ahead as bits that fall under the gravity of both planets.
+// Lengths are pixels, Jupiter's gravity is 1 and Saturn's .3. Time 0 is the moment they touch.
+const SJHIT=.3,SJMIX=.6,SJCOOL=.88,SJR=72,SSR=60,SJTOUCH=SJR+SSR,SJPULL=[1,.3],SJDIR=10*DEG,SJFLAT=.3;
+const SJTIME=[[0,-1740],[SJHIT,0],[.42,900],[SJMIX,3500],[1,14000]]; // slider position, time
+const SJSTEP=20,SJFROM=-1740,SJSAVES=394;
+const sjGap=T=>T<0?(SJTOUCH**1.5-1.5*Math.sqrt(2.6)*T)**(2/3):SJTOUCH*Math.exp(-T/900);
+// Both planets move around the point where they balance, which stays at 0, 0
+const sjPlaces=T=>{const d=sjGap(T),a=SJDIR+(T>0?.28*(1-Math.exp(-T/1200)):0),c=Math.cos(a),s=Math.sin(a);return{d,c,s,a,J:[.23*d*c,.23*d*s],S:[-.77*d*c,-.77*d*s]}};
+const sjPuff=T=>mix(SJR,94,ease(clamp(T/3500))); // the hot new planet swells up
+const SJBITS=[
+  ...Array.from({length:620},(_,i)=>{const b=BANDS[[0,1,1,2][i%4]];return{ring:1,o:mix(b[0],b[1],rnd(i+50100))*SSR,a:rnd(i+50900)*6.283,r:.9+rnd(i+51700)*1.3,c:i%4?'#fff0de':'#cfb0b4',from:SJFROM}}),
+  ...Array.from({length:260},(_,i)=>({a:rnd(i+52500)*6.283,up:rnd(i+52900)*2-1,v:.09+rnd(i+53300)*.13,r:1.6+rnd(i+53700)*3,c:['#ffeee2','#ffc49a','#ff9a4c','#ff7a59'][i%4],from:Math.round(rnd(i+54100)*20)*SJSTEP}))];
+{
+  const tc=Math.cos(SJDIR),ts=Math.sin(SJDIR),deep=Math.sqrt(1-SJFLAT**2),start=sjPlaces(SJFROM),fall=Math.sqrt(2.6/start.d)*.77;
+  const at=Array.from({length:SJSAVES*2},(_,k)=>sjPlaces(SJFROM+k*SJSTEP));
+  for(const b of SJBITS){
+    b.path=new Float32Array(SJSAVES*3).fill(NaN);
+    let p,v;
+    if(b.ring){
+      const c=Math.cos(b.a),s=Math.sin(b.a),w=Math.sqrt(.3/b.o),on=(q,e)=>[q*tc-e*ts*SJFLAT,q*ts+e*tc*SJFLAT,e*deep];
+      p=on(b.o*c,b.o*s);v=on(-s*w,c*w);
+      p[0]+=start.S[0];p[1]+=start.S[1];v[0]+=fall*tc;v[1]+=fall*ts;
+    }else{
+      const f=Math.sqrt(1-b.up*b.up),x=.55*f*Math.cos(b.a),y=f*Math.sin(b.a); // the gas squirts out mostly sideways
+      p=[-30*tc+20*x,-30*ts+50*y,40*b.up];v=[(x*tc-y*ts)*b.v,(x*ts+y*tc)*b.v,b.up*b.v];
+    }
+    for(let k=(b.from-SJFROM)/SJSTEP;k<SJSAVES*2;k++){
+      if(k%2===0)b.path.set(p,k/2*3);
+      const T=SJFROM+k*SJSTEP,h=at[k];let gone=false;
+      [h.J,h.S].forEach((o,i)=>{
+        const x=o[0]-p[0],y=o[1]-p[1],z=-p[2],q=Math.hypot(x,y,z),R=i?SSR:sjPuff(T);
+        if(q<R*.92&&T-b.from>500)gone=true;
+        const g=SJPULL[i]/Math.max(q,R*.8)**3*SJSTEP;v[0]+=x*g;v[1]+=y*g;v[2]+=z*g;
+      });
+      if(gone)break;
+      p=p.map((q,i)=>q+v[i]*SJSTEP);
+    }
+  }
+}
+const SJBLOBS=Array.from({length:54},(_,i)=>({a:i*2.4,o:Math.sqrt((i+.5)/54),r:.24+rnd(i+55100)*.26,c:i%5}));
+// The new planet's stripes: Jupiter's brown mixed with Saturn's gold
+const SJNEW=STRIPES.map((s,i)=>({...s,c:tint(s.c,i%2?[255,226,170]:[226,160,92],.55)}));
+$('sj').innerHTML=sky(8101)+`<defs><clipPath id="sjk"><circle r="100"/></clipPath>${['#ff8a3c','#ffc070','#ff7a59','#ffe3b0','#c9462e'].map((c,i)=>`<radialGradient id="sjb${i}"><stop offset=".25" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}<radialGradient id="sjh"><stop offset=".45" stop-color="#ff9a4c" stop-opacity=".85"/><stop offset="1" stop-color="#ff7a59" stop-opacity="0"/></radialGradient><radialGradient id="sjf"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#ffe9c4"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient></defs><g id="sjg"></g>`;
+// One outline around both planets, with a smooth neck between them: walk outward from the middle until the edge
+const sjOutline=(p,rj,rs)=>{
+  const back=Math.max(0,(rj+p.d-rs)/2),cx=p.J[0]-p.c*back,cy=p.J[1]-p.s*back,soft=26*clamp(p.d/60);
+  const depth=(x,y)=>{const a=Math.hypot(x-p.J[0],y-p.J[1])-rj,b=Math.hypot(x-p.S[0],y-p.S[1])-rs,h=Math.max(0,soft-Math.abs(a-b));return Math.min(a,b)-(soft?h*h/soft/4:0)};
+  return`M${Array.from({length:100},(_,i)=>{
+    const c=Math.cos(i*Math.PI/50),s=Math.sin(i*Math.PI/50);let q=0;
+    for(let n=0;n<40;n++){const e=depth(cx+q*c,cy+q*s);if(e>-.2)break;q-=e}
+    return`${(cx+q*c).toFixed(1)} ${(cy+q*s).toFixed(1)}`;
+  }).join('L')}Z`;
+};
+const sjStripes=(list,sec)=>`${list.map((s,i)=>`<path d="M${Array.from({length:14},(_,k)=>{const q=-104+k*16;return`${q} ${(s.y+(i?3:0)*Math.sin(q*.07+sec*s.wind*.02+i*2)).toFixed(1)}`}).join('L')}V104H-104Z" fill="${Array.isArray(s.c)?`rgb(${s.c.join(' ')})`:s.c}"/>`).join('')}`;
+const drawSJ=(t=$('sjr').value/100,sec=0)=>{
+  const i=Math.max(1,SJTIME.findIndex(m=>m[0]>=t)),[a,T0]=SJTIME[i-1],[b,T1]=SJTIME[i],T=mix(T0,T1,(t-a)/(b-a)),p=sjPlaces(T);
+  const cool=ease(clamp((t-SJMIX-.04)/(SJCOOL-SJMIX-.04))),heat=clamp(T/900)*(1-cool),near=(SJTOUCH/p.d)**3;
+  const shake=T>0&&T<900?5*(1-T/900)*Math.sin(sec*60):0,ox=mix(300,396,ease(clamp((p.d-40)/280)))+shake+130*ease(clamp((t-SJCOOL)/.07)),oy=164,done=ease(clamp((t-SJCOOL)/.07));
+  const rj=T>0?mix(sjPuff(T),74,cool):SJR,rs=mix(SSR,40,clamp(T/3000)),turned=(p.a-SJDIR)/DEG;
+  // Bits behind the planets and in front of them, one path for each color and size
+  const spot=(T-SJFROM)/SJSTEP/2,k=Math.min(SJSAVES-2,Math.floor(spot)),f=spot-k,piles=[new Map,new Map],loose=clamp((t-.18)/.07);
+  for(const m of SJBITS){
+    const x=mix(m.path[k*3],m.path[k*3+3],f),y=mix(m.path[k*3+1],m.path[k*3+4],f),z=m.path[k*3+2];
+    if(!(Math.abs(x)<420&&Math.abs(y)<240))continue; // also skips bits that were swallowed
+    const pile=piles[z>0?1:0],key=`${m.c}|${(Math.round(m.r*1.6)/1.6*2).toFixed(1)}|${m.ring}`;
+    pile.set(key,(pile.get(key)||'')+`M${x.toFixed(1)} ${y.toFixed(1)}h0`);
+  }
+  const bits=n=>[...piles[n]].map(([key,d])=>{const[c,w,ring]=key.split('|');return`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" opacity="${ring==='1'?(.95*loose).toFixed(2):.9}"/>`}).join('');
+  const rings=n=>loose<1?`<g transform="translate(${p.S[0].toFixed(1)} ${p.S[1].toFixed(1)}) rotate(${SJDIR/DEG})" opacity="${(1-loose).toFixed(2)}">${THIN.map(([a,b,c])=>`<path d="M${-b*SSR} 0A${b*SSR} ${b*SSR*SJFLAT} 0 0 ${1-n} ${b*SSR} 0L${a*SSR} 0A${a*SSR} ${a*SSR*SJFLAT} 0 0 ${n} ${-a*SSR} 0Z" fill="${c}"/>`).join('')}</g>`:'';
+  const saturn=`<g transform="translate(${p.S[0].toFixed(1)} ${p.S[1].toFixed(1)}) rotate(${(p.a/DEG).toFixed(1)}) scale(${(SSR/100*(1+(T<0?.2*near:.2))).toFixed(3)} ${(SSR/100*(1-(T<0?.08*near:.08))).toFixed(3)})"><g clip-path="url(#sjk)"><rect x="-100" y="-100" width="200" height="200" fill="#f2bd7d"/><g fill="none"><path d="M-104-62q104 34 208 0" stroke="#d9935c" stroke-width="14"/><path d="M-104-30q104 38 208 0" stroke="#ffdca8" stroke-width="22"/><path d="M-104 8q104 38 208 0" stroke="#d9935c" stroke-width="13"/><path d="M-104 36q104 36 208 0" stroke="#ffdca8" stroke-width="16"/><path d="M-104 64q104 30 208 0" stroke="#c98252" stroke-width="18"/></g></g></g>`;
+  const ball=(r,body)=>`<g transform="translate(${p.J[0].toFixed(1)} ${p.J[1].toFixed(1)}) rotate(${turned.toFixed(1)}) scale(${(r/100).toFixed(4)})"><g clip-path="url(#sjk)">${body}</g></g>`;
+  const redSpot='<ellipse cx="34" cy="38" rx="21" ry="11" fill="#d9583c" stroke="#ffe2c4" stroke-width="3"/>',jupiter=ball(rj,sjStripes(STRIPES,sec)+(T<900?redSpot:''));
+  let planets=jupiter+saturn;
+  if(T>=0){
+    const outline=sjOutline(p,rj,rs),mx=(p.J[0]+p.S[0])/2,my=(p.J[1]+p.S[1])/2,wide=mix(30,rj*1.1+p.d*.5,ease(clamp(T/1100)));
+    const churn=SJBLOBS.map(m=>{const a=m.a+sec*(.75-.45*m.o),o=m.o*wide;return`<circle cx="${(mx+o*Math.cos(a)).toFixed(1)}" cy="${(my+o*Math.sin(a)).toFixed(1)}" r="${(m.r*wide*(1+.12*Math.sin(sec*2+m.a))).toFixed(1)}" fill="url(#sjb${m.c})"/>`}).join('');
+    planets=`<clipPath id="sjc"><path d="${outline}"/></clipPath>${heat?`<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="${(rj*1.75+p.d*.3).toFixed(1)}" fill="url(#sjh)" opacity="${(heat*(.8+.1*Math.sin(sec*3))).toFixed(2)}"/>`:''}
+    <g clip-path="url(#sjc)">${T<2500?`<path d="${outline}" fill="#e8a868"/>${jupiter}${saturn}`:ball(rj*1.02,sjStripes(SJNEW,sec))}${cool<1?`<g opacity="${(1-cool).toFixed(2)}"><circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="${wide.toFixed(1)}" fill="#ff9a4c" opacity="${clamp(T/1200).toFixed(2)}"/>${churn}</g>`:''}</g>`;
+  }
+  const flash=T>0?1-clamp(T/800):0,hx=p.J[0]-p.c*SJR,hy=p.J[1]-p.s*SJR;
+  $('sjg').innerHTML=`<g transform="translate(${ox.toFixed(1)} ${oy})">${bits(0)}${rings(0)}${planets}${rings(1)}${bits(1)}
+  ${flash?`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${mix(170,70,flash).toFixed(1)}" fill="url(#sjf)" opacity="${flash.toFixed(2)}"/>`:''}</g>
+  <text x="24" y="342">${t<.12?'Saturn':t<SJHIT?'Faster and faster!':T<1500?'CRASH!':t<SJMIX+.06?'Mixing together':t<SJCOOL?'Cooling down':''}</text>${t<SJHIT?'<text x="576" y="342" text-anchor="end">Jupiter</text>':done?`<g opacity="${done.toFixed(2)}"><g transform="translate(150 164) scale(${SJR/100})" clip-path="url(#sjk)">${sjStripes(STRIPES,sec)}${redSpot}</g><text x="150" y="280" text-anchor="middle">Old Jupiter</text><text x="430" y="280" text-anchor="middle">New planet</text><text x="150" y="312" text-anchor="middle">318 Earths</text><text x="430" y="312" text-anchor="middle">413 Earths</text></g>`:''}`;
+  tell('sjo',t<.12?'Saturn and Jupiter pull on each other and start to fall together.':t<SJHIT?'The closer they get, the faster they fall. Jupiter crashes through the rings first!':T<1500?'Crash! There is no hard ground. The two giants splash into each other like huge drops.':t<SJMIX+.06?'The planets mix into one super hot, glowing ball. Bits of ice and gas fly everywhere.':t<SJCOOL?'Very slowly, the new planet cools down, shrinks and gets new stripes.':'Now there is one planet as heavy as 413 Earths, but about as wide as old Jupiter!');
+};
+player('sj',[[0,0],[1.5,.03],[6.5,SJHIT],[10,.42],[14.5,SJMIX],[21,SJCOOL],[23,1],[26,1]],drawSJ);
+}
+</script>
+</body>
+</html>

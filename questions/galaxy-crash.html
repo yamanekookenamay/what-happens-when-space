@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when the Milky Way hits another galaxy? · What Happens When… Space</title>
+<meta name="description" content="Our Sun lives in a giant family of stars called the Milky Way. Our big neighbor is the galaxy Andromeda, and it is coming closer, by about 110 km every second!">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../comets-and-galaxies.html">Comets and galaxies</a></nav>
+<main>
+<section class="band q" id="galaxy-crash"><div class="in">
+<div class="pic"><svg id="gx" viewBox="0 0 600 360" role="img" aria-label="In the night sky a faint smudge, the Andromeda galaxy, slowly grows into a giant spiral. Seen from far away, two spiral galaxies fly through each other, throw out long tails of stars, swing back and join. Then stars stream past each other without touching. At the end there is one big round galaxy, and our Sun shines near its edge."></svg>
+<div class="ctl"><div class="row"><label for="gxr">Drag to bring the galaxies together</label><button id="gxb" type="button">Play</button></div><input id="gxr" type="range" min="0" max="100" step="0.1" value="0"><output for="gxr" id="gxo"></output></div></div>
+<div><h1>What happens when the Milky Way hits another galaxy?</h1>
+<p>Our Sun lives in a giant family of stars called the <b>Milky Way</b>. Our big neighbor is the galaxy <b>Andromeda</b>, and it is coming closer, by about 110 km every second! What's your guess: would all the stars crash?</p>
+<p><b>No! They would fly right past each other.</b> Galaxies are mostly empty space. If the Sun was a ping-pong ball in Paris, the next star would be a pea about as far away as Rome!</p>
+<div class="big">2 galaxies become 1</div>
+<p>First they would fly through each other, like two swarms of bees. Gravity would pull out long tails of stars. Then they would swing back and mix, until they are one big, round galaxy. In our picture, a computer worked out where the stars go.</p>
+<p><b>What would happen to us?</b> The Sun would probably move to a new place in the new galaxy, and the planets would go with it. NASA says that Earth and the solar system would not be destroyed.</p>
+<p><b>What else would happen?</b> Clouds of gas would crash, and new stars could light up. In the middle, the two giant <a href="black-holes.html">black holes</a> would circle each other and join, too.</p>
+<p><b>Will it really happen?</b> Nobody knows! Scientists tested it many times on computers in 2025. The chance is about 50-50 in the next 10 billion years, like flipping a coin.</p>
+<p class="wow">Don't worry: Andromeda is so far away that its light needs 2.5 million years to get here. And our galaxy has done this before! About 10 billion years ago the young Milky Way swallowed a smaller galaxy. Some of the stars in our sky came from there.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.esa.int/Science_Exploration/Space_Science/Hubble_and_Gaia_revisit_fate_of_our_galaxy">ESA, a 50-50 chance for the galaxies</a> · <a href="https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision">NASA, what happens to the Sun and Earth</a> · <a href="https://en.wikipedia.org/wiki/Milkdromeda">Wikipedia, the ping-pong ball and the pea</a> · <a href="https://www.esa.int/Science_Exploration/Space_Science/Gaia/Galactic_ghosts_Gaia_uncovers_major_event_in_the_formation_of_the_Milky_Way">ESA, the galaxy that the Milky Way swallowed</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Two galaxies: the other one grows in our night sky (until GXCRASH), they fly through each other and join (until GXGAP), why the stars don't hit each other (until GXNEW), and the new galaxy
+const GXCRASH=.24,GXGAP=.6,GXNEW=.81,GXN=230,GXSTEPS=720,GXEVERY=6;
+// Both centers pull on every star, and rubbing slows the centers down until they join. Each frame holds x, y of both centers and then of all the stars
+const GXRUN=(()=>{
+  const M=[1,1.3],soft=[190,240],c=[[-172,-46,.62,.05],[172,46,-.48,-.04]],frames=[],GM=340,near=(p,j)=>{const dx=c[j][0]-p[0],dy=c[j][1]-p[1],q=dx*dx+dy*dy+soft[j];return[GM*M[j]*dx/q**1.5,GM*M[j]*dy/q**1.5]};
+  const stars=[0,1].flatMap(j=>Array.from({length:GXN},(_,i)=>{const R=(j?74:62)*Math.sqrt((i+3)/(GXN+3)),a=(i%2)*Math.PI-R*.062+(rnd(i+81100+j*500)-.5)*1.1,v=Math.sqrt(GM*M[j]*R*R/(R*R+soft[j])**1.5),s=j?-1:1;return[c[j][0]+R*Math.cos(a),c[j][1]+R*Math.sin(a),c[j][2]-s*v*Math.sin(a),c[j][3]+s*v*Math.cos(a)]}));
+  for(let n=0;n<=GXSTEPS;n++){
+    if(n%GXEVERY===0)frames.push([...c,...stars].map(p=>[p[0],p[1]]));
+    const dt=.55,A=near(c[0],1),B=near(c[1],0),gap=Math.hypot(c[0][0]-c[1][0],c[0][1]-c[1][1]),rub=.028*Math.exp(-gap*gap/7000),vx=c[0][2]-c[1][2],vy=c[0][3]-c[1][3];
+    for(const p of stars){const a=near(p,0),b=near(p,1);p[2]+=(a[0]+b[0])*dt;p[3]+=(a[1]+b[1])*dt;p[0]+=p[2]*dt;p[1]+=p[3]*dt}
+    [[c[0],A,-1/M[0]],[c[1],B,1/M[1]]].forEach(([p,a,s])=>{p[2]+=(a[0]+s*rub*vx)*dt;p[3]+=(a[1]+s*rub*vy)*dt;p[0]+=p[2]*dt;p[1]+=p[3]*dt});
+  }
+  return frames;
+})();
+const GXBABIES=Array.from({length:26},(_,i)=>({n:2+Math.floor(rnd(i+82100)*GXN*2),p:rnd(i+82300)*6.283}));
+const GXOLD=Array.from({length:440},(_,i)=>{const o=rnd(i+82500)**1.7*160,a=rnd(i+82700)*6.283;return{x:o*Math.cos(a)*1.25,y:o*Math.sin(a)*.82,r:.9+1.5*rnd(i+82900),c:['#ffd9a8','#ffc49a','#ffeee2','#ffe9c4'][i%4]}});
+const GXPASS=Array.from({length:24},(_,i)=>({y:24+250*((i*.618)%1),p:rnd(i+83100),v:.05+.03*rnd(i+83300),side:i%2,r:2.4+2*rnd(i+83500)}));
+const gxDisk=Array.from({length:380},(_,i)=>{const R=108*((i+4)/384)**.75,a=(i%2)*Math.PI-R*.058+(rnd(i+83700)-.5)*1.5;return`<circle cx="${(R*Math.cos(a)).toFixed(1)}" cy="${(R*Math.sin(a)*.34).toFixed(1)}" r="${(.7+1.1*rnd(i+83900)).toFixed(1)}" fill="${['#cfe0ff','#ffeee2','#b9a8e0'][i%3]}"/>`}).join('');
+$('gx').innerHTML=sky(15501)+`<defs><clipPath id="gxk"><rect width="600" height="360"/></clipPath>${glow('gxa',[0,'#fff0d8',.95],[.4,'#ffc49a',.4],[1,'#ffc49a',0])}${glow('gxc',[0,'#e8f0ff',.95],[.4,'#8fa8ff',.4],[1,'#8fa8ff',0])}</defs><g id="gxg"></g>`;
+const gxSky=(t,sec)=>{
+  const u=ease(clamp((t-.05)/.15)),s=mix(.13,1.75,u*u),x=mix(420,372,u),y=mix(84,120,u);
+  return`<g clip-path="url(#gxk)"><rect width="600" height="360" fill="#0f0a20" opacity=".8"/><path d="M-20 300L170-20H250L90 300Z" fill="#b9a8e0" opacity=".2"/><path d="M10 300L196-20H228L64 300Z" fill="#e6dcff" opacity=".2"/><g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(-24) scale(${s.toFixed(3)})"><ellipse rx="112" ry="40" fill="url(#gxc)" opacity=".7"/>${gxDisk}<ellipse rx="26" ry="17" fill="url(#gxa)"/></g>
+  <path d="M0 300Q150 262 320 292T600 280V360H0Z" fill="#33304f"/><path d="M0 326Q170 300 340 320T600 312V360H0Z" fill="#26233f"/>${kid(150,306,1.05,'#ff7a59')}${kid(190,308,.85,'#6fd0c8')}</g>${u<.04?`<text x="420" y="130" text-anchor="middle">Andromeda</text>`:''}<text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">${u<.04?'Tonight: a tiny, faint smudge':u<1?'Billions of years go by…':'A giant in the sky!'}</text>`;
+};
+const gxCrash=(t,sec)=>{
+  const f=clamp((t-GXCRASH-.03)/(GXGAP-GXCRASH-.05)),n=Math.min(GXRUN.length-1.001,f*(GXRUN.length-1)),i=Math.floor(n),k=n-i,A=GXRUN[i],B=GXRUN[i+1],at=j=>[300+mix(A[j][0],B[j][0],k),162+mix(A[j][1],B[j][1],k)],[ax,ay]=at(0),[bx,by]=at(1),born=clamp((f-.3)/.12)*(1-clamp((f-.85)/.15)*.6);
+  const path=n=>{let d='';for(let j=2+n*GXN;j<2+(n+1)*GXN;j++){const[x,y]=at(j);if(x>-10&&x<610&&y>-60&&y<420)d+=`M${x.toFixed(1)} ${y.toFixed(1)}h.01`}return d};
+  return`<g clip-path="url(#gxk)"><circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="60" fill="url(#gxc)" opacity=".6"/><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="50" fill="url(#gxa)" opacity=".6"/><path d="${path(0)}" stroke="#ffd9a8" stroke-width="3.4" stroke-linecap="round"/><path d="${path(1)}" stroke="#a9c0ff" stroke-width="3.4" stroke-linecap="round"/>
+  ${born>0?GXBABIES.map(b=>{const[x,y]=at(b.n);return glint(x,y,6+3*Math.sin(sec*3+b.p),born*(.6+.4*Math.sin(sec*3+b.p)),'#dff6ff')}).join(''):''}<circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="6" fill="#fff6dc"/><circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="7" fill="#eef4ff"/>${f<.12?`<text x="${ax.toFixed(1)}" y="${(ay+92).toFixed(1)}" text-anchor="middle">Milky Way</text><text x="${bx.toFixed(1)}" y="${(by-82).toFixed(1)}" text-anchor="middle">Andromeda</text>`:''}</g>
+  <text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">${f<.27?'Closer and closer…':f<.46?'Whoosh! Right through':f<.8?'They swing back and mix':'Now they are one galaxy'}</text>`;
+};
+const gxGap=(t,sec)=>{
+  const k=ease(clamp((t-GXGAP-.04)/.05)),ball=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="20" fill="${c}"/><path d="M${x-12} ${y-8}q5-7 13-7" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".8"/>`;
+  return`<g clip-path="url(#gxk)">${GXPASS.map(p=>{const f=(p.p+sec*p.v)%1,x=p.side?640-680*f:-40+680*f;return`<path d="M${x.toFixed(1)} ${p.y.toFixed(1)}h${p.side?34:-34}" stroke="${p.side?'#a9c0ff':'#ffd9a8'}" stroke-width="2" opacity=".3" stroke-linecap="round"/><circle cx="${x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}" fill="${p.side?'#a9c0ff':'#ffd9a8'}"/>`}).join('')}
+  <g opacity="${k.toFixed(2)}"><rect x="40" y="86" width="520" height="150" rx="24" fill="#1b0b18" opacity=".94"/><path d="M126 146H474" stroke="#6fd0c8" stroke-width="3.5" stroke-dasharray="3 9" stroke-linecap="round"/>${ball(92,146,'#ffd98a')}<circle cx="508" cy="146" r="5" fill="#ff9a6a"/><text x="300" y="130" text-anchor="middle" style="fill:#6fd0c8">1,100 km</text><text x="60" y="212">The Sun in Paris</text><text x="540" y="212" text-anchor="end">Next star in Rome</text></g></g><text x="24" y="342">The stars fly past each other</text>`;
+};
+const gxNew=(t,sec)=>{
+  const k=ease(clamp((t-GXNEW-.05)/.05)),a=sec*.05,sx=300+136,sy=162+62;
+  return`<g clip-path="url(#gxk)"><ellipse cx="300" cy="162" rx="210" ry="140" fill="url(#gxa)" opacity=".8"/><g transform="translate(300 162)">${GXOLD.map(p=>`<circle cx="${(p.x*Math.cos(a)-p.y*Math.sin(a)*1.5).toFixed(1)}" cy="${(p.x*Math.sin(a)/1.5+p.y*Math.cos(a)).toFixed(1)}" r="${p.r.toFixed(1)}" fill="${p.c}"/>`).join('')}</g><circle cx="300" cy="162" r="12" fill="#fff6dc"/>
+  <g opacity="${k.toFixed(2)}">${glint(sx,sy,15+2*Math.sin(sec*3),1,'#ffd98a')}<circle cx="${sx}" cy="${sy}" r="5" fill="#fff"/><circle cx="${sx}" cy="${sy}" r="24" fill="none" stroke="#6fd0c8" stroke-width="3" stroke-dasharray="4 5"/><text x="${sx}" y="${sy+54}" text-anchor="middle" stroke="#110610" stroke-width="6" paint-order="stroke">Our Sun, maybe here</text></g></g><text x="24" y="342">Hello, new giant galaxy!</text>`;
+};
+const drawGX=(t=$('gxr').value/100,sec=0)=>{
+  $('gxg').innerHTML=inTurn(t,[0,()=>gxSky(t,sec)],[GXCRASH,()=>gxCrash(t,sec)],[GXGAP,()=>gxGap(t,sec)],[GXNEW,()=>gxNew(t,sec)]);
+  tell('gxo',t<.06?'The Milky Way is our galaxy. Its big neighbor Andromeda is only a small smudge in our sky.':t<GXCRASH?'If Andromeda comes to us, it will slowly grow until it fills the sky.':t<GXCRASH+.12?'The two galaxies pull on each other. A computer worked out where the stars go.':t<.5?'They fly right through each other! Long tails of stars fly out, and new stars light up.':t<GXGAP?'The centers join, and the two galaxies become one.'
+    :t<GXNEW?'The stars are so far apart that they almost never hit each other.':'The Sun would get a new place in the big new galaxy, and its planets would stay with it.');
+};
+player('gx',[[0,0],[3,.05],[9,.2],[11,GXCRASH],[12.5,GXCRASH+.03],[25,GXGAP-.02],[27,GXGAP],[29,GXGAP+.05],[33.5,GXNEW],[35.5,GXNEW+.05],[40,1],[41,1]],drawGX);
+}
+</script>
+</body>
+</html>

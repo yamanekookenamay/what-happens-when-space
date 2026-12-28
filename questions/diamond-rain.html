@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when it rains diamonds on Earth? · What Happens When… Space</title>
+<meta name="description" content="Where does it rain diamonds? Probably deep inside Uranus and Neptune! Nobody has seen it there, but experiments show that it can work.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../earth.html">Earth</a></nav>
+<main>
+<section class="band q" id="diamond-rain"><div class="in">
+<div class="pic"><svg id="dr" viewBox="0 0 600 360" role="img" aria-label="We dive into Neptune. Deep down, methane is squeezed, its carbon comes free and turns into diamonds that sink like rain. In a laboratory, a laser hits a piece of plastic and makes extremely tiny diamonds. Then diamonds rain on a town on Earth, while two children watch from a strong stone shelter. At the end a volcano carries diamonds up from deep inside Earth."></svg>
+<div class="ctl"><div class="row"><label for="drr">Drag to make it rain</label><button id="drb" type="button">Play</button></div><input id="drr" type="range" min="0" max="100" step="0.1" value="0"><output for="drr" id="dro"></output></div></div>
+<div><h1>What happens when it rains diamonds on Earth?</h1>
+<p><b>Where does it rain diamonds?</b> Probably deep inside Uranus and Neptune! Nobody has seen it there, but experiments show that it can work. These planets have lots of methane, and there is carbon in it. Diamonds are made of carbon, too!</p>
+<div class="big">8,000 km down</div>
+<p>About that deep, it is very hot and everything is squeezed super hard. The carbon comes free, turns into diamonds, and they slowly sink. Some may grow bigger than a football! On Saturn and Jupiter, lightning might start diamond rain as well, but scientists don't agree about that.</p>
+<p><b>Could we make this rain on Earth?</b> Not from our clouds. Our air has very little carbon in it, and it squeezes far too softly. But scientists did it in a laboratory! They shot a strong laser at plastic, and for a moment tiny diamonds formed. They were thousands of times thinner than a hair.</p>
+<p><b>What if it rained anyway?</b> Better stay inside! By our calculation, a diamond as big as a pea would fall at about 80 km/h, twice as fast as a hailstone of the same size. And our guess: soon diamonds would be as cheap as gravel.</p>
+<p class="wow">Earth makes real diamonds, but underground! Most formed more than 150 km deep. Long ago, special volcanoes carried them up. And 36 million years ago an asteroid hit Siberia so hard that it turned graphite, the stuff in your pencil, into diamonds in a flash.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www6.slac.stanford.edu/news/2017-08-21-scientists-create-diamond-rain-forms-interior-icy-giant-planets">SLAC, diamond rain in the laboratory</a> · <a href="https://eos.org/articles/diamonds-really-do-rain-on-neptune-experiments-conclude">Eos, diamond rain on Neptune</a> · <a href="https://www.nationalgeographic.com/science/article/131009-diamonds-saturn-jupiter-planet-science-space">National Geographic, diamonds on Saturn and Jupiter</a> · <a href="https://science.nasa.gov/earth/earth-observatory/russias-crater-of-diamonds-148403/">NASA, the crater full of diamonds</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+const jewel=(x,y,s,turn=0,light='#dffaff')=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(0)}) scale(${s.toFixed(3)})"><path d="M-10-3L-6-9H6L10-3L0 10Z" fill="#8fdcec"/><path d="M-10-3L-6-9L-3-3ZM3-3L6-9L10-3ZM-3-3H3L0 10Z" fill="${light}"/><path d="M-6-9H6L3-3H-3Z" fill="#bff0f8"/></g>`;
+// Diamond rain: a dive into Neptune (until DRLAB), the laser experiment (until DRTOWN), a make-believe rain on Earth (until DRDEEP), and how real diamonds came up
+const DRLAB=.36,DRTOWN=.54,DRDEEP=.8;
+const DRGAS=Array.from({length:22},(_,i)=>({x:30+540*((i*.618)%1),y:330*rnd(i+36300),p:rnd(i+36500)*6.283,v:.6+.8*rnd(i+36700)}));
+const DRGEMS=Array.from({length:44},(_,i)=>({x:600*((i*.618+.1)%1),p:rnd(i+36900),v:.12+.1*rnd(i+37100),s:.7+1.1*rnd(i+37300),w:rnd(i+37500)*2-1}));
+const DRHEAP=Array.from({length:120},(_,i)=>({x:600*rnd(i+37700),y:rnd(i+37900),s:.5+.5*rnd(i+38100),w:360*rnd(i+38300)}));
+$('dr').innerHTML=sky(8401)+`<defs><clipPath id="drk"><rect width="600" height="360"/></clipPath><clipPath id="drn"><circle cx="300" cy="164" r="124"/></clipPath>${glow('drf',[0,'#fff'],[.3,'#bff0f8',.8],[1,'#6fd0c8',0])}<linearGradient id="drm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a5c"/><stop offset="1" stop-color="#d8452f"/></linearGradient></defs><g id="drg"></g>`;
+const drDive=(t,sec)=>{
+  const u=clamp((t-.06)/(DRLAB-.09)),far=1-ease(clamp((t-.04)/.05)),deep=ease(clamp(u*1.05)),free=clamp((deep-.45)/.3),gems=clamp((deep-.6)/.3);
+  const bg=deep<.5?tint([86,142,226],[36,60,140],deep*2):tint([36,60,140],[126,54,66],deep*2-1);
+  const clouds=deep<.4?`<g fill="#dfeaff" opacity="${(.8*(1-deep/.4)).toFixed(2)}">${[[90,80],[250,150],[440,70],[540,210],[160,270],[380,300]].map(([x,y])=>`<ellipse cx="${(x+12*Math.sin(sec*.5+y)).toFixed(1)}" cy="${(y-deep*700).toFixed(1)}" rx="86" ry="13"/>`).join('')}</g>`:'';
+  const gas=DRGAS.map((p,i)=>{const x=p.x+8*Math.sin(sec*p.v+p.p),y=p.y+6*Math.cos(sec*p.v+p.p),o=clamp(deep*5-.4)*(1-gems*.75),q=9+free*42;return o>0?`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(sec*20*p.v+p.p*57).toFixed(0)})" opacity="${o.toFixed(2)}"><g fill="#ffeee2" opacity="${(1-free*.75).toFixed(2)}">${[0,90,180,270].map(a=>`<circle cx="${(q*Math.cos(a*DEG)).toFixed(1)}" cy="${(q*Math.sin(a*DEG)).toFixed(1)}" r="4.2"/>`).join('')}</g><circle r="7" fill="#2a1420" stroke="#8d7a8c" stroke-width="1.5"/></g>`:''}).join('');
+  const rain=gems>0?DRGEMS.map(p=>{const f=(p.p+sec*p.v)%1;return jewel(p.x+6*Math.sin(f*6+p.p*9),f*400-20,p.s*gems*(.6+.7*f),30*Math.sin(sec*.8+p.w*5))}).join(''):'';
+  return`${far<1?`<g clip-path="url(#drk)" opacity="${(1-far).toFixed(2)}"><rect width="600" height="360" fill="${bg}"/>${clouds}${gas}${rain}</g>`:''}${far>0?`<g opacity="${far.toFixed(2)}" transform="translate(300 164) scale(${(1+(1-far)*2).toFixed(2)}) translate(-300 -164)"><g clip-path="url(#drn)"><rect x="170" y="30" width="260" height="270" fill="#4a7be0"/><path d="M170 100q130 34 260 0v24q-130 34-260 0ZM170 200q130 34 260 0v18q-130 34-260 0Z" fill="#6f9cf0"/><ellipse cx="${(270+20*Math.sin(sec*.3)).toFixed(1)}" cy="180" rx="34" ry="12" fill="#2f58b8"/><path d="M322 84q30 8 60-2" stroke="#eaf2ff" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M300 40A124 124 0 0 1 300 288A60 124 0 0 0 300 40Z" fill="#110610" opacity=".35"/></g></g>`:''}
+  <text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">${far>.5?'Neptune':`${(Math.round(deep*80)*100).toLocaleString('en-US')} km down`}</text>`;
+};
+const drLab=(t,sec)=>{
+  const u=clamp((t-DRLAB-.03)/(DRTOWN-DRLAB-.05)),shot=clamp((u-.2)/.08)*(1-clamp((u-.42)/.06)),flash=clamp((u-.27)/.05)*(1-clamp((u-.42)/.12)),lens=ease(clamp((u-.55)/.15));
+  return`<path d="M40 268H560" stroke="#7d6a8c" stroke-width="8" stroke-linecap="round"/><path d="M70 268v40M530 268v40" stroke="#7d6a8c" stroke-width="8" stroke-linecap="round"/>
+  <g><rect x="52" y="138" width="134" height="52" rx="12" fill="#e0bfc0"/><rect x="186" y="151" width="24" height="26" rx="4" fill="#ff7a59"/><path d="M96 190v74M146 190v74" stroke="#a896a8" stroke-width="10"/><circle cx="78" cy="164" r="8" fill="${shot>0?'#ffd98a':'#6fd0c8'}"/><path d="M100 156h64M100 172h44" stroke="#a896a8" stroke-width="5" stroke-linecap="round"/></g>
+  ${shot>0?`<path d="M210 164H318" stroke="#6fffe0" stroke-width="${(12+4*Math.sin(sec*40)).toFixed(1)}" stroke-linecap="round" opacity="${(shot*.45).toFixed(2)}"/><path d="M210 164H318" stroke="#fff" stroke-width="5" opacity="${shot.toFixed(2)}"/>`:''}
+  <path d="M330 264v-58" stroke="#a896a8" stroke-width="9"/><rect x="320" y="122" width="20" height="84" rx="4" fill="#ffd98a"/>${flash>0?`<circle cx="328" cy="164" r="${(44+50*flash).toFixed(1)}" fill="url(#drf)" opacity="${flash.toFixed(2)}"/>`:''}
+  ${lens?`<g opacity="${lens.toFixed(2)}"><path d="M338 158L404 104M338 170L412 226" stroke="#ffeee2" stroke-width="2" opacity=".6"/><circle cx="466" cy="150" r="84" fill="#2a1420" stroke="#ffeee2" stroke-width="5"/>${[[430,116],[482,104],[512,146],[456,154],[420,172],[492,190],[450,204]].map(([x,y],i)=>jewel(x,y,1.05+.2*(i%3),20*Math.sin(sec+i*2))+glint(x+7,y-8,7*(1+.4*Math.sin(sec*3+i)),.9)).join('')}</g>`:''}
+  <text x="24" y="342">${u<.2?'Laser, ready…':u<.5?'Zap! The laser hits plastic':'Real diamonds, but super tiny'}</text>`;
+};
+const drTown=(t,sec)=>{
+  const u=clamp((t-DRTOWN-.02)/(DRDEEP-DRTOWN-.04)),rain=clamp(u*6)*(1-clamp((u-.9)*10)),heap=34*ease(u);
+  const drops=DRGEMS.concat(DRGEMS.map(p=>({...p,x:(p.x+37)%600,p:(p.p+.5)%1}))).map(p=>{const f=(p.p+sec*p.v*5)%1,x=p.x-f*20,roof=x>176&&x<424?142:330-heap*.6,y=f*350-20;return y<roof?jewel(x,y,p.s*.75,p.w*180):''}).join('');
+  return`<g clip-path="url(#drk)"><rect width="600" height="360" fill="#7fa9c4"/><g fill="#5d7690"><ellipse cx="120" cy="8" rx="150" ry="34"/><ellipse cx="330" cy="0" rx="170" ry="38"/><ellipse cx="530" cy="10" rx="130" ry="32"/></g><path d="M0 306Q150 286 300 300T600 296V360H0Z" fill="#69b36b"/>
+  <path d="M58 306v-40h10v40Z" fill="#7a4d3c"/><circle cx="63" cy="246" r="30" fill="#4a8c5c"/><path d="M520 306v-46h10v46Z" fill="#7a4d3c"/><circle cx="525" cy="240" r="34" fill="#4a8c5c"/>
+  <path d="M206 312V172h188v140Z" fill="#8d8590"/><path d="M226 312V192h148v120Z" fill="#3a2c40"/><circle cx="300" cy="216" r="46" fill="#ffd98a" opacity=".2"/><circle cx="300" cy="206" r="7" fill="#ffd98a"/><path d="M176 178H424V152q-124-46-248 0Z" fill="#b3a8b6"/>
+  ${kid(272,308,1.15,'#ff7a59')}${kid(328,308,.98,'#6fd0c8')}<path d="M226 288h148" stroke="#b3a8b6" stroke-width="7"/>
+  <g opacity="${rain.toFixed(2)}">${drops}</g>${DRHEAP.map((p,i)=>{const side=p.x<206||p.x>394,y=side?mix(350,324-heap,p.y*ease(u)):0;return side&&p.y<u*1.2?jewel(p.x,y,p.s*1.15,p.w):''}).join('')}
+  ${u>.1?[[120,316],[470,322],[560,310],[30,322],[250,146],[350,146]].map(([x,y],i)=>glint(x,y-(i<4?heap*.6:0),11*(1+.5*Math.sin(sec*3+i*1.7)),.95*clamp(u*5-.5))).join(''):''}</g>
+  <text x="300" y="${32}" text-anchor="middle" stroke="#110610" stroke-width="6" paint-order="stroke">${u<.55?'Just pretend!':'Clack, clack, clack!'}</text>`;
+};
+const drVolcano=(t,sec)=>{
+  const u=clamp((t-DRDEEP-.03)/.13),x=300,top=112;
+  return`<g clip-path="url(#drk)"><rect width="600" height="120" fill="#7fc0d8"/><path d="M0 116H600V360H0Z" fill="#8a5a48"/><path d="M0 116H600v22Q450 128 300 140T0 134Z" fill="#69b36b"/><path d="M0 196Q150 186 300 198T600 192V360H0Z" fill="#6d4038"/><path d="M0 276Q150 264 300 278T600 270V360H0Z" fill="#4e2a30"/>
+  <path d="M212 128L278 62H322L388 128Z" fill="#7a5a60"/><path d="M288 62H312L316 280Q352 300 346 330T300 360T254 330T284 280Z" fill="url(#drm)" opacity="${mix(.35,1,clamp(u*3)).toFixed(2)}"/>
+  ${[[230,318],[262,302],[372,312],[350,296],[214,338],[392,336],[180,322],[430,324]].map(([a,b],i)=>jewel(a,b,1,i*40)+glint(a+6,b-7,7*(1+.4*Math.sin(sec*3+i)),.9)).join('')}
+  ${u>0?Array.from({length:16},(_,i)=>{const f=(sec*.32+i/16)%1,ok=f<u*3;if(!ok)return'';if(f<.62){const y=mix(336,62,f/.62);return jewel(x+(i%2?6:-6)*Math.sin(f*20+i),y,.85,sec*60+i*50)}const g=(f-.62)/.38,s=(i%2?1:-1)*(30+(i*37%90));return jewel(x+s*g,62-150*g+216*g*g,.85,sec*160+i*50)}).join(''):''}</g>
+  <text x="24" y="38" stroke="#110610" stroke-width="6" paint-order="stroke">A volcano from long ago</text><text x="24" y="342">150 km deep</text>`;
+};
+const drawDR=(t=$('drr').value/100,sec=0)=>{
+  $('drg').innerHTML=inTurn(t,[0,()=>drDive(t,sec)],[DRLAB,()=>drLab(t,sec)],[DRTOWN,()=>drTown(t,sec)],[DRDEEP,()=>drVolcano(t,sec)]);
+  tell('dro',t<.06?'This is Neptune. Let\'s dive in!':t<.17?'Under the clouds there is lots of methane. The dark ball in the middle of each piece is carbon.':t<.25?'Deeper down, everything is squeezed super hard, and the carbon comes free.':t<DRLAB?'The carbon turns into diamonds, and they sink like rain! Nobody has seen it, but scientists think it is likely.':t<DRTOWN?'In a laboratory, scientists shot a strong laser at plastic. For a moment, extremely tiny diamonds formed!'
+    :t<.68?'What if it rained diamonds here? Our clouds can\'t do that, so we just pretend. Better stay inside!':t<DRDEEP?'Diamonds fall about twice as fast as hail. And soon they would be as cheap as gravel!':'Earth\'s real diamonds were made deep underground, and special volcanoes carried them up long ago.');
+};
+player('dr',[[0,0],[2.5,.05],[6,.17],[9,.25],[14,DRLAB],[20.5,DRTOWN],[29,DRDEEP],[31,DRDEEP+.05],[36,1],[37.5,1]],drawDR);
+}
+</script>
+</body>
+</html>

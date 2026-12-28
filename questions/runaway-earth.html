@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Earth leaves the Solar System? · What Happens When… Space</title>
+<meta name="description" content="Earth races around the Sun at about 30 km every second. If the Sun suddenly let go, Earth would fly straight ahead.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../earth.html">Earth</a></nav>
+<main>
+<section class="band q" id="runaway-earth"><div class="in">
+<div class="pic"><svg id="lo" viewBox="0 0 600 360" role="img" aria-label="Earth leaves its path and flies straight past Jupiter and Neptune. Seen from the shore, the Sun shrinks to a dot, and the sea freezes from the top down. Deep water near hot vents stays liquid, and two people sit in a warm room underground. Then the air itself falls as blue snow, higher than a house. At the end a white, frozen Earth drifts among the stars with other planets."></svg>
+<div class="ctl"><div class="row"><label for="lor">Drag to let Earth go</label><button id="lob" type="button">Play</button></div><input id="lor" type="range" min="0" max="100" step="0.1" value="0"><output for="lor" id="loo"></output></div></div>
+<div><h1>What happens when Earth leaves the Solar System?</h1>
+<p>Earth races around the Sun at about 30 km every second. If the Sun suddenly let go, Earth would fly straight ahead. By our calculation, it would pass Jupiter's path after about 10 months and Neptune's path after about 5 years.</p>
+<p>When <a href="dark-earth.html">Earth goes dark</a>, the light goes out all at once. Here the Sun fades slowly. It looks smaller and smaller, until it is just one more star in a black sky.</p>
+<p><b>What will happen to the oceans?</b> They freeze from the top down. The ice floats and works like a blanket, so the deep water could stay liquid for hundreds of thousands of years. Near hot vents on the sea floor, some water could last even longer.</p>
+<p><b>What will happen to the atmosphere?</b> First the clouds fall as snow. Much later, below about −200 °C, the air itself turns to liquid and then freezes!</p>
+<div class="big">10 meters of frozen air</div>
+<p>That's how thick the layer would be, by our calculation. It would be higher than a house! At last Earth would be about −240 °C cold. It wouldn't get any colder, because a little heat still comes from inside.</p>
+<p><b>Could anything live there?</b> Maybe! Tiny living things near the hot vents don't need sunlight. And people? Our idea: warm towns deep underground, heated by Earth itself.</p>
+<p class="wow">Planets without a star are real! They are called <b>rogue planets</b>, and scientists think there are trillions of them in our galaxy. Don't worry about Earth: the Sun holds it tight. In the next 5 billion years, the chance that a passing star brings Earth into trouble is only about 1 in 500.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://arxiv.org/abs/1102.1108">Abbot and Switzer, a sea on a planet without a star</a> · <a href="https://www.livescience.com/planet-earth/what-would-happen-to-earth-if-the-sun-suddenly-vanished">Live Science, if the Sun vanished</a> · <a href="https://openstax.org/books/astronomy/pages/8-3-earths-atmosphere">OpenStax, how much air Earth has</a> · <a href="https://www.nasa.gov/missions/roman-space-telescope/new-study-reveals-nasas-roman-could-find-400-earth-mass-rogue-planets">NASA, trillions of rogue planets</a> · <a href="https://www.snexplores.org/article/passing-star-fling-earth-orbit-into-sun">Science News Explores, passing stars and Earth</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Earth leaves the Solar System: the flight (until LOSEA), the sea freezes (until LOAIR), the air freezes (until LOFREE), then a planet without a star
+const LOSEA=.27,LOAIR=.56,LOFREE=.8,LOTOP=150; // LOTOP: how high the sea stands in the picture
+const LOFLAKES=Array.from({length:70},(_,i)=>({x:rnd(i+30100)*600,p:rnd(i+30300),v:.12+.12*rnd(i+30500),r:1.4+2.6*rnd(i+30700)}));
+const LOROCKS=[[92,64,15,'#7d6a8c',.5],[196,284,9,'#a87a68',.8],[498,96,12,'#5f8f9c',.65],[540,262,20,'#8c5a66',.4]]; // other planets without a star: x, y, size, color, speed
+$('lo').innerHTML=sky(7201)+`<defs><clipPath id="lok"><rect width="600" height="360"/></clipPath><clipPath id="loq"><circle r="100"/></clipPath>${glow('loh',[0,'#ffe9c4',.95],[.35,'#ffc98a',.4],[1,'#ffc98a',0])}${glow('lov',[0,'#ffe08a',.9],[.4,'#ff7a59',.5],[1,'#ff7a59',0])}</defs><g id="log"></g>`;
+const loFlight=(t,sec)=>{
+  // Earth goes round, then straight on. The paths of the big planets are pulled closer together than they are
+  const free=.07,u=clamp((t-free)/(LOSEA-free-.02)),sx=150,sy=190,r=58,turn=t<free?-Math.PI/2-(free-t)*70:-Math.PI/2,far=u*400,X=sx+r*Math.cos(turn)+far,Y=sy+r*Math.sin(turn)-far*.06;
+  const path=(d,c)=>`<circle cx="${sx}" cy="${sy}" r="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="3 7" opacity=".6"/>`,dist=Math.hypot(X-sx,Y-sy);
+  return`<g clip-path="url(#lok)">${path(r,'#6fd0c8')}${path(190,'#d9a27c')}${path(330,'#7fa6ff')}<circle cx="${sx}" cy="${sy}" r="46" fill="url(#loh)"/><circle cx="${sx}" cy="${sy}" r="19" fill="#ffd98a"/>
+  <circle cx="${sx+190*Math.cos(.75)}" cy="${sy+190*Math.sin(.75)}" r="16" fill="#d9a27c"/><circle cx="${sx+330*Math.cos(.34)}" cy="${sy+330*Math.sin(.34)}" r="12" fill="#5f86e0"/>
+  ${far?`<path d="M${sx} ${sy-r}L${(X-16).toFixed(1)} ${(Y+1).toFixed(1)}" stroke="#ffeee2" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 8" opacity=".8"/>`:''}
+  <circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="13" fill="#2f8fb0"/>${landOn({x:X,y:Y,r:13,spin:sec*1.5,nod:.3})}</g>
+  <text x="${sx+190*Math.cos(.75)+24}" y="${(sy+190*Math.sin(.75)+10).toFixed(1)}">Jupiter</text><text x="${(sx+330*Math.cos(.34)+20).toFixed(1)}" y="${(sy+330*Math.sin(.34)+8).toFixed(1)}">Neptune</text>
+  <text x="24" y="40">${t<free?'Earth today':dist<190?'Bye-bye, Sun!':dist<330?'After 10 months: past Jupiter':'After 5 years: past Neptune'}</text>`;
+};
+const loGround=(t,sec)=>{
+  const cold=clamp((t-LOSEA-.02)/(LOAIR-LOSEA-.05)),dark=ease(clamp(cold*1.5)),ice=ease(clamp(cold*1.15-.12)),air=ease(clamp((t-LOAIR-.05)/.16)),snowing=clamp((t-LOAIR)/.04)*(1-clamp((t-LOFREE+.05)/.03));
+  const G=LOTOP,deep=92*ice,layer=56*air,sun=mix(23,2.2,1-(1-clamp(cold*1.1))**2),sea=`M0 ${G+4}${Array.from({length:41},(_,i)=>`L${i*10} ${(G+4+4*(1-clamp(ice*6))*Math.sin(i*.6+sec*1.8)).toFixed(1)}`).join('')}V360H0Z`;
+  const vents=[70,212].map((x,i)=>`<circle cx="${x}" cy="318" r="${(42+3*Math.sin(sec*2+i)).toFixed(1)}" fill="url(#lov)" opacity="${mix(.45,1,ice).toFixed(2)}"/><path d="M${x-26} 332l17-34h18l17 34Z" fill="#3a2028"/><path d="M${x-7} 298h14" stroke="#ffe08a" stroke-width="4" stroke-linecap="round"/>${[0,1,2,3].map(k=>{const f=(sec*.3+k/4+i*.13)%1;return`<circle cx="${(x+7*Math.sin(f*7+k)).toFixed(1)}" cy="${(294-f*38).toFixed(1)}" r="${(2.5+f*4).toFixed(1)}" fill="#ffeee2" opacity="${(.5*(1-f)).toFixed(2)}"/>`}).join('')}`).join('');
+  const bugs=[[112,300],[138,286],[166,304],[246,300],[34,292]].map(([x,y],i)=>`<g transform="translate(${(x+5*Math.sin(sec*.9+i*2)).toFixed(1)} ${(y+4*Math.cos(sec*1.1+i)).toFixed(1)}) rotate(${(30*Math.sin(sec*.7+i)+i*50).toFixed(0)})"><rect x="-7" y="-3.5" width="14" height="7" rx="3.5" fill="${['#69b36b','#ffd98a','#ff9a6a'][i%3]}"/></g>`).join('');
+  return`<g clip-path="url(#lok)"><rect width="600" height="${G+10}" fill="${tint([111,184,214],[17,6,16],dark)}" opacity="${mix(1,.12,dark).toFixed(2)}"/><circle cx="130" cy="58" r="${(sun*2.5+4).toFixed(1)}" fill="url(#loh)"/><circle cx="130" cy="58" r="${sun.toFixed(1)}" fill="#fff0c4"/>
+  <path d="${sea}" fill="${tint([47,143,176],[24,78,110],dark)}"/>${vents}${bugs}
+  <path d="M0 336Q90 322 180 338T360 330L396 ${G+2}Q430 ${G-8} 470 ${G}H600V360H0Z" fill="${tint([122,77,60],[72,48,58],dark)}"/><path d="M388 ${G+18}L396 ${G+2}Q430 ${G-8} 470 ${G}H600V${G+12}H470Q430 ${G+4} 406 ${G+15}Z" fill="${tint([105,179,107],[226,238,242],clamp(cold*2))}"/>
+  ${ice>0?`<path d="M0 ${G+2}H${398}L${(398-deep*.19).toFixed(1)} ${(G+2+deep).toFixed(1)}Q200 ${(G+8+deep+5*Math.sin(1.4)).toFixed(1)} 0 ${(G+2+deep).toFixed(1)}Z" fill="#cfe8f0" opacity=".96"/><path d="M40 ${G+4}l12 ${(deep*.5).toFixed(1)}l-9 ${(deep*.3).toFixed(1)}M190 ${G+4}l-14 ${(deep*.45).toFixed(1)}l10 ${(deep*.35).toFixed(1)}M320 ${G+4}l8 ${(deep*.6).toFixed(1)}" fill="none" stroke="#8fbccb" stroke-width="2.5" opacity="${clamp(ice*2-.7).toFixed(2)}"/>`:''}
+  <g transform="translate(512 ${G})"><rect x="-22" y="-28" width="44" height="28" fill="${tint([255,238,226],[150,130,150],dark)}"/><path d="M-28-26L0-48 28-26Z" fill="${tint([255,122,89],[120,58,66],dark)}"/><rect x="-6" y="-17" width="12" height="17" fill="#8c3d3a"/><rect x="9" y="-22" width="9" height="9" fill="${dark>.5?'#4a3548':'#ffd98a'}"/></g>
+  ${layer>0?`<path d="M0 ${G+3}V${(G+3-layer).toFixed(1)}Q100 ${(G-layer-3).toFixed(1)} 200 ${(G+4-layer).toFixed(1)}T400 ${(G+1-layer).toFixed(1)}T600 ${(G+2-layer).toFixed(1)}V${G+1}H470Q430 ${G-7} 396 ${G+3}Z" fill="#a9c8ff" opacity=".82"/><path d="M0 ${(G+3-layer).toFixed(1)}Q100 ${(G-layer-3).toFixed(1)} 200 ${(G+4-layer).toFixed(1)}T400 ${(G+1-layer).toFixed(1)}T600 ${(G+2-layer).toFixed(1)}" fill="none" stroke="#eaf2ff" stroke-width="4"/>`:''}
+  ${snowing>0?`<g fill="#cfe0ff" opacity="${snowing.toFixed(2)}">${LOFLAKES.map(p=>{const f=(p.p+sec*p.v)%1;return`<circle cx="${(p.x+8*Math.sin(f*9+p.p*7)).toFixed(1)}" cy="${(f*(G-layer)).toFixed(1)}" r="${p.r.toFixed(1)}"/>`}).join('')}</g>`:''}
+  <g opacity="${clamp(cold*3-.6).toFixed(2)}"><rect x="432" y="226" width="146" height="82" rx="16" fill="#2a1420"/><circle cx="505" cy="250" r="34" fill="#ffd98a" opacity=".22"/><circle cx="505" cy="246" r="7" fill="#ffd98a"/><path d="M444 300h122" stroke="#a8705a" stroke-width="5"/>
+  ${[[474,'#ff7a59',1],[532,'#6fd0c8',.8]].map(([x,c,s])=>`<g transform="translate(${x} 298) scale(${s})"><circle cy="-32" r="8" fill="#ffd2b0"/><path d="M-9 0v-15q0-9 9-9t9 9v15Z" fill="${c}"/><path d="M-4-31q4 5 8 0" fill="none" stroke="#2a0a10" stroke-width="1.6" stroke-linecap="round"/></g>`).join('')}</g></g>
+  <text x="${t<LOAIR?576:300}" y="34" text-anchor="${t<LOAIR?'end':'middle'}" stroke="#110610" stroke-width="${t<LOAIR?0:7}" paint-order="stroke">${cold<.15?'The Sun looks smaller…':ice<.95?'The sea freezes':t<LOAIR?'Liquid water is left below':air<=0?'Now the air freezes!':air<1?'Blue snow made of air':'10 meters of frozen air'}</text>`;
+};
+const loFree=(t,sec)=>`<g clip-path="url(#lok)">${LOROCKS.map(([x,y,r,c,v])=>`<g transform="translate(${((x+sec*9*v)%680-40).toFixed(1)} ${y})"><circle r="${r}" fill="${c}"/><path d="M0-${r}A${r} ${r} 0 0 1 0 ${r}A${r*.5} ${r} 0 0 0 0-${r}Z" fill="#110610" opacity=".5"/></g>`).join('')}
+  <circle cx="60" cy="176" r="${(13+1.5*Math.sin(sec*3)).toFixed(1)}" fill="url(#loh)"/><circle cx="60" cy="176" r="2.6" fill="#fff0c4"/><text x="60" y="212" text-anchor="middle">Our Sun</text>
+  <g transform="translate(320 162)"><circle r="104" fill="#a9c8ff" opacity=".14"/><g clip-path="url(#loq)"><circle r="96" fill="#c4d8f2"/>${`<path d="${onGlobe(LANDS,{x:0,y:0,r:96,spin:sec*.2,nod:.25})}" fill="#eef4fb"/>`}<path d="M0-100A100 100 0 0 1 0 100A46 100 0 0 0 0-100Z" fill="#110610" opacity=".42"/></g></g></g>
+  <text x="24" y="342">A planet without a star</text>`;
+const drawLO=(t=$('lor').value/100,sec=0)=>{
+  $('log').innerHTML=inTurn(t,[0,()=>loFlight(t,sec)],[LOSEA,()=>loGround(t,sec)],[LOFREE,()=>loFree(t,sec)]);
+  tell('loo',t<.07?'Today the Sun\'s gravity holds Earth on its path.':t<LOSEA?'The Sun lets go, and Earth flies straight ahead at 30 km every second!':t<LOSEA+.08?'From the ground, the Sun gets smaller and weaker, and it gets colder.':t<.48?'The sea freezes from the top down. The ice floats and keeps the deep water warm, like a blanket.':t<LOAIR?'Near hot vents on the sea floor, water could stay liquid for a very long time. Tiny living things could stay there!'
+    :t<LOFREE?'When it gets extremely cold, even the air freezes. It would lie on the ground like blue snow, higher than a house! (The ice is not to scale.)':'Now Earth drifts among the stars. Trillions of planets without a star may do the same!');
+};
+player('lo',[[0,0],[3,.07],[10,LOSEA-.02],[12,LOSEA+.02],[20,.48],[23.5,LOAIR],[25,LOAIR+.05],[31,LOAIR+.21],[33,LOFREE],[38,1],[39,1]],drawLO);
+}
+</script>
+</body>
+</html>

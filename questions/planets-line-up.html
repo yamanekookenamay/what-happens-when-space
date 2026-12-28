@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when all the planets line up? · What Happens When… Space</title>
+<meta name="description" content="Every planet runs around the Sun at its own speed, like runners on a track. Let's stop them all in one straight line!">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../planets.html">Planets</a></nav>
+<main>
+<section class="band q" id="planets-line-up"><div class="in">
+<div class="pic"><svg id="lp" viewBox="0 0 600 360" role="img" aria-label="Eight planets travel around the Sun at different speeds and stop in one straight line. In a tug-of-war the Moon easily beats all the other planets together. Through a telescope, little Mars stands in front of Jupiter and hides nothing else, because the other planets are behind Jupiter. At the end seven planets squeeze side by side into the gap between Earth and the Moon."></svg>
+<div class="ctl"><div class="row"><label for="lpr">Drag to line up the planets</label><button id="lpb" type="button">Play</button></div><input id="lpr" type="range" min="0" max="100" step="0.1" value="0"><output for="lpr" id="lpo"></output></div></div>
+<div><h1>What happens when all the planets line up?</h1>
+<p>Every planet runs around the Sun at its own speed, like runners on a track. Let's stop them all in one straight line! What's your guess: would we feel anything on Earth?</p>
+<p><b>No, we wouldn't.</b> The planets are too far away. The Moon is small, but it is very close. By our calculation, it pulls on our seas about 16,000 times harder than all the other planets together!</p>
+<div class="big">Moon 1, planets 0</div>
+<p><b>What would the Sun do?</b> It would move a little! With all the planets pulling from one side, the balance point would be about 1.5 million km from the middle of the Sun. That's more than the Sun is wide. This is our calculation too.</p>
+<p><b>What would we see?</b> At night, five planets would be in the same spot. With a telescope you would see little Mars in front of Jupiter. Saturn, Uranus and Neptune would hide behind Jupiter! By day, Mercury and Venus would be two dark dots on the Sun. Never look at the Sun without special glasses!</p>
+<p><b>Does it ever really happen?</b> Not perfectly. The planets' paths are tilted a bit, so they miss the line. One astronomer worked out that all eight get <i>almost</i> into a line only once in 396 billion years. The Sun won't live that long!</p>
+<p class="wow">But a looser line-up was super useful! About every 175 years the four giant planets are in just the right places to fly past them all in one trip. In 1977 the spacecraft <b>Voyager 2</b> started that trip, and it visited all four. And here is a trick: when the Moon is at its farthest, all the other planets would fit side by side between Earth and the Moon!</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.livescience.com/space/planets/have-all-8-planets-ever-aligned">Live Science, have all 8 planets ever lined up?</a> · <a href="https://nssdc.gsfc.nasa.gov/planetary/alignment.html">NASA, what lined-up planets do to Earth</a> · <a href="https://www.syfy.com/syfy-wire/can-you-really-fit-all-planets-between-earth-and-moon">Bad Astronomy, all planets between Earth and the Moon</a> · <a href="https://science.nasa.gov/image-detail/grand-tour">NASA, the Grand Tour of the giant planets</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// All planets in one line: seen from above (until LPPULL), the tug-of-war with the Moon (until LPLOOK), what we would see (until LPFIT), and the planets between Earth and the Moon
+const LPPULL=.32,LPLOOK=.54,LPFIT=.78;
+const LPROUND=[[46,5,-8.6],[80,8,6.1],[114,8.5,-4.6],[147,6.5,3.1],[226,26,-.62],[326,20,.47],[416,13,-.36],[492,13,.3]]; // distance from the Sun, size, how far it still has to go
+const LPKM=560/405500; // the gap from Earth to the farthest Moon, to scale
+$('lp').innerHTML=sky(11001)+`<defs>${EDGES}<clipPath id="lpk"><rect width="600" height="360"/></clipPath><clipPath id="lpe"><circle cx="418" cy="150" r="112"/></clipPath></defs><g id="lpg"></g>`;
+const lpAbove=(t,sec)=>{
+  const u=ease(clamp((t-.03)/.21)),X=44,Y=172,F=.56,name=ease(clamp((t-.24)/.03));
+  return`<g clip-path="url(#lpk)">${LPROUND.map(([d])=>`<ellipse cx="${X}" cy="${Y}" rx="${d}" ry="${d*F}" fill="none" stroke="#6fd0c8" stroke-width="2" stroke-dasharray="3 7" opacity=".5"/>`).join('')}
+  <path d="M${X} ${Y}H592" stroke="#ffd98a" stroke-width="3" stroke-dasharray="9 7" opacity="${(name*.8).toFixed(2)}"/>
+  <circle cx="${X}" cy="${Y}" r="${(34+1.5*Math.sin(sec*2)).toFixed(1)}" fill="#ff7a59" opacity=".3"/><circle cx="${X}" cy="${Y}" r="25" fill="#ffd98a"/>
+  ${LPROUND.map(([d,r,a],n)=>planet(n,X+d*Math.cos(a*(1-u)),Y+d*F*Math.sin(a*(1-u)),r,sec)).join('')}
+  <g opacity="${name.toFixed(2)}" text-anchor="middle"><text x="158" y="${Y-26}" style="fill:#6fd0c8">Earth</text><text x="270" y="${Y+58}">Jupiter</text><text x="370" y="${Y-44}">Saturn</text><text x="460" y="${Y+46}">Uranus</text><text x="536" y="${Y-28}">Neptune</text></g></g>
+  <text x="24" y="342">${u<=0?'Everybody at their own speed':u<1?'Get in line…':'One straight line!'}</text>`;
+};
+const lpTug=(t,sec)=>{
+  const u=clamp((t-LPPULL-.04)/(LPLOOK-LPPULL-.08)),pull=60*ease(u),shake=(1-u)*3*Math.sin(sec*16),s=-pull+shake,Y=150;
+  return`<g clip-path="url(#lpk)"><path d="M0 214H600V360H0Z" fill="#3a1730"/><path d="M300 214V262" stroke="#ff7a59" stroke-width="5" stroke-dasharray="8 6"/>
+  <path d="M${(150+s).toFixed(1)} ${Y+18}H${(560+s).toFixed(1)}" stroke="#e8c79a" stroke-width="7" stroke-linecap="round"/><path d="M${(300+s).toFixed(1)} ${Y+20}v34l-15-9-15 9v-34Z" fill="#ff7a59"/>
+  <g transform="translate(${(116+s*.8).toFixed(1)} ${Y+10})"><circle r="48" fill="#d8d2dc"/><g fill="#b3aabb"><circle cx="-24" cy="-20" r="9"/><circle cx="-12" cy="26" r="11"/><circle cx="26" cy="22" r="7"/></g><g fill="#2a0a10"><circle cx="4" cy="-8" r="4.5"/><circle cx="26" cy="-8" r="4.5"/></g><path d="M4 7q12 ${(4+9*u).toFixed(1)} 23 0" fill="none" stroke="#2a0a10" stroke-width="4" stroke-linecap="round"/></g>
+  ${[0,1,3,4,5,6,7].map((n,i)=>planet(n,[342,366,394,432,482,526,560][i]+s+(1-u)*2*Math.sin(sec*13+i),Y+14,[8,12,12,21,13,15,15][i],sec)).join('')}</g>
+  <text x="116" y="78" text-anchor="middle">Our Moon</text><text x="450" y="78" text-anchor="middle">All the other planets</text>
+  <text x="300" y="306" text-anchor="middle" style="fill:#ffd98a">${u<.5?'Who pulls our seas harder?':'The Moon wins, 16,000 to 1!'}</text>`;
+};
+const lpSky=(t,sec)=>{
+  const k=ease(clamp((t-LPLOOK-.04)/.07)),day=ease(clamp((t-LPLOOK-.15)/.03));
+  const night=`${nightHill()}<path d="M150 254L${mix(150,330,k).toFixed(1)} ${mix(254,80,k).toFixed(1)}M150 254L${mix(150,340,k).toFixed(1)} ${mix(254,238,k).toFixed(1)}" stroke="#6fd0c8" stroke-width="2.5" stroke-dasharray="5 6"/>${glint(190,86,11+2*Math.sin(sec*4),1,'#ffe9c9')}<circle cx="190" cy="86" r="5" fill="#fff"/>
+  <g opacity="${k.toFixed(2)}"><circle cx="418" cy="150" r="112" fill="#0b0614" stroke="#6fd0c8" stroke-width="5"/>${planet(4,418,150,74,sec)}${planet(3,444,134,28.8,sec)}</g><text x="190" y="50" text-anchor="middle">5 planets!</text><text x="418" y="300" text-anchor="middle" opacity="${k.toFixed(2)}">Mars and Jupiter</text>`;
+  const noon=`<rect width="600" height="360" fill="#1a1230"/><circle cx="300" cy="160" r="${(136+3*Math.sin(sec*2)).toFixed(1)}" fill="#ff7a59" opacity=".3"/><circle cx="300" cy="160" r="122" fill="#ffd98a"/><circle cx="318" cy="150" r="3.9" fill="#3a1730"/><circle cx="276" cy="166" r="1.6" fill="#3a1730"/>
+  <path d="M322 146L456 92M273 169L142 226" stroke="#3a1730" stroke-width="2.5"/><path d="M412 110L456 92M176 211L142 226" stroke="#ffeee2" stroke-width="2.5"/><text x="462" y="94">Venus</text><text x="134" y="244" text-anchor="end">Mercury</text><text x="24" y="342">By day: two dots on the Sun</text>`;
+  return`<g clip-path="url(#lpk)">${day<1?night:''}${day>0?`<g opacity="${day.toFixed(2)}">${noon}</g>`:''}</g>`;
+};
+const lpGap=(t,sec)=>{
+  const u=clamp((t-LPFIT-.03)/.13),Y=172;let x=20+6371*LPKM+12;
+  const row=[[0,4879],[1,12104],[3,6779],[4,139822],[5,116464],[6,50724],[7,49244]].map(([n,km],i)=>{const r=km*LPKM/2,to=x+r;x+=2*r;const k=ease(clamp(u*2.2-i*.18));return planet(n,to,Y+(1-k)*330,r,sec,90,.1)}).join('');
+  return`<g clip-path="url(#lpk)"><path d="M20 ${Y}H580" stroke="#ffd98a" stroke-width="2.5" stroke-dasharray="4 7"/>${planet(2,20,Y,6371*LPKM,sec)}<circle cx="580" cy="${Y}" r="3" fill="#e6e0ea"/>${row}</g><text x="12" y="${Y-24}">Earth</text><text x="588" y="${Y-48}" text-anchor="end">Moon</text>
+  <text x="24" y="342">${u<1?'Will they all fit?':'They fit! True sizes'}</text>`;
+};
+const drawLP=(t=$('lpr').value/100,sec=0)=>{
+  $('lpg').innerHTML=inTurn(t,[0,()=>lpAbove(t,sec)],[LPPULL,()=>lpTug(t,sec)],[LPLOOK,()=>lpSky(t,sec)],[LPFIT,()=>lpGap(t,sec)]);
+  tell('lpo',t<.03?'Today every planet is in a different place. (Sizes and distances are not to scale.)':t<.24?'The planets run around the Sun and get in line.':t<LPPULL?'All eight planets are on one side of the Sun, in one straight line!':t<LPPULL+.11?'Tug-of-war! On one side the Moon, on the other side all the other planets.':t<LPLOOK?'The Moon is small but close, so it wins easily. We would not feel the planets at all.'
+    :t<LPLOOK+.15?'At night five planets are in one spot. Mars is in front of Jupiter, and the other three hide behind it.':t<LPFIT?'By day, Mercury and Venus are two dark dots on the Sun. Never look at the Sun without special glasses!':t<.94?'Now let\'s line them up side by side, between Earth and the Moon.':'When the Moon is at its farthest, all seven fit! Saturn has to turn on its side because of its rings.');
+};
+player('lp',[[0,0],[2,.03],[9,.24],[12,LPPULL],[13.5,LPPULL+.04],[19,LPLOOK],[21,LPLOOK+.04],[27,LPLOOK+.15],[28.5,LPLOOK+.18],[32.5,LPFIT],[34,LPFIT+.03],[39,.94],[43,1],[44,1]],drawLP);
+}
+</script>
+</body>
+</html>
