@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when TON 618 replaces the Sun? · What Happens When… Space</title>
+<meta name="description" content="TON 618 is one of the biggest black holes we know. In the Sun's place, it would hide all the planets inside it, with lots of room left over!">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../black-holes.html">Black holes</a></nav>
+<main>
+<section class="band q" id="ton-618-sun"><div class="in">
+<div class="pic"><svg id="tn" viewBox="0 0 600 360" role="img" aria-label="The Sun and its eight planets, seen from above. The Sun is swapped for the black hole TON 618 and we zoom out, until all the planets' paths are one tiny dot inside a huge black ball with a glowing ring of gas. A beam of light needs more than 9 days to cross it. Earth falls to the middle in about a week. Then Earth finds a new place very far away, where the glowing gas is as bright as our Sun."></svg>
+<div class="ctl"><div class="row"><label for="tnr">Drag to swap the Sun</label><button id="tnb" type="button">Play</button></div><input id="tnr" type="range" min="0" max="100" step="0.1" value="0"><output for="tnr" id="tno"></output></div></div>
+<div><h1>What happens when TON 618 replaces the Sun?</h1>
+<p><b>TON 618</b> is one of the biggest black holes we know. It is about as heavy as 40 billion Suns! In <a href="black-hole-sun.html">another question</a> we squeezed our own Sun into a tiny black hole. This one is not tiny at all. What's your guess: where would Earth be?</p>
+<div class="big">20 times farther than Pluto</div>
+<p><b>That's how far its edge would reach.</b> So Earth and all the other planets would be inside the black hole! Their paths would be just a little dot in the middle. By our calculation, even light would need more than 9 days to travel that far across. From the Sun to Earth it needs only 8 minutes.</p>
+<p><b>What would happen to Earth?</b> Nothing can get out of a black hole, so Earth would fall to the middle. By our calculation, that would take about a week at most. The funny thing is that at the edge of such a big black hole, you wouldn't feel anything special. You would be stretched like a noodle only near the middle.</p>
+<p><b>Is it dark around TON 618?</b> No, it's super bright! The black hole itself is black, but hot gas swirls around it and glows more than 100 trillion times brighter than the Sun. A black hole with such bright gas is called a <b>quasar</b>.</p>
+<p><b>Where would Earth be safe?</b> By our calculation, we would have to move about 160 light-years away to get as much light as today. The black hole would look like one very bright star.</p>
+<p><b>Is the size exact?</b> No, it's hard to measure. An older study says TON 618 is as heavy as 66 billion Suns. Then it would be even bigger!</p>
+<p><b>Bonus:</b> TON is short for Tonantzintla, a place in Mexico. A telescope there helped to find it.</p>
+<p class="wow">Don't worry: TON 618 is so far away that its light traveled almost 11 billion years to reach us. That is more than twice as old as Earth!</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://science.nasa.gov/svs/nasa-animation-sizes-up-the-universes-biggest-black-holes/">NASA, the biggest black holes</a> · <a href="https://skyatnightmagazine.com/space-science/ton-618">BBC Sky at Night Magazine, TON 618</a> · <a href="https://en.wikipedia.org/wiki/TON_618">Wikipedia, TON 618 in numbers</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// TON 618 in the Sun's place: the Solar System (until TNSWAP), zooming out until the whole black hole fits (TNFAR), light crosses it (until TNFALL), Earth falls to the middle (until TNSAFE), a safe place far away
+const TNSWAP=.12,TNFAR=.32,TNFALL=.52,TNSAFE=.76,TNX=300,TNY=160,TNR=92;
+const TNPATHS=[[24,4],[37,6],[52,7],[68,5],[112,14],[158,12],[206,9],[250,9]]; // the planets: path and size, not to scale
+const TNEND=TNR/800*30/250; // zoomed out, Neptune's path has its true size next to the black hole: 30 of 800 (times the Earth-Sun distance)
+$('tn').innerHTML=sky(61801)+`<defs>${EDGES}${glow('dkh',[.3,'#ff7a59',.55],[1,'#ff7a59',0])}${glow('tnq',[0,'#ffffff'],[.18,'#fff3dc',.95],[.5,'#ffc49a',.35],[1,'#ff7a59',0])}</defs><g id="tng"></g>`;
+const tnEarth=(x,y,r,sec)=>planet(2,x,y,r,sec);
+const tnZoom=(t,sec)=>{
+  const out=ease(clamp((t-TNSWAP-.03)/(TNFAR-TNSWAP-.05))),z=Math.exp(Math.log(TNEND)*out),R=TNR/TNEND*z,gone=ease(clamp((t-TNSWAP)/.03)),F=.6;
+  const worlds=`<g transform="scale(${z.toFixed(4)})">${TNPATHS.map(([d,r],n)=>{const a=n*2.1+.6+sec*3/d**.8*2,x=d*Math.cos(a),y=d*F*Math.sin(a);return`<ellipse rx="${d}" ry="${d*F}" fill="none" stroke="${n===2?'#6fd0c8':'#e0bfc0'}" stroke-width="${(2/Math.max(z,.12)**.6).toFixed(1)}" opacity="${n===2?.95:.6}"/>${z>.09?planet(n,x,y,r,sec):''}`}).join('')}
+    ${out>.7?`<circle r="250" fill="#6fd0c8" opacity="${(.75*clamp((out-.7)/.3)).toFixed(2)}"/>`:''}${gone<1?`<circle r="24" fill="#ff7a59" opacity="${(.35*(1-gone)).toFixed(2)}"/><circle r="${(15*(1-gone)).toFixed(1)}" fill="#ffd98a"/>`:''}</g>`;
+  const mark=ease(clamp((t-TNFAR+.07)/.05));
+  return(gone>0?`<rect x="-700" y="-900" width="2000" height="2200" fill="#050205" opacity="${(gone*(1-clamp((out-.6)/.05))).toFixed(2)}"/>`:'')
+    +(out>.5?diskHole(TNX,TNY,R,sec,worlds):`<g transform="translate(${TNX} ${TNY})">${worlds}</g>`)
+    +(mark?`<g opacity="${mark.toFixed(2)}"><path d="M${TNX+6} ${TNY-8}L382 52" stroke="#6fd0c8" stroke-width="2.5"/><text x="388" y="48" style="fill:#6fd0c8">All our planets</text></g>`:'')
+    +`<text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">${t<TNSWAP?'Our Solar System':out<.05?'Swap!':out<.9?'Zooming out…':'TON 618'}</text>`;
+};
+const tnLight=(t,sec)=>{
+  const k=clamp((t-TNFAR-.03)/(TNFALL-TNFAR-.06)),x=mix(-TNR,TNR,k),day=k*9.3;
+  return diskHole(TNX,TNY,TNR,sec,`<circle r="3.5" fill="#6fd0c8"/><path d="M${-TNR} -26H${x.toFixed(1)}" stroke="#ffd98a" stroke-width="4" stroke-linecap="round"/><circle cx="${x.toFixed(1)}" cy="-26" r="7" fill="#fff"/>`)+`${day<1?'':`<text x="${TNX}" y="40" text-anchor="middle">Day ${Math.floor(day)}</text>`}<text x="24" y="342">${k<1?'Light flies across…':'More than 9 days!'}</text>`;
+};
+const tnFall=(t,sec)=>{
+  // Earth falls to the middle, and it is stretched only at the very end. The calendar shows how many days are left
+  const k=clamp((t-TNFALL-.03)/(TNSAFE-TNFALL-.07)),f=k**1.7,x=mix(505,170,f),long=1+4*clamp((k-.78)/.2)**2,thin=1/long**1.2,left=Math.ceil(7*(1-k)),gone=clamp((k-.97)/.03);
+  return`<rect x="-700" y="-900" width="2000" height="2200" fill="#050205"/><g fill="none" stroke="#ff9a6a">${[0,1,2,3,4].map(i=>{const q=1-((sec*.12+i/5)%1);return`<circle cx="150" cy="${TNY}" r="${(8+360*q).toFixed(1)}" stroke-width="2" opacity="${(.4*(1-q)).toFixed(2)}"/>`}).join('')}</g><circle cx="150" cy="${TNY}" r="24" fill="url(#dkh)"/><circle cx="150" cy="${TNY}" r="4" fill="#ffeee2"/>
+  <g transform="translate(${x.toFixed(1)} ${TNY}) scale(${(long*(1-gone)).toFixed(3)} ${(thin*(1-gone)).toFixed(3)})">${tnEarth(0,0,34,sec)}</g>
+  <g transform="translate(${TNX+10} 26)"><rect width="92" height="84" rx="12" fill="#ffeee2"/><path d="M0 24V12Q0 0 12 0H80Q92 0 92 12V24Z" fill="#ff7a59"/><text x="46" y="68" text-anchor="middle" style="fill:#2a0a10;font-size:38px">${left}</text></g><text x="${TNX+114}" y="78">${left===1?'day left':'days left'}</text>
+  <text x="24" y="342">${k<.82?'Earth falls to the middle':k<1?'Stretched like a noodle!':'The end'}</text>`;
+};
+const tnSafe=(t,sec)=>{
+  const k=ease(clamp((t-TNSAFE-.03)/.1)),x=mix(210,480,k),beam=.96+.04*Math.sin(sec*1.4);
+  return`<circle cx="110" cy="130" r="${(mix(150,118,k)*beam).toFixed(1)}" fill="url(#tnq)"/><g transform="translate(110 130) scale(${mix(1,.35,k).toFixed(3)})">${diskHole(0,0,26,sec)}</g>
+  <path d="M150 ${TNY+72}H${(x-6).toFixed(1)}M162 ${TNY+64}l-12 8l12 8M${(x-18).toFixed(1)} ${TNY+64}l12 8l-12 8" fill="none" stroke="#6fd0c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="310" y="${TNY+106}" text-anchor="middle" style="fill:#6fd0c8" opacity="${clamp(k*3-2).toFixed(2)}">160 light-years</text>
+  ${tnEarth(x,TNY,38,sec)}<path d="M${(x+10).toFixed(1)} ${TNY-37}A38 38 0 0 1 ${(x+4).toFixed(1)} ${TNY+38}A46 46 0 0 0 ${(x+10).toFixed(1)} ${TNY-37}Z" fill="#110610" opacity=".5"/><text x="24" y="342">${k<.95?'Earth moves away…':'Safe, and nice and bright!'}</text>`;
+};
+const drawTN=(t=$('tnr').value/100,sec=0)=>{
+  $('tng').innerHTML=inTurn(t,[0,()=>tnZoom(t,sec)],[TNFAR,()=>tnLight(t,sec)],[TNFALL,()=>tnFall(t,sec)],[TNSAFE,()=>tnSafe(t,sec)]);
+  tell('tno',t<TNSWAP?'The planets circle the Sun. (Sizes and distances are not to scale here.)':t<TNFAR-.04?'We swap in TON 618. Now everything is black, because we are inside it! Let\'s zoom out.':t<TNFAR+.02?'All the planets\' paths are one tiny dot inside the black hole. This dot has the right size!':t<TNFALL?'Even light, the fastest thing there is, would need more than 9 days to travel this far.'
+    :t<TNSAFE?'Nothing can get out, so Earth falls to the middle. That takes about a week at most.':'Far away from the black hole we are safe. Its glowing gas is so bright that it could be our new Sun!');
+};
+player('tn',[[0,0],[4,TNSWAP],[5,TNSWAP+.03],[11,TNFAR],[13,TNFAR+.03],[18.5,TNFALL-.03],[20.5,TNFALL],[21.5,TNFALL+.03],[29,TNSAFE-.04],[31,TNSAFE],[32,TNSAFE+.03],[36,.89],[40,1],[41,1]],drawTN);
+}
+</script>
+</body>
+</html>

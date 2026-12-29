@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when a star spins 716 times a second? · What Happens When… Space</title>
+<meta name="description" content="This tiny dead star is only as wide as a city, and it is the fastest spinning pulsar we know. Its edge moves so fast that it could go around Earth almost twice in one second.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../stars.html">Stars</a></nav>
+<main>
+<section class="band q" id="fastest-pulsar"><div class="in">
+<div class="pic"><svg id="fp" viewBox="0 0 600 360" role="img" aria-label="Earth, a washing machine, a blender and a tiny star spin side by side, and the star is the fastest. A bright dot races around Earth almost twice every second. Gas from a big star falls onto the tiny star and spins it up. The star's blinks play a note on a piano."></svg>
+<div class="ctl"><div class="row"><label for="fpr">Drag to spin faster</label><button id="fpb" type="button">Play</button></div><input id="fpr" type="range" min="0" max="100" step="0.1" value="0"><output for="fpr" id="fpo"></output></div></div>
+<div><h1>What happens when a star spins 716 times a second?</h1>
+<p>A <a href="pulsar.html">pulsar</a> is a tiny dead star that spins and blinks. The fastest one we know has a very long name: <b>PSR J1748−2446ad</b>. It's only as wide as a city, but it's heavier than our whole Sun!</p>
+<div class="big">716 spins in one second</div>
+<p>Earth needs a whole day for one spin. A washing machine spins about 20 times a second, and a kitchen blender about 350 times. This star is twice as fast as the blender!</p>
+<p><b>How fast does its edge move?</b> Maybe up to 70,000 km every second! That's almost a quarter of the speed of light. By our calculation, something that fast could go around Earth almost twice in one second.</p>
+<p><b>Why does it spin so fast?</b> It has a big star next to it. Scientists think that gas from the big star fell onto the little one and pushed it around, faster and faster. It's like when somebody pushes a merry-go-round again and again.</p>
+<p><b>Could it spin even faster?</b> Yes, but not much more than twice as fast. Scientists think that a pulsar with 1,500 spins a second or more would break apart!</p>
+<p><b>Bonus:</b> There is no sound in space. But if we turned its blinks into sound, 716 blinks a second would make a musical note, a little higher than a high F on the piano!</p>
+<p class="wow">Is it still the record? Yes, as far as we know. In 2024, scientists found signs that another dead star may spin just as fast, but they aren't sure yet. And don't worry: our pulsar is far away, about 18,000 light-years or even more.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://mcgill.ca/newsroom/node/14444">McGill University, the team that found it</a> · <a href="https://en.wikipedia.org/wiki/PSR_J1748%E2%88%922446ad">Wikipedia, the pulsar in numbers</a> · <a href="https://en.wikipedia.org/wiki/Millisecond_pulsar">Wikipedia, how pulsars get so fast</a> · <a href="https://www.universetoday.com/articles/astronomers-have-found-the-fastest-spinning-neutron-star">Universe Today, another very fast star</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// The fastest pulsar: four things that spin (until FPRACE), its edge races around Earth (until FPWHY), how it got so fast (until FPNOTE), its blinks as a note
+const FPRACE=.3,FPWHY=.5,FPNOTE=.75;
+const FPGAS=Array.from({length:120},(_,i)=>({f:rnd(i+53100),j:rnd(i+53300)-.5,r:1.8+3*rnd(i+53500)}));
+$('fp').innerHTML=sky(53014)+`<defs>${glow("fps",[0,'#d6fff4',.95],[.35,'#8ff0dc',.5],[1,'#6fd0c8',0])}${glow('fph',[.4,'#ffc07a',.6],[1,'#ff7a59',0])}<linearGradient id="fpl"><stop offset="0" stop-color="#e8fff8" stop-opacity=".9"/><stop offset="1" stop-color="#6fd0c8" stop-opacity="0"/></linearGradient></defs><g id="fpg"></g>`;
+// The tiny star. Curved lines around it show that it spins. The picture turns slowly, because real spins would only be a blur
+const fpStar=(x,y,r,turn,beams=0,lines=1)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${beams?`<g opacity="${beams.toFixed(2)}">${[0,180].map(d=>`<path transform="rotate(${((turn*40+d)%360).toFixed(1)})" d="M0-3L${r*7}-${r}V${r}L0 3Z" fill="url(#fpl)" opacity=".6"/>`).join('')}</g>`:''}<circle r="${(r*2.2).toFixed(1)}" fill="url(#fps)"/><circle r="${r}" fill="#e4fff6"/>${[0,1,2,3].map(i=>{const a=(turn*2+i*1.571)%6.283,c=Math.cos(a);return Math.sin(a)>0?`<ellipse cx="${(r*.86*c).toFixed(1)}" cy="${((i%2?.32:-.28)*r).toFixed(1)}" rx="${(r*.2*Math.sin(a)).toFixed(1)}" ry="${(r*.16).toFixed(1)}" fill="#5fb8b0"/>`:''}).join('')}
+  ${lines?`<g fill="none" stroke="#6fd0c8" stroke-width="${(r*.11).toFixed(1)}" stroke-linecap="round">${[0,1,2].map(i=>`<path transform="rotate(${((turn*150+i*120)%360).toFixed(1)})" d="M${(r*1.35).toFixed(1)} 0A${(r*1.35).toFixed(1)} ${(r*1.35).toFixed(1)} 0 0 1 ${(r*.67).toFixed(1)} ${(r*1.17).toFixed(1)}"/>`).join('')}</g>`:''}</g>`;
+const fpSpin=(t,sec)=>{
+  const s=q=>ease(clamp((t-.015-q*.06)/.03)),col=(q,x,body,name,n,per)=>`<g opacity="${q?s(q).toFixed(2):1}">${body}<text x="${x}" y="226" text-anchor="middle">${name}</text><text x="${x}" y="262" text-anchor="middle" style="fill:#6fd0c8;font-size:30px">${n}</text><text x="${x}" y="288" text-anchor="middle" style="fill:#e0bfc0;font-size:18px">${per}</text></g>`;
+  const wash=`<g transform="translate(224 140)"><rect x="-44" y="-52" width="88" height="104" rx="10" fill="#ffeee2"/><rect x="-36" y="-45" width="34" height="9" rx="4" fill="#c9b4bb"/><circle cx="32" cy="-40" r="5" fill="#ff7a59"/><circle cy="8" r="33" fill="#c9b4bb"/><circle cy="8" r="26" fill="#2f8fb0"/><g transform="translate(0 8) rotate(${((sec*260)%360).toFixed(1)})"><path d="M-20-4Q-8-22 6-14T20 6Q8 0-2 4T-20-4Z" fill="#ff7a59"/><path d="M-8 12Q4 6 14 14Q2 26-8 12Z" fill="#ffd98a"/></g></g>`;
+  const blend=`<g transform="translate(372 140)"><path d="M-30-50H30L22 22H-22Z" fill="#bfe9ff" opacity=".35"/><path d="M-26-14Q0 ${(-4+5*Math.sin(sec*12)).toFixed(1)} 26-14L22 22H-22Z" fill="#e86a9a"/><path d="M-34-52H34" stroke="#ffeee2" stroke-width="8" stroke-linecap="round"/><path d="M-20 22H20L30 52H-30Z" fill="#8a5cd8"/><circle cy="38" r="5" fill="#ffd98a"/><path d="M${(-13*Math.cos(sec*21)).toFixed(1)} 14H${(13*Math.cos(sec*21)).toFixed(1)}" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>`;
+  return col(0,78,planet(2,78,140,46,sec*.5),'Earth','1','a day')+col(1,224,wash,'Washer','20','a second')+col(2,372,blend,'Blender','350','a second')+col(3,520,fpStar(520,140,34,sec*3.4),'Star','716','a second')+'<text x="24" y="342">Who spins the fastest?</text>';
+};
+const fpRace=(t,sec)=>{
+  // The dot goes around at its true speed: 1.75 times a second
+  const X=300,Y=158,a=sec*1.75*2*Math.PI,R=124,n=26;
+  return`${planet(2,X,Y,100,sec*.15)}<circle cx="${X}" cy="${Y}" r="${R}" fill="none" stroke="#e0bfc0" stroke-width="2" stroke-dasharray="3 8" opacity=".5"/>${Array.from({length:n},(_,i)=>{const b=a-i*.085,c=b-.095;return`<path d="M${(X+R*Math.cos(b)).toFixed(1)} ${(Y+R*Math.sin(b)).toFixed(1)}L${(X+R*Math.cos(c)).toFixed(1)} ${(Y+R*Math.sin(c)).toFixed(1)}" stroke="#8ff0dc" stroke-width="${(12*(1-i/n)).toFixed(1)}" stroke-linecap="round" opacity="${(1-i/n).toFixed(2)}"/>`}).join('')}<circle cx="${(X+R*Math.cos(a)).toFixed(1)}" cy="${(Y+R*Math.sin(a)).toFixed(1)}" r="9" fill="#fff"/><text x="24" y="342">Almost twice around in 1 second!</text>`;
+};
+const fpWhy=(t,sec)=>{
+  // Gas flows from the big star, swirls around the tiny one and falls on it. The tiny star spins faster and faster
+  const k=clamp((t-FPWHY-.03)/(FPNOTE-FPWHY-.05)),X=430,Y=156,back=[],front=[],flow=clamp(k*6);
+  for(const p of FPGAS){
+    const q=(p.f+sec*.16)%1;if(p.f>flow)continue;let x,y,z=1;
+    if(q<.4){const m=q/.4;x=mix(196,X-86,m);y=mix(150,Y,m)+p.j*mix(34,8,m)-22*Math.sin(m*Math.PI)}
+    else{const m=(q-.4)/.6,a=Math.PI-m*11,o=mix(86,26,m);x=X+o*Math.cos(a);y=Y+o*.36*Math.sin(a)+p.j*4;z=Math.sin(a)}
+    (z<0?back:front).push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.r.toFixed(1)}" fill="${['#ffc49a','#ff9a6a','#ffe0b0'][Math.floor(p.r*9)%3]}" opacity="${Math.min(1,q*10,(1-q)*7).toFixed(2)}"/>`);
+  }
+  const turn=mix(.3,1,k)*0+k*k*26+sec*.6;
+  return`<circle cx="110" cy="150" r="150" fill="url(#fph)"/><path d="M196 150Q176 214 112 222A74 74 0 1 1 112 78Q176 86 196 150Z" fill="#ffb27a"/><circle cx="92" cy="128" r="16" fill="#ffd2a0" opacity=".7"/><circle cx="120" cy="176" r="12" fill="#ffd2a0" opacity=".6"/>${back.join('')}${fpStar(X,Y,23,turn,0,k>.12?1:0)}${front.join('')}
+  <text x="24" y="342">${k<.12?'A slow star with a big friend':k<.6?'Gas pushes it around…':'Faster and faster!'}</text>`;
+};
+const fpNote=(t,sec)=>{
+  const k=ease(clamp((t-FPNOTE-.04)/.05)),on=k>.5,press=on?4:0,keys='CDEFGAB';
+  const notes=Array.from({length:5},(_,i)=>{const o=(sec*.22+i/5)%1,x=236+i*9+o*(60+i*34),y=196-o*150+10*Math.sin(o*9+i);return`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(10*Math.sin(o*8+i)).toFixed(1)})" opacity="${(k*Math.sin(o*Math.PI)).toFixed(2)}" fill="${['#ffd98a','#ff9a6a','#6fd0c8'][i%3]}"><ellipse cx="0" cy="0" rx="9" ry="7" transform="rotate(-20)"/><path d="M6-2V-34Q18-28 20-14Q14-22 9-22V-2Z"/></g>`}).join('');
+  return`${fpStar(120,96,26,sec*3,.9)}${notes}<g transform="translate(76 208)">${[...keys].map((n,i)=>`<g transform="translate(${i*64} ${n==='F'?press:0})"><rect width="61" height="88" rx="7" fill="${n==='F'&&on?'#6fd0c8':'#ffeee2'}"/><text x="30" y="78" text-anchor="middle" style="fill:#2a0a10">${n}</text></g>`).join('')}${[0,1,3,4,5].map(i=>`<rect x="${i*64+43}" width="38" height="50" rx="5" fill="#2a0a10"/>`).join('')}</g><text x="24" y="342">${on?'Its blinks play a high F':'Blink, blink, blink…'}</text>`;
+};
+const drawFP=(t=$('fpr').value/100,sec=0)=>{
+  $("fpg").innerHTML=inTurn(t,[0,()=>fpSpin(t,sec)],[FPRACE,()=>fpRace(t,sec)],[FPWHY,()=>fpWhy(t,sec)],[FPNOTE,()=>fpNote(t,sec)]);
+  tell('fpo',t<.19?'Earth spins once a day. A washing machine and a blender are much faster.':t<FPRACE?'But this tiny star spins 716 times every second! (Our picture is much slower.)':t<FPWHY?'The star\'s edge moves so fast that it could go around Earth almost twice in one second. The dot shows the real speed!'
+    :t<FPNOTE?'Gas from a big star falls on the little one and pushes it around, faster and faster.':'If we turned its blinks into sound, we would hear a note a little higher than a high F.');
+};
+player('fp',[[0,0],[2.5,.05],[5,.11],[7.5,.17],[10,.24],[13,FPRACE],[14,FPRACE+.02],[20,FPWHY],[21.5,FPWHY+.03],[29,FPNOTE-.02],[31,FPNOTE],[32.5,FPNOTE+.04],[34,.86],[39,1],[40,1]],drawFP);
+}
+</script>
+</body>
+</html>

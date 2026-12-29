@@ -33,6 +33,7 @@ const TOPICS=[
   ['jupiter-moon',"Jupiter replaces the Moon"],
   ['biggest-asteroid',"The biggest asteroid flies by"],
   ['diamond-moon',"The Moon turns into a diamond"],
+  ['magnetar-moon',"A magnetar replaces the Moon"],
   ['moon-day-off',"The Moon disappears for one day"]
 ]},
 {page:'planets',name:'Solar System',about:'the Solar System',picture:'bright-saturn',questions:[
@@ -66,12 +67,21 @@ const TOPICS=[
   ['white-dwarf-sun',"The Sun becomes a white dwarf"],
   ['betelgeuse-sun',"Betelgeuse replaces the Sun"],
   ['every-star',"Every star replaces the Sun"],
+  ['fastest-pulsar',"A star spins 716 times a second"],
+  ['coldest-place',"Earth visits the coldest place in space"],
   ['neutron-star-spoon',"A spoon of neutron star lands on Earth"],
   ['neutron-star-crash',"Neutron stars collide"]
+]},
+{page:'faraway-planets',name:'Faraway planets',picture:'glass-rain',questions:[
+  ['glass-rain',"It rains glass"],
+  ['egg-planet',"A star stretches a planet into an egg"],
+  ['zombie-planets',"Planets orbit a zombie star"]
 ]},
 {page:'black-holes',name:'Black holes',picture:'black-holes',questions:[
   ['black-holes',"Black holes collide"],
   ['black-hole-visit',"A black hole visits us"],
+  ['ton-618-sun',"TON 618 replaces the Sun"],
+  ['black-hole-battle',"TON 618 meets our galaxy's black hole"],
   ['black-hole-sun',"The Sun becomes a black hole"]
 ]},
 {page:'comets-and-galaxies',name:'Comets and galaxies',picture:'galaxy-crash',questions:[

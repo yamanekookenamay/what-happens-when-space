@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Earth visits the coldest place in space? · What Happens When… Space</title>
+<meta name="description" content="The Boomerang Nebula is the coldest place in nature that we know. It is even colder than empty space!">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../stars.html">Stars</a></nav>
+<main>
+<section class="band q" id="coldest-place"><div class="in">
+<div class="pic"><svg id="bo" viewBox="0 0 600 360" role="img" aria-label="Earth flies to the Boomerang Nebula, two big glowing clouds with a small star in the middle. A thermometer drops from a freezer to the coldest day on Earth, to Pluto, to empty space and down to the nebula at minus 272 degrees Celsius. Gas flies out of the star, spreads out and gets cold. At the end Earth is covered with ice."></svg>
+<div class="ctl"><div class="row"><label for="bor">Drag to fly to the nebula</label><button id="bob" type="button">Play</button></div><input id="bor" type="range" min="0" max="100" step="0.1" value="0"><output for="bor" id="boo"></output></div></div>
+<div><h1>What happens when Earth visits the coldest place in space?</h1>
+<p>Put on your warmest jacket! We're flying to the <b>Boomerang Nebula</b>. It's a big cloud of gas around a dying star, and it's the coldest place in nature that we know.</p>
+<div class="big">−272 °C</div>
+<p>That's only one degree above the coldest anything can ever be! Pluto has about −230 °C. Empty space between the stars has about −270 °C. So this cloud is even colder than empty space!</p>
+<p><b>Why is it so cold?</b> The dying star blew out lots of gas, very fast. When gas spreads out quickly, it cools down. Your fridge uses the same trick! So the nebula is like a giant fridge in space.</p>
+<p><b>Why did the star blow so hard?</b> Scientists think that a smaller star may have fallen into it. That threw the gas out at more than 150 km every second!</p>
+<p><b>What would happen to Earth there?</b> It would freeze: first the lakes, then the sea, and in the end even the air. But the cold gas isn't the main reason. It's so thin that we would hardly feel it. We would freeze because our Sun would be too far away, like when <a href="dark-earth.html">Earth goes dark</a>.</p>
+<p><b>Why is it called Boomerang?</b> In the first pictures, it looked bent like a boomerang. Better telescopes showed that it looks more like a bow tie!</p>
+<p class="wow">Don't worry: the nebula is about 5,000 light-years away. And it won't stay the coldest place forever, because it's slowly warming up.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.jpl.nasa.gov/news/ghostly-specter-haunts-the-coldest-place-in-the-universe/">NASA, the coldest place in the universe</a> · <a href="https://www.jpl.nasa.gov/news/boomerang-nebula-boasts-the-coolest-spot-in-the-universe/">NASA, a cosmic refrigerator</a> · <a href="https://public.nrao.edu/news/2017-alma-boomerang/">National Radio Astronomy Observatory, why it is so cold</a> · <a href="https://science.nasa.gov/dwarf-planets/pluto/facts">NASA, Pluto</a> · <a href="https://wmo.int/asu-map?map=Temp_020">World Meteorological Organization, the coldest day on Earth</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// The coldest place: Earth flies in (until BOTEMP), the thermometer drops (until BOWHY), gas spreads out and cools (until BOICE), Earth freezes
+const BOTEMP=.2,BOWHY=.56,BOICE=.79;
+const BOPUFF=Array.from({length:70},(_,i)=>{const o=Math.sqrt(rnd(i+55100)),s=i%2?1:-1;return{x:s*(14+o*205),y:(rnd(i+55300)-.5)*2*(12+o*96),r:16+o*34,c:['b','v','t'][i%3],p:rnd(i+55500)*6.283}});
+const BOGAS=Array.from({length:130},(_,i)=>({a:rnd(i+55700)*6.283,f:rnd(i+55900),r:2.5+3*rnd(i+56100),v:.8+.4*rnd(i+56300)}));
+const BOLIST=[['A freezer',-18],['Coldest day on Earth',-89],['Pluto',-230],['Empty space',-270],['Boomerang Nebula',-272]];
+$('bo').innerHTML=sky(55016)+`<defs>${glow('bopb',[0,'#7fb2ff',.42],[1,'#4f7fe0',0])}${glow('bopv',[0,'#b79be0',.4],[1,'#8a5cd8',0])}${glow('bopt',[0,'#8ff0dc',.34],[1,'#6fd0c8',0])}${glow('bos',[0,'#ffffff'],[.3,'#ffe0b0',.9],[1,'#ff9a6a',0])}</defs><g id="bog"></g>`;
+const boCloud=(x,y,s,sec)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(3)})">${BOPUFF.map(p=>`<circle cx="${(p.x+3*Math.sin(sec*.5+p.p)).toFixed(1)}" cy="${(p.y+3*Math.cos(sec*.4+p.p)).toFixed(1)}" r="${p.r.toFixed(1)}" fill="url(#bop${p.c})"/>`).join('')}<circle r="22" fill="url(#bos)"/><circle r="5" fill="#fff"/></g>`;
+const boIcy=(x,y,r,sec,ice,face=0)=>`${planet(2,x,y,r,sec*.4)}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="#e6f4ff" opacity="${(.86*ice).toFixed(2)}"/>${ice>.5?`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(r/80).toFixed(3)})" fill="none" stroke="#9cc8ea" stroke-width="3" stroke-linecap="round" opacity="${(ice*2-1).toFixed(2)}"><path d="M-60-30l24 10l8 24M50-46l-16 22l10 20M-30 56l20-18l28 8M58 20l-20 6"/></g>`:''}${face?`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(r/80).toFixed(3)})"><circle cx="-22" cy="-12" r="10" fill="#fff"/><circle cx="22" cy="-12" r="10" fill="#fff"/><circle cx="-22" cy="-11" r="5" fill="#2a0a10"/><circle cx="22" cy="-11" r="5" fill="#2a0a10"/><path d="M-22 20l7-6 7 6 8-6 7 6 8-6 7 6" fill="none" stroke="#2a0a10" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>`:''}`;
+const boFly=(t,sec)=>{
+  const k=ease(clamp((t-.03)/.13));
+  return`${boCloud(330,158,1,sec)}${boIcy(mix(-30,150,k),mix(250,214,k),30,sec,.35*k)}<text x="24" y="342">${k<.9?'Off to the Boomerang Nebula!':'Brrr!'}</text>`;
+};
+const boTemp=(t,sec)=>{
+  const f=clamp((t-BOTEMP-.03)/.29)*5,n=Math.floor(f),part=ease(clamp((f-n)*2)),now=n>=5?-272:mix(n?BOLIST[n-1][1]:20,BOLIST[n][1],part),level=(now+273)/293,h=mix(4,218,level);
+  return`<rect x="66" y="34" width="34" height="240" rx="17" fill="#3a1730" stroke="#ffeee2" stroke-width="4"/><rect x="74" y="${(262-h).toFixed(1)}" width="18" height="${(h+14).toFixed(1)}" rx="9" fill="${tint([111,178,255],[255,122,89],clamp((now+60)/80))}"/><circle cx="83" cy="280" r="25" fill="${tint([111,178,255],[255,122,89],clamp((now+60)/80))}" stroke="#ffeee2" stroke-width="4"/>
+  ${BOLIST.map(([name,c],i)=>{const o=ease(clamp((f-i)*3));return o?`<g opacity="${o.toFixed(2)}" transform="translate(${(16*(1-o)).toFixed(1)} 0)"><rect x="150" y="${30+i*50}" width="426" height="42" rx="21" fill="${i===4?'#2f6fd0':'#3a1730'}"/><text x="172" y="${59+i*50}">${name}</text><text x="556" y="${59+i*50}" text-anchor="end" style="fill:${i===4?'#fff':'#9fdcf0'}">${c<0?'−':''}${-c} °C</text></g>`:''}).join('')}<text x="24" y="342">${f<4.3?'Colder and colder…':'Colder than empty space!'}</text>`;
+};
+const boWhy=(t,sec)=>{
+  // Every bit of gas starts hot and orange, spreads out and turns cold and blue
+  const k=clamp((t-BOWHY-.02)/.09),X=300,Y=158;
+  return`${BOGAS.map(g=>{const q=(g.f+sec*.13*g.v)%1;if(q>k*1.2)return'';const o=16+250*q,flat=.62;return`<circle cx="${(X+o*Math.cos(g.a)).toFixed(1)}" cy="${(Y+o*flat*Math.sin(g.a)).toFixed(1)}" r="${(g.r*(1+q)).toFixed(1)}" fill="${tint([255,140,80],[120,178,255],clamp(q*1.9))}" opacity="${(.95*(1-q**3)).toFixed(2)}"/>`}).join('')}<circle cx="${X}" cy="${Y}" r="46" fill="url(#bos)"/><circle cx="${X}" cy="${Y}" r="15" fill="#ffe0b0"/>
+  <text x="${X}" y="${Y-48}" text-anchor="middle" stroke="#110610" stroke-width="6" paint-order="stroke" style="fill:#ff9a6a">warm</text><text x="520" y="${Y+94}" text-anchor="middle" stroke="#110610" stroke-width="6" paint-order="stroke" style="fill:#9fdcf0" opacity="${clamp(k*3-1.5).toFixed(2)}">cold!</text><text x="24" y="342">${k<.5?'The star blows out gas…':'It spreads out and cools down'}</text>`;
+};
+const boIce=(t,sec)=>{
+  const k=ease(clamp((t-BOICE-.03)/.1)),j=k>.7?1.8*Math.sin(sec*26):0;
+  return`<g opacity=".6">${boCloud(300,158,1.15,sec)}</g>${boIcy(300+j,160,84,sec,k,k>.4)}${k>.3?`<g fill="#fff">${Array.from({length:22},(_,i)=>{const q=(rnd(i+56500)+sec*.09)%1;return`<circle cx="${(90+420*rnd(i+56700)+10*Math.sin(sec+i)).toFixed(1)}" cy="${(30+280*q).toFixed(1)}" r="${(2+2.5*rnd(i+56900)).toFixed(1)}" opacity="${(.85*Math.sin(q*Math.PI)*k).toFixed(2)}"/>`}).join('')}</g>`:''}<text x="24" y="342" stroke="#110610" stroke-width="5" paint-order="stroke">${k<.4?'No Sun here…':k<.95?'Everything freezes!':'Even the air freezes!'}</text>`;
+};
+const drawBO=(t=$('bor').value/100,sec=0)=>{
+  $('bog').innerHTML=inTurn(t,[0,()=>boFly(t,sec)],[BOTEMP,()=>boTemp(t,sec)],[BOWHY,()=>boWhy(t,sec)],[BOICE,()=>boIce(t,sec)]);
+  tell('boo',t<BOTEMP?'We fly Earth to the Boomerang Nebula, a cloud of gas around a dying star.':t<.49?'How cold can it get? A freezer is warm next to these places!':t<BOWHY?'The Boomerang Nebula has −272 °C. Nothing can ever be colder than about −273 °C.':t<BOICE?'The star blows out gas very fast. The gas spreads out, and that makes it cold.'
+    :'Without the Sun, the sea freezes, and in the end even the air. The nebula\'s gas is much too thin to freeze us by itself.');
+};
+player('bo',[[0,0],[1,.02],[5,.16],[7,BOTEMP],[8,BOTEMP+.03],[19,BOTEMP+.32],[21,BOWHY],[22,BOWHY+.02],[25,BOWHY+.11],[30,BOICE],[31,BOICE+.03],[35.5,BOICE+.14],[39,1],[40,1]],drawBO);
+}
+</script>
+</body>
+</html>

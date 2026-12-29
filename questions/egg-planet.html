@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when a star stretches a planet into an egg? · What Happens When… Space</title>
+<meta name="description" content="The planet WASP-12b is so close to its star that the star's gravity pulls it into the shape of an egg. And the star is slowly eating it!">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../faraway-planets.html">Faraway planets</a></nav>
+<main>
+<section class="band q" id="egg-planet"><div class="in">
+<div class="pic"><svg id="wa" viewBox="0 0 600 360" role="img" aria-label="The planet WASP-12b is 43 times closer to its star than Earth is to the Sun. It races around the star in 26 hours. The star's pull stretches the planet into a dark, glowing egg. Its gas streams over to the star and makes a ring. In the end the planet spirals in and is swallowed."></svg>
+<div class="ctl"><div class="row"><label for="war">Drag to visit WASP-12b</label><button id="wab" type="button">Play</button></div><input id="war" type="range" min="0" max="100" step="0.1" value="0"><output for="war" id="wao"></output></div></div>
+<div><h1>What happens when a star stretches a planet into an egg?</h1>
+<p>It's really happening! The planet <b>WASP-12b</b> is a giant ball of gas, almost twice as wide as Jupiter. But it isn't a ball anymore. It's much too close to its star!</p>
+<div class="big">A birthday every day</div>
+<p>WASP-12b is 43 times closer to its star than Earth is to the Sun. It races around the star in only 26 hours. That's one whole year there! By our calculation, the star would look more than 70 times wider in the sky than our Sun does.</p>
+<p><b>Why is it an egg?</b> The star's gravity pulls harder on the near side of the planet than on the far side. That stretches it. The Moon does the same thing to our oceans, and that's how we get tides. But here the pull is so strong that the whole planet is stretched!</p>
+<p><b>What color is it?</b> Black as fresh asphalt! It swallows almost all the light that hits it. But it's also so hot that it glows red, about 2,500 °C on the day side.</p>
+<p><b>Is the star eating it?</b> Yes, bit by bit. The star pulls gas off the planet, and the gas swirls around the star. The planet is also coming closer and closer. Each year, its trip around the star gets 29 milliseconds shorter. That's shorter than a blink of an eye!</p>
+<p><b>When will it be gone?</b> Scientists think in about 3 million years. For a planet, that's very soon.</p>
+<p><b>Bonus:</b> WASP has nothing to do with the insect. It's short for "Wide Angle Search for Planets", the team that found it.</p>
+<p class="wow">Don't worry: WASP-12b is about 1,400 light-years away, and Earth is far enough from the Sun to stay nice and round.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://science.nasa.gov/universe/exoplanets/wasp-12b-an-egg-shaped-planet/">NASA, an egg-shaped planet</a> · <a href="https://science.nasa.gov/missions/hubble/hubble-finds-star-eating-a-planet">NASA, Hubble finds a star eating a planet</a> · <a href="https://science.nasa.gov/missions/hubble-space-telescope/nasas-hubble-captures-blistering-pitch-black-planet">NASA, a pitch-black planet</a> · <a href="https://www.princeton.edu/news/2020/01/07/planet-wasp-12b-death-spiral-say-scientists">Princeton University, the death spiral</a> · <a href="https://exoplanetarchive.ipac.caltech.edu/overview/WASP-12b">NASA Exoplanet Archive, sizes and distance</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// WASP-12b: how close it is (until WARUN), racing around the star (until WAEGG), stretched into an egg (until WAGAS), the star pulls off its gas (until WAEND), and the last spiral
+const WARUN=.18,WAEGG=.38,WAGAS=.6,WAEND=.78,WAF=.42;
+const WAGASES=Array.from({length:150},(_,i)=>({f:rnd(i+31100),j:rnd(i+31300)-.5,r:1.6+3*rnd(i+31500),o:1.22+.5*rnd(i+31700),a:rnd(i+31900)*6.283}));
+$('wa').innerHTML=sky(31012)+`<defs>${glow('wah',[.4,'#ffc07a',.7],[1,'#ff7a59',0])}${glow('was',[0,'#fffaf0'],[.6,'#ffe9b0'],[1,'#ffc86a'])}<radialGradient id="wap" cx=".12" cy=".5" r=".95"><stop offset="0" stop-color="#ff8a4a"/><stop offset=".28" stop-color="#b8372f"/><stop offset=".62" stop-color="#3b1626"/><stop offset="1" stop-color="#1c0c1a"/></radialGradient></defs><g id="wag"></g>`;
+const waStar=(x,y,r,sec)=>`<circle cx="${x}" cy="${y}" r="${(r*(1.5+.03*Math.sin(sec*1.3))).toFixed(1)}" fill="url(#wah)"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#was)"/>`;
+// The planet: k makes it an egg whose thin end points at the star, which is to the left (turn: where the star is, in degrees)
+const waEgg=(x,y,r,k,turn=0,face='')=>{
+  const n=48,d=Array.from({length:n},(_,i)=>{const a=i/n*2*Math.PI,c=Math.cos(a),s=Math.sin(a),l=c<0?1+.55*k:1+.12*k;return`${(r*c*l).toFixed(2)} ${(r*s*(1-.12*k+.13*k*c)).toFixed(2)}`}).join('L');
+  return`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(1)})"><path d="M${d}Z" fill="url(#wap)" stroke="#ff9a6a" stroke-width="${(r*.035).toFixed(1)}" stroke-opacity=".7"/>${face}</g>`;
+};
+const waClose=(t,sec)=>{
+  // Both rows have the right distances and star sizes: Earth 470 from the Sun, so WASP-12b is 11 from its star
+  const k=ease(clamp((t-.05)/.05)),zoom=ease(clamp((t-.11)/.05)),x=62;
+  return`<g><circle cx="${x}" cy="96" r="10" fill="url(#wah)"/><circle cx="${x}" cy="96" r="2.4" fill="#ffe9b0"/><path d="M${x+14} 96H510" stroke="#6fd0c8" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round"/>${planet(2,x+470,96,14,sec)}<text x="${x-12}" y="66">Sun</text><text x="${x+470}" y="66" text-anchor="middle">Earth</text></g>
+  <g opacity="${k.toFixed(2)}"><circle cx="${x}" cy="216" r="12" fill="url(#wah)"/><circle cx="${x}" cy="216" r="3.7" fill="#ffe9b0"/><circle cx="${x+11}" cy="216" r="2" fill="#ff8a4a"/><text x="${x-12}" y="186">WASP-12</text></g>
+  ${zoom?`<g opacity="${zoom.toFixed(2)}"><path d="M${x+12} 207L300 152M${x+12} 225L300 284" stroke="#e0bfc0" stroke-width="2"/><circle cx="356" cy="218" r="82" fill="#1b0b18" stroke="#e0bfc0" stroke-width="3"/>${waStar(320,218,25,sec)}${waEgg(393,218,11,.8)}</g><text x="450" y="226" opacity="${zoom.toFixed(2)}">So close!</text>`:''}
+  <text x="24" y="342">${t<.05?'Earth and the Sun':'WASP-12b and its star'}</text>`;
+};
+const waRun=(t,sec)=>{
+  const k=clamp((t-WARUN-.01)/(WAEGG-WARUN-.03)),laps=k*3,a=laps*2*Math.PI+.5,X=250,Y=158,D=172,x=X+D*Math.cos(a),y=Y+D*WAF*Math.sin(a),front=Math.sin(a)>0,egg=waEgg(x,y,17,.8,Math.atan2(Y-y,X-x)/DEG+180),n=Math.floor(laps);
+  const cake=(cx,cy)=>`<g transform="translate(${cx} ${cy})"><rect x="-22" y="-12" width="44" height="24" rx="5" fill="#ffb9a0"/><path d="M-22-6q5.5 9 11 0t11 0 11 0 11 0V-8Q22-12 18-12H-18Q-22-12-22-8Z" fill="#ffeee2"/><path d="M0-12v-13" stroke="#6fd0c8" stroke-width="4" stroke-linecap="round"/><path d="M0-40q7 8 0 13q-7-5 0-13Z" fill="#ffd98a"/></g>`;
+  return`<ellipse cx="${X}" cy="${Y}" rx="${D}" ry="${D*WAF}" fill="none" stroke="#e0bfc0" stroke-width="2" stroke-dasharray="3 7" opacity=".55"/>${front?'':egg}${waStar(X,Y,58,sec)}${front?egg:''}
+  <text x="524" y="62" text-anchor="middle" style="fill:#6fd0c8">Birthdays</text>${Array.from({length:n},(_,i)=>cake(524,122+i*66)).join('')}<text x="24" y="342">1 year = 26 hours</text>`;
+};
+const waFace=(r,k)=>`<g transform="scale(${(r/70).toFixed(3)})"><circle cx="-18" cy="-16" r="11" fill="#ffeee2"/><circle cx="20" cy="-16" r="11" fill="#ffeee2"/><circle cx="${(-18-4*k).toFixed(1)}" cy="-15" r="5.5" fill="#2a0a10"/><circle cx="${(20-4*k).toFixed(1)}" cy="-15" r="5.5" fill="#2a0a10"/>${k>.4?`<ellipse cx="0" cy="18" rx="${(8+3*k).toFixed(1)}" ry="${(11*k).toFixed(1)}" fill="#ffb27a"/>`:'<path d="M-14 14q14 12 28 0" fill="none" stroke="#ffb27a" stroke-width="5" stroke-linecap="round"/>'}</g>`;
+const waStretch=(t,sec)=>{
+  const k=ease(clamp((t-WAEGG-.05)/.09)),j=k<1&&k>0?1.5*Math.sin(sec*22):0,arrow=clamp(k*4)*(1-clamp((t-WAGAS+.05)/.03));
+  return`${waStar(-60,160,150,sec)}${waEgg(360+j,160,86,k,0,waFace(86,k))}
+  ${arrow?`<g opacity="${arrow.toFixed(2)}" fill="none" stroke="#6fd0c8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M${(208-6*Math.sin(sec*4)).toFixed(1)} 160h-52m14-13l-14 13l14 13"/><path d="M${(470+3*Math.sin(sec*4)).toFixed(1)} 160h-18m9-9l-9 9l9 9" /></g>`:''}<text x="24" y="342" stroke="#110610" stroke-width="5" paint-order="stroke">${k<.1?'The star pulls…':k<1?'Streeetch!':'An egg planet!'}</text>`;
+};
+// Gas flows from the thin end of the egg to the star and swirls around it
+const waStream=(X,Y,R,px,py,sec,k)=>{
+  const back=[],front=[],start=Math.atan2((py-Y)/WAF,px-X);
+  for(const p of WAGASES){
+    const q=(p.f+sec*.09)%1;if(p.f>k)continue;
+    let x,y,z=1;
+    if(q<.3){const m=q/.3,a=start+1.5*m*m,o=mix(Math.hypot(px-X,(py-Y)/WAF),R*p.o,ease(m));x=X+o*Math.cos(a);y=Y+o*WAF*Math.sin(a)+p.j*14;z=Math.sin(a)}
+    else{const a=start+1.5+(q-.3)*11,o=R*mix(p.o,1.12,q);x=X+o*Math.cos(a);y=Y+o*WAF*Math.sin(a)+p.j*5;z=Math.sin(a)}
+    (z<0?back:front).push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.r.toFixed(1)}" fill="${['#ff9a6a','#ffc49a','#ff7a59','#ffe0b0'][Math.floor(p.r*7)%4]}" opacity="${(.9*Math.min(1,q*12,(1-q)*6)).toFixed(2)}"/>`);
+  }
+  return[back.join(''),front.join('')];
+};
+const waGas=(t,sec)=>{
+  const k=clamp((t-WAGAS)/.07),X=190,Y=160,R=72,x=462,y=160,[b,f]=waStream(X,Y,R,x-56,y,sec,k);
+  return`${b}${waStar(X,Y,R,sec)}${f}${waEgg(x,y,40,1,0,waFace(40,1))}<text x="24" y="342">The star eats its gas</text>`;
+};
+const waLast=(t,sec)=>{
+  const k=clamp((t-WAEND-.02)/.15),q=k*k,X=300,Y=158,R=74,o=mix(200,52,q),a=.4+sec*.5+q*16,x=X+o*Math.cos(a),y=Y+o*WAF*Math.sin(a),s=1-ease(clamp((k-.8)/.2)),back=Math.sin(a)<0,egg=s>.01?waEgg(x,y,22*s,1,Math.atan2(Y-y,X-x)/DEG+180):'',[b,f]=waStream(X,Y,R,x,y,sec,.7*s),years=3*(1-k),burp=clamp((t-WAEND-.17)/.04);
+  return`${b}${back?egg:''}${waStar(X,Y,R*(1+.05*Math.sin(burp*Math.PI)),sec)}${back?'':egg}${f}${k>=1?`<g fill="none" stroke="#8c4a20" stroke-width="5" stroke-linecap="round"><path d="M-36-12q10-13 20 0M16-12q10-13 20 0" transform="translate(${X} ${Y})"/><path d="M-18 18q18 20 36 0" transform="translate(${X} ${Y})"/></g>`:''}
+  <text x="24" y="342">${k<1?`In ${years<.05?'0':years.toFixed(1)} million years`:'Gulp!'}</text>`;
+};
+const drawWA=(t=$('war').value/100,sec=0)=>{
+  $('wag').innerHTML=inTurn(t,[0,()=>waClose(t,sec)],[WARUN,()=>waRun(t,sec)],[WAEGG,()=>waStretch(t,sec)],[WAGAS,()=>waGas(t,sec)],[WAEND,()=>waLast(t,sec)]);
+  tell('wao',t<.05?'Earth is nice and far away from the Sun.':t<WARUN?'WASP-12b is 43 times closer to its star! These distances have the right sizes next to each other.':t<WAEGG?'One trip around the star takes only 26 hours. So every day is a birthday!':t<WAGAS?'The star pulls harder on the near side than on the far side. That stretches the planet into an egg. It\'s dark like asphalt and glows from the heat.'
+    :t<WAEND?'The star pulls gas off the planet. The gas swirls around the star and falls in.':t<WAEND+.17?'The planet comes closer and closer…':'In about 3 million years, WASP-12b will be gone.');
+};
+player('wa',[[0,0],[2,.04],[6,WARUN-.02],[7.5,WARUN],[14,WAEGG-.02],[15.5,WAEGG+.01],[17,WAEGG+.05],[19.5,WAEGG+.15],[23,WAGAS],[31,WAEND],[37,WAEND+.17],[40,1],[41,1]],drawWA);
+}
+</script>
+</body>
+</html>
