@@ -40,13 +40,7 @@
 const TNSWAP=.12,TNFAR=.32,TNFALL=.52,TNSAFE=.76,TNX=300,TNY=160,TNR=92;
 const TNPATHS=[[24,4],[37,6],[52,7],[68,5],[112,14],[158,12],[206,9],[250,9]]; // the planets: path and size, not to scale
 const TNEND=TNR/800*30/250; // zoomed out, Neptune's path has its true size next to the black hole: 30 of 800 (times the Earth-Sun distance)
-$('tn').innerHTML=sky(61801)+`<defs>${EDGES}${glow('tnh',[.3,'#ff7a59',.55],[1,'#ff7a59',0])}${glow('tnq',[0,'#ffffff'],[.18,'#fff3dc',.95],[.5,'#ffc49a',.35],[1,'#ff7a59',0])}</defs><g id="tng"></g>`;
-// The black hole with its gas: the far half of the ring goes behind it, the near half in front
-const tnHole=(x,y,r,sec,inside='')=>{
-  const F=.17,half=f=>[[1.3,1.55,'#fff0d8'],[1.55,1.85,'#ffc07a'],[1.85,2.2,'#ff8a5c'],[2.2,2.5,'#c4484e']].map(([a,b,c])=>`<path d="M${(-b*r).toFixed(1)} 0A${(b*r).toFixed(1)} ${(b*r*F).toFixed(1)} 0 0 ${f} ${(b*r).toFixed(1)} 0L${(a*r).toFixed(1)} 0A${(a*r).toFixed(1)} ${(a*r*F).toFixed(1)} 0 0 ${1-f} ${(-a*r).toFixed(1)} 0Z" fill="${c}" stroke="${c}"/>`).join('');
-  const spots=front=>Array.from({length:26},(_,i)=>{const o=1.36+1.05*rnd(i+61900),a=rnd(i+61950)*6.283+sec*1.1/o**1.5;return Math.sin(a)>0===front?`<ellipse cx="${(o*r*Math.cos(a)).toFixed(1)}" cy="${(o*r*F*Math.sin(a)).toFixed(1)}" rx="${(r*.075).toFixed(1)}" ry="${(r*.014).toFixed(1)}" fill="#fff" opacity=".6"/>`:''}).join('');
-  return`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${(r*2.1).toFixed(1)}" fill="url(#tnh)"/>${half(1)}${spots(false)}<circle r="${(r*1.12).toFixed(1)}" fill="#ff9a6a"/><circle r="${(r*1.05).toFixed(1)}" fill="#ffe6c4"/><circle r="${r.toFixed(1)}" fill="#050205"/>${inside}${half(0)}${spots(true)}</g>`;
-};
+$('tn').innerHTML=sky(61801)+`<defs>${EDGES}${glow('dkh',[.3,'#ff7a59',.55],[1,'#ff7a59',0])}${glow('tnq',[0,'#ffffff'],[.18,'#fff3dc',.95],[.5,'#ffc49a',.35],[1,'#ff7a59',0])}</defs><g id="tng"></g>`;
 const tnEarth=(x,y,r,sec)=>planet(2,x,y,r,sec);
 const tnZoom=(t,sec)=>{
   const out=ease(clamp((t-TNSWAP-.03)/(TNFAR-TNSWAP-.05))),z=Math.exp(Math.log(TNEND)*out),R=TNR/TNEND*z,gone=ease(clamp((t-TNSWAP)/.03)),F=.6;
@@ -54,25 +48,25 @@ const tnZoom=(t,sec)=>{
     ${out>.7?`<circle r="250" fill="#6fd0c8" opacity="${(.75*clamp((out-.7)/.3)).toFixed(2)}"/>`:''}${gone<1?`<circle r="24" fill="#ff7a59" opacity="${(.35*(1-gone)).toFixed(2)}"/><circle r="${(15*(1-gone)).toFixed(1)}" fill="#ffd98a"/>`:''}</g>`;
   const mark=ease(clamp((t-TNFAR+.07)/.05));
   return(gone>0?`<rect x="-700" y="-900" width="2000" height="2200" fill="#050205" opacity="${(gone*(1-clamp((out-.6)/.05))).toFixed(2)}"/>`:'')
-    +(out>.5?tnHole(TNX,TNY,R,sec,worlds):`<g transform="translate(${TNX} ${TNY})">${worlds}</g>`)
+    +(out>.5?diskHole(TNX,TNY,R,sec,worlds):`<g transform="translate(${TNX} ${TNY})">${worlds}</g>`)
     +(mark?`<g opacity="${mark.toFixed(2)}"><path d="M${TNX+6} ${TNY-8}L382 52" stroke="#6fd0c8" stroke-width="2.5"/><text x="388" y="48" style="fill:#6fd0c8">All our planets</text></g>`:'')
     +`<text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">${t<TNSWAP?'Our Solar System':out<.05?'Swap!':out<.9?'Zooming out…':'TON 618'}</text>`;
 };
 const tnLight=(t,sec)=>{
   const k=clamp((t-TNFAR-.03)/(TNFALL-TNFAR-.06)),x=mix(-TNR,TNR,k),day=k*9.3;
-  return tnHole(TNX,TNY,TNR,sec,`<circle r="3.5" fill="#6fd0c8"/><path d="M${-TNR} -26H${x.toFixed(1)}" stroke="#ffd98a" stroke-width="4" stroke-linecap="round"/><circle cx="${x.toFixed(1)}" cy="-26" r="7" fill="#fff"/>`)+`${day<1?'':`<text x="${TNX}" y="40" text-anchor="middle">Day ${Math.floor(day)}</text>`}<text x="24" y="342">${k<1?'Light flies across…':'More than 9 days!'}</text>`;
+  return diskHole(TNX,TNY,TNR,sec,`<circle r="3.5" fill="#6fd0c8"/><path d="M${-TNR} -26H${x.toFixed(1)}" stroke="#ffd98a" stroke-width="4" stroke-linecap="round"/><circle cx="${x.toFixed(1)}" cy="-26" r="7" fill="#fff"/>`)+`${day<1?'':`<text x="${TNX}" y="40" text-anchor="middle">Day ${Math.floor(day)}</text>`}<text x="24" y="342">${k<1?'Light flies across…':'More than 9 days!'}</text>`;
 };
 const tnFall=(t,sec)=>{
   // Earth falls to the middle, and it is stretched only at the very end. The calendar shows how many days are left
   const k=clamp((t-TNFALL-.03)/(TNSAFE-TNFALL-.07)),f=k**1.7,x=mix(505,170,f),long=1+4*clamp((k-.78)/.2)**2,thin=1/long**1.2,left=Math.ceil(7*(1-k)),gone=clamp((k-.97)/.03);
-  return`<rect x="-700" y="-900" width="2000" height="2200" fill="#050205"/><g fill="none" stroke="#ff9a6a">${[0,1,2,3,4].map(i=>{const q=1-((sec*.12+i/5)%1);return`<circle cx="150" cy="${TNY}" r="${(8+360*q).toFixed(1)}" stroke-width="2" opacity="${(.4*(1-q)).toFixed(2)}"/>`}).join('')}</g><circle cx="150" cy="${TNY}" r="24" fill="url(#tnh)"/><circle cx="150" cy="${TNY}" r="4" fill="#ffeee2"/>
+  return`<rect x="-700" y="-900" width="2000" height="2200" fill="#050205"/><g fill="none" stroke="#ff9a6a">${[0,1,2,3,4].map(i=>{const q=1-((sec*.12+i/5)%1);return`<circle cx="150" cy="${TNY}" r="${(8+360*q).toFixed(1)}" stroke-width="2" opacity="${(.4*(1-q)).toFixed(2)}"/>`}).join('')}</g><circle cx="150" cy="${TNY}" r="24" fill="url(#dkh)"/><circle cx="150" cy="${TNY}" r="4" fill="#ffeee2"/>
   <g transform="translate(${x.toFixed(1)} ${TNY}) scale(${(long*(1-gone)).toFixed(3)} ${(thin*(1-gone)).toFixed(3)})">${tnEarth(0,0,34,sec)}</g>
   <g transform="translate(${TNX+10} 26)"><rect width="92" height="84" rx="12" fill="#ffeee2"/><path d="M0 24V12Q0 0 12 0H80Q92 0 92 12V24Z" fill="#ff7a59"/><text x="46" y="68" text-anchor="middle" style="fill:#2a0a10;font-size:38px">${left}</text></g><text x="${TNX+114}" y="78">${left===1?'day left':'days left'}</text>
   <text x="24" y="342">${k<.82?'Earth falls to the middle':k<1?'Stretched like a noodle!':'The end'}</text>`;
 };
 const tnSafe=(t,sec)=>{
   const k=ease(clamp((t-TNSAFE-.03)/.1)),x=mix(210,480,k),beam=.96+.04*Math.sin(sec*1.4);
-  return`<circle cx="110" cy="130" r="${(mix(150,118,k)*beam).toFixed(1)}" fill="url(#tnq)"/><g transform="translate(110 130) scale(${mix(1,.35,k).toFixed(3)})">${tnHole(0,0,26,sec)}</g>
+  return`<circle cx="110" cy="130" r="${(mix(150,118,k)*beam).toFixed(1)}" fill="url(#tnq)"/><g transform="translate(110 130) scale(${mix(1,.35,k).toFixed(3)})">${diskHole(0,0,26,sec)}</g>
   <path d="M150 ${TNY+72}H${(x-6).toFixed(1)}M162 ${TNY+64}l-12 8l12 8M${(x-18).toFixed(1)} ${TNY+64}l12 8l-12 8" fill="none" stroke="#6fd0c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="310" y="${TNY+106}" text-anchor="middle" style="fill:#6fd0c8" opacity="${clamp(k*3-2).toFixed(2)}">160 light-years</text>
   ${tnEarth(x,TNY,38,sec)}<path d="M${(x+10).toFixed(1)} ${TNY-37}A38 38 0 0 1 ${(x+4).toFixed(1)} ${TNY+38}A46 46 0 0 0 ${(x+10).toFixed(1)} ${TNY-37}Z" fill="#110610" opacity=".5"/><text x="24" y="342">${k<.95?'Earth moves away…':'Safe, and nice and bright!'}</text>`;
 };

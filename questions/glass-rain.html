@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when it rains glass? · What Happens When… Space</title>
+<meta name="description" content="The planet HD 189733 b looks as blue as an ocean. But in its super fast wind, glass may be raining sideways!">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../faraway-planets.html">Faraway planets</a></nav>
+<main>
+<section class="band q" id="glass-rain"><div class="in">
+<div class="pic"><svg id="gl" viewBox="0 0 600 360" role="img" aria-label="A deep blue planet close to its orange star. A robot with an umbrella flies into its clouds, and little pieces of glass rush past sideways. A picture shows that the wind is 9 times faster than a plane. Tiny grains like sand get so hot that they turn into glass. At the end the robot holds its nose, because the planet smells like rotten eggs."></svg>
+<div class="ctl"><div class="row"><label for="glr">Drag to fly into the storm</label><button id="glb" type="button">Play</button></div><input id="glr" type="range" min="0" max="100" step="0.1" value="0"><output for="glr" id="glo"></output></div></div>
+<div><h1>What happens when it rains glass?</h1>
+<p>Far away there is a planet as blue as the sea. Its name is <b>HD 189733 b</b>. But don't pack your swimsuit! There is no ocean there. It's a giant ball of hot gas, a bit bigger than Jupiter.</p>
+<div class="big">Glass rain, flying sideways</div>
+<p><b>Why glass?</b> High in its clouds there are tiny grains made of almost the same stuff as sand. On Earth, people melt sand to make glass. This planet is about 1,000 °C hot, so scientists think that glass may rain there.</p>
+<p><b>Why sideways?</b> Because of the wind! It blows at about 8,000 km an hour. That's 9 times faster than a plane. An umbrella wouldn't help at all!</p>
+<p><b>Why is it so blue?</b> The same tiny grains bounce blue light back into space. So the pretty color comes from the glassy clouds!</p>
+<p><b>What does it smell like?</b> Rotten eggs! In 2024, scientists found a stinky gas in its air with the Webb telescope.</p>
+<p><b>Why is it so hot?</b> It's very close to its star. A whole year there lasts only about 2 days. And one side always faces the star, so there it is always day.</p>
+<p><b>Has anybody seen the rain?</b> No. Telescopes can measure the planet's color, heat and gases, but it's too far away to see the weather. So the glass rain is a good guess.</p>
+<p class="wow">Don't worry: this planet is 64 light-years away. On Earth, rain is only water!</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.nasa.gov/image-article/rains-of-terror-exoplanet-hd-189733b/">NASA, rains of terror</a> · <a href="https://science.nasa.gov/missions/hubble/nasa-hubble-finds-a-true-blue-planet/">NASA, Hubble finds a true blue planet</a> · <a href="https://hub.jhu.edu/2024/07/08/rotten-egg-exoplanet-hydrogen-sulfide/">Johns Hopkins University, the smell of rotten eggs</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Glass rain: the blue planet (until GLSTORM), a robot in the storm (until GLSAND), how sand turns into glass (until GLNOSE), the smell
+const GLSTORM=.24,GLSAND=.58,GLNOSE=.8;
+const GLBITS=Array.from({length:90},(_,i)=>({x:rnd(i+51100),y:rnd(i+51300),r:5+11*rnd(i+51500),v:.7+.7*rnd(i+51700),c:['#e8fbff','#a9e4f5','#ffffff','#7cc4ee'][i%4],a:rnd(i+51900)*40-20}));
+$('gl').innerHTML=sky(51012)+`<defs>${glow('glh',[.4,'#ffb27a',.7],[1,'#ff7a59',0])}${glow('glf',[0,'#fff0b0'],[.4,'#ff9a4a',.8],[1,'#ff7a59',0])}<linearGradient id="gls" x2="0" y2="1"><stop offset="0" stop-color="#0e1f5e"/><stop offset="1" stop-color="#2f6fd0"/></linearGradient><clipPath id="glc"><circle r="100"/></clipPath></defs><g id="glg"></g>`;
+const glShard=(x,y,r,c,a=0)=>`<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})" d="M${-r} 0L${(-r*.2).toFixed(1)} ${(-r*.36).toFixed(1)}L${r} ${(-r*.08).toFixed(1)}L${(r*.1).toFixed(1)} ${(r*.32).toFixed(1)}Z" fill="${c}" stroke="#fff" stroke-width="1" stroke-opacity=".6"/>`;
+const glPlanet=(x,y,r,sec)=>`<circle cx="${x}" cy="${y}" r="${(r*1.07).toFixed(1)}" fill="#8fc4ff" opacity=".25"/><g transform="translate(${x} ${y}) scale(${(r/100).toFixed(3)})"><g clip-path="url(#glc)"><circle r="100" fill="#1f56c4"/>${[-72,-44,-14,18,46,74].map((h,i)=>`<path d="M${Array.from({length:27},(_,k)=>{const q=-104+k*8;return`${q} ${(h+4*Math.sin(q*.05+i*2-sec*(1.2+i%3*.4))).toFixed(1)}`}).join('L')}" fill="none" stroke="${['#4f8bea','#163f9c','#7fb2ff'][i%3]}" stroke-width="${[14,10,7][i%3]}" opacity=".8"/>`).join('')}<path d="M40-100A100 100 0 0 1 40 100A130 130 0 0 0 40-100Z" fill="#0a1238" opacity=".45"/></g></g>`;
+const glLook=(t,sec)=>`<circle cx="70" cy="150" r="96" fill="url(#glh)"/><circle cx="70" cy="150" r="52" fill="#ffc07a"/>${glPlanet(382,158,104,sec)}<text x="24" y="342">${t<.1?'As blue as the sea!':'But there is no sea'}</text>`;
+const glStorm=(t,sec)=>{
+  const k=ease(clamp((t-GLSTORM-.02)/.08)),race=ease(clamp((t-GLSTORM-.17)/.03)),run=ease(clamp((t-GLSTORM-.19)/.08));
+  const bits=front=>GLBITS.map((b,i)=>i/90<k&&i%3===0===front?glShard((b.x*1300+sec*430*b.v)%1300-350,b.y*620-130,b.r*(front?1.25:.8),b.c,b.a*.4):'').join('');
+  const streak=Array.from({length:14},(_,i)=>{const y=-120+i*46+8*Math.sin(i*3),x=(rnd(i+52100)*1300+sec*520)%1300-350;return`<path d="M${x.toFixed(1)} ${y.toFixed(1)}h${(70+80*rnd(i+52300)).toFixed(0)}" stroke="#bfe0ff" stroke-width="3" stroke-linecap="round" opacity="${(.35*k).toFixed(2)}"/>`}).join('');
+  const lean=10+14*k+2*Math.sin(sec*9)*k,rx=210+5*Math.sin(sec*6)*k,ry=150+6*Math.sin(sec*2.3);
+  // The wind blows from the left and has turned the umbrella inside out
+  const brolly=k<.5?'<path d="M34-26L58-92" stroke="#ffd98a" stroke-width="5" stroke-linecap="round"/><path d="M14-108Q66-150 112-72Q96-84 84-76Q72-94 58-90Q46-104 34-98Q24-110 14-108Z" fill="#ff7a59"/>':'<path d="M34-26L66-84" stroke="#ffd98a" stroke-width="5" stroke-linecap="round"/><path d="M66-84Q60-122 92-146Q94-120 106-112Q104-94 126-88Q128-72 146-62Q104-52 66-84Z" fill="#ff7a59"/>';
+  return`<rect x="-400" y="-800" width="1400" height="2300" fill="url(#gls)"/><g fill="#5f96e8" opacity=".35">${[[60,60,120,26],[330,250,170,34],[520,90,130,28],[180,310,150,24]].map(([x,y,a,b],i)=>`<ellipse cx="${((x+sec*60*(1+i%2))%900-150).toFixed(1)}" cy="${y}" rx="${a}" ry="${b}"/>`).join('')}</g>${streak}${bits(false)}
+  <g transform="translate(${rx.toFixed(1)} ${ry.toFixed(1)}) rotate(${lean.toFixed(1)})">${robot(0,0,1,'M-22-2l-13 10M22-2l12-24')}${brolly}</g>${bits(true)}
+  ${race?`<g opacity="${race.toFixed(2)}"><rect x="24" y="222" width="552" height="88" rx="16" fill="#110a2e" opacity=".88"/><text x="40" y="256">Plane</text><rect x="128" y="240" width="${(47*run).toFixed(1)}" height="18" rx="9" fill="#ffd98a"/><text x="40" y="294">Wind</text><rect x="128" y="278" width="${(424*run).toFixed(1)}" height="18" rx="9" fill="#6fd0c8"/><text x="190" y="256" opacity="${run.toFixed(2)}" style="fill:#ffd98a">900 km/h</text><text x="540" y="295" text-anchor="end" opacity="${run>.95?1:0}" style="fill:#0b2a2c">8,000 km/h</text></g>`:''}
+  <text x="24" y="342" stroke="#0e1f5e" stroke-width="6" paint-order="stroke">${k<.5?'Into the clouds…':race<.5?'It rains glass, sideways!':'9 times faster than a plane'}</text>`;
+};
+const glSand=(t,sec)=>{
+  const s=q=>ease(clamp((t-GLSAND-.02-q*.045)/.035)),arrow=(x,o)=>`<path d="M${x} 160h40m-13-12l13 12l-13 12" fill="none" stroke="#e0bfc0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="${o.toFixed(2)}"/>`,flick=1+.06*Math.sin(sec*7);
+  return`<g opacity="${s(0).toFixed(2)}"><path d="M34 210Q100 108 166 210Z" fill="#e8c07a"/>${Array.from({length:40},(_,i)=>{const u=rnd(i+52500)*2-1,h=rnd(i+52700)*(1-Math.abs(u))*78;return`<circle cx="${(100+u*60).toFixed(1)}" cy="${(206-h*.9).toFixed(1)}" r="2.6" fill="${i%2?'#c9985a':'#ffe9b8'}"/>`}).join('')}<text x="100" y="250" text-anchor="middle">Sand</text></g>
+  ${arrow(184,s(1))}<g opacity="${s(1).toFixed(2)}"><circle cx="300" cy="162" r="${(72*flick).toFixed(1)}" fill="url(#glf)" opacity=".7"/><path transform="translate(300 206) scale(${flick.toFixed(3)})" d="M0 0Q-42-6-34-46Q-26-34-20-34Q-26-72 6-96Q4-66 20-54Q26-62 24-72Q46-44 34-18Q24 0 0 0Z" fill="#ff7a59"/><path transform="translate(300 206) scale(${(2-flick).toFixed(3)})" d="M0-2Q-24-6-18-30Q-6-28-2-52Q20-36 18-16Q12-2 0-2Z" fill="#ffd98a"/><text x="300" y="250" text-anchor="middle">1,000 °C</text></g>
+  ${arrow(384,s(2))}<g opacity="${s(2).toFixed(2)}">${[[470,130,26,-8],[530,160,22,12],[478,186,24,4],[528,116,16,-20]].map(([x,y,r,a],i)=>glShard(x+3*Math.sin(sec*2+i),y,r,['#a9e4f5','#e8fbff','#7cc4ee','#ffffff'][i],a)).join('')}${glint(488,120,10,.6+.4*Math.sin(sec*4))}<text x="502" y="250" text-anchor="middle">Glass</text></g><text x="24" y="342">Hot sand turns into glass</text>`;
+};
+const glNose=(t,sec)=>{
+  const k=ease(clamp((t-GLNOSE-.03)/.06));
+  return`${glPlanet(150,158,100,sec)}<g fill="none" stroke="#b6d65a" stroke-width="6" stroke-linecap="round" opacity="${(.85*k).toFixed(2)}">${[0,1,2].map(i=>{const x=262+i*34,o=(sec*.35+i*.33)%1;return`<path d="M${x} ${(196-o*30).toFixed(1)}q-12-16 0-32t0-32t0-32" opacity="${Math.sin(o*Math.PI).toFixed(2)}"/>`}).join('')}</g>
+  ${robot(450,196,1.5,k>.5?'M-22-2l-13 12M22-2q22-14-8-28':'M-22-2l-13 12M22-2l13 12')}${k>.5?'<circle cx="462" cy="150" r="8" fill="#e8e3ea"/>':''}
+  <g transform="translate(548 238) rotate(12)" opacity="${k.toFixed(2)}"><path d="M0-30C16-30 24-8 24 4A24 24 0 0 1-24 4C-24-8-16-30 0-30Z" fill="#d9dba0"/><path d="M-20-6l10 8l9-9l10 9l11-8" fill="none" stroke="#7a8a3a" stroke-width="4" stroke-linejoin="round"/><circle cx="-8" cy="14" r="4" fill="#9aa85a"/><circle cx="9" cy="12" r="3" fill="#9aa85a"/></g><text x="24" y="342">${k<.5?'Sniff, sniff…':'Rotten eggs!'}</text>`;
+};
+const drawGL=(t=$('glr').value/100,sec=0)=>{
+  $('glg').innerHTML=inTurn(t,[0,()=>glLook(t,sec)],[GLSTORM,()=>glStorm(t,sec)],[GLSAND,()=>glSand(t,sec)],[GLNOSE,()=>glNose(t,sec)]);
+  tell('glo',t<.1?'This faraway planet looks like a big blue ocean.':t<GLSTORM?'But it is a giant ball of hot gas, very close to its star.':t<GLSTORM+.17?'In its clouds, glass may be raining. The wind blows it sideways!':t<GLSAND?'The wind is about 9 times faster than a plane.'
+    :t<GLNOSE?'Tiny grains in the clouds are made of almost the same stuff as sand. When sand gets very hot, it turns into glass.':'And it stinks! Scientists found a gas there that smells like rotten eggs.');
+};
+player('gl',[[0,0],[3.5,.1],[7,GLSTORM-.02],[8.5,GLSTORM+.01],[11,GLSTORM+.09],[16,GLSTORM+.17],[18.5,GLSTORM+.27],[22,GLSAND],[24,GLSAND+.02],[28,GLSAND+.15],[31,GLNOSE],[32.5,GLNOSE+.03],[34,.9],[38,1],[39,1]],drawGL);
+}
+</script>
+</body>
+</html>

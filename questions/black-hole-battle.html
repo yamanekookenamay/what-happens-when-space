@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when TON 618 meets our galaxy's black hole? · What Happens When… Space</title>
+<meta name="description" content="Sagittarius A* is the giant black hole in the middle of our galaxy. TON 618 is one of the biggest black holes we know. Who wins?">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../black-holes.html">Black holes</a></nav>
+<main>
+<section class="band q" id="black-hole-battle"><div class="in">
+<div class="pic"><svg id="bb" viewBox="0 0 600 360" role="img" aria-label="Two black holes face each other: Sagittarius A* and TON 618. In three rounds we compare how heavy, how wide and how bright they are, and TON 618 wins every round. Then Sagittarius A* circles closer and closer and is swallowed, and ripples spread out. For TON 618 it was only a snack, like a gummy bear."></svg>
+<div class="ctl"><div class="row"><label for="bbr">Drag to start the battle</label><button id="bbb" type="button">Play</button></div><input id="bbr" type="range" min="0" max="100" step="0.1" value="0"><output for="bbr" id="bbo"></output></div></div>
+<div><h1>What happens when TON 618 meets our galaxy's black hole?</h1>
+<p>In the middle of our galaxy, the Milky Way, sits a giant black hole. It's called <b>Sagittarius A*</b>, and you say it "Sagittarius A-star". What's your guess: could it beat <a href="ton-618-sun.html">TON 618</a>?</p>
+<p><b>Round 1: Who is heavier?</b> Sagittarius A* is as heavy as 4 million Suns. That's a lot! But TON 618 is as heavy as about 40 billion Suns. That's almost 10,000 times more.</p>
+<p><b>Round 2: Who is wider?</b> The heavier a black hole is, the wider it is. If Sagittarius A* was a tiny poppy seed, TON 618 would be as big as a house!</p>
+<p><b>Round 3: Who is brighter?</b> Black holes are dark, but hot gas around them can glow. Our black hole eats very little, so its gas is dim. The gas around TON 618 shines brighter than 100 trillion Suns.</p>
+<div class="big">TON 618 wins 3 to 0!</div>
+<p><b>And what if they met?</b> They would circle each other, closer and closer. Then, gulp! They would become one black hole. The crash would shake space itself and send out ripples, called <a href="black-holes.html">gravitational waves</a>.</p>
+<p><b>Would TON 618 get much bigger?</b> No! By our calculation, for TON 618 this would be like you eating one gummy bear.</p>
+<p><b>Does our black hole win at anything?</b> Yes, it's our neighbor! It's about 27,000 light-years from us, and scientists even took a picture of it. It took them five years to put that picture together.</p>
+<p class="wow">Don't worry: these two will never meet. TON 618 is billions of light-years away. And our own black hole is much too far away to pull us in.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://en.wikipedia.org/wiki/Sgr_A*">Wikipedia, Sagittarius A*</a> · <a href="https://en.wikipedia.org/wiki/TON_618">Wikipedia, TON 618</a> · <a href="https://science.nasa.gov/svs/nasa-animation-sizes-up-the-universes-biggest-black-holes/">NASA, the biggest black holes</a> · <a href="https://www.astronomy.com/science/ask-astro-what-would-happen-if-two-supermassive-black-holes-merged/">Astronomy magazine, when two giant black holes merge</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Who wins? The two black holes (until BBONE), three rounds, the meeting (until BBSNACK), and what it means for TON 618
+const BBONE=.14,BBTWO=.29,BBTHREE=.44,BBMEET=.59,BBSNACK=.84;
+$('bb').innerHTML=sky(54013)+`<defs>${glow('dkh',[.3,'#ff7a59',.55],[1,'#ff7a59',0])}${glow('bbq',[0,'#ffffff'],[.2,'#fff3dc',.95],[.5,'#ffc49a',.35],[1,'#ff7a59',0])}</defs><g id="bbg"></g>`;
+const BBL=150,BBR=450; // left: Sagittarius A*, right: TON 618
+const bbNames=`<text x="${BBL}" y="42" text-anchor="middle">Sagittarius A*</text><text x="${BBR}" y="42" text-anchor="middle">TON 618</text>`;
+const bbDim=(x,y,r)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r*1.22).toFixed(1)}" fill="#c4703a"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#050205"/>`;
+const bbEyes=(x,y,s,mad=0)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(3)})"><circle cx="-14" r="9" fill="#ffeee2"/><circle cx="14" r="9" fill="#ffeee2"/><circle cx="-12" cy="1" r="4.5" fill="#2a0a10"/><circle cx="12" cy="1" r="4.5" fill="#2a0a10"/>${mad?'<path d="M-25-13L-5-6M25-13L5-6" stroke="#ff9a6a" stroke-width="5" stroke-linecap="round"/>':''}</g>`;
+const bbIntro=(t,sec)=>{
+  const pop=ease(clamp((t-.04)/.03));
+  return bbNames+bbDim(BBL,160,46)+bbEyes(BBL,150,.95,1)+diskHole(BBR,160,40,sec)+bbEyes(BBR,145,.8,1)+`<text transform="translate(276 176) scale(${(pop*(1+.05*Math.sin(sec*4))).toFixed(3)})" text-anchor="middle" style="font:400 46px 'Lilita One',Impact,sans-serif;fill:#ff7a59">VS</text><text x="24" y="342">Who wins?</text>`;
+};
+const bbScore=n=>`<g>${[0,1,2].map(i=>`<path transform="translate(${500+i*32} 332) scale(${i<n?1:.8})" d="M0-13L4-4L13-4L6 3L8 12L0 7L-8 12L-6 3L-13-4L-4-4Z" fill="${i<n?'#ffd98a':'#3a1730'}"/>`).join('')}</g>`;
+const bbRound=(from,n,title,left,right,l,r)=>(t,sec)=>{
+  const a=ease(clamp((t-from-.02)/.03)),b=ease(clamp((t-from-.055)/.03)),w=clamp((t-from-.09)/.015);
+  return`${bbNames}<g opacity="${a.toFixed(2)}">${l(sec)}<text x="${BBL}" y="272" text-anchor="middle" style="fill:#e0bfc0">${left}</text></g><g opacity="${b.toFixed(2)}">${r(sec)}<text x="${BBR}" y="272" text-anchor="middle" style="fill:#ffd98a">${right}</text></g>${w?`<rect x="${BBR-128}" y="56" width="256" height="230" rx="20" fill="none" stroke="#ffd98a" stroke-width="4" opacity="${w}"/>`:''}${bbScore(n-1+(w>.5?1:0))}<text x="24" y="342">Round ${n}: ${title}</text>`;
+};
+// Weights hanging on two scales, a seed and a house, a dim glow and a bright one
+const bbKilo=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-30 40L-22-14H22L30 40Z" fill="${c}"/><circle cy="-24" r="11" fill="none" stroke="${c}" stroke-width="7"/></g>`;
+const bbHeavy=bbRound(BBONE,1,'heavier','4 million Suns','40 billion Suns',()=>bbKilo(BBL,206,.5,'#c4703a'),()=>bbKilo(BBR,166,1.75,'#ff7a59'));
+const bbWide=bbRound(BBTWO,2,'wider','a poppy seed','a house',()=>`<circle cx="${BBL}" cy="222" r="2.5" fill="#ffeee2"/><path d="M${BBL} 168v36m-9-10l9 10l9-10" fill="none" stroke="#6fd0c8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,
+  ()=>`<g transform="translate(${BBR} 228)"><rect x="-70" y="-84" width="140" height="84" fill="#ffc49a"/><path d="M-88-80L0-152L88-80Z" fill="#d43d51"/><rect x="-14" y="-46" width="28" height="46" rx="3" fill="#7a4636"/><g fill="#6fd0c8"><rect x="-56" y="-62" width="28" height="26" rx="3"/><rect x="28" y="-62" width="28" height="26" rx="3"/></g><rect x="40" y="-140" width="18" height="42" fill="#c08a68"/></g>`);
+const bbBright=bbRound(BBTHREE,3,'brighter','very dim','100 trillion Suns',()=>bbDim(BBL,160,20),sec=>`<circle cx="${BBR}" cy="160" r="${(118+4*Math.sin(sec*1.6)).toFixed(1)}" fill="url(#bbq)"/>${diskHole(BBR,160,20,sec)}`);
+const bbMeet=(t,sec)=>{
+  // The small one is drawn much too big, or nobody could see it
+  const k=clamp((t-BBMEET-.03)/.13),q=k*k,X=300,Y=160,R=74,o=mix(236,58,q),a=2.6+q*17+sec*.3,x=X+o*Math.cos(a),y=Y+o*.42*Math.sin(a),s=1-ease(clamp((k-.86)/.14)),back=Math.sin(a)<0,small=s>.02?bbDim(x,y,13*s)+bbEyes(x,y-1,.34*s):'',wave=clamp((t-BBMEET-.155)/.075);
+  const rings=wave>0&&wave<1?[0,1,2,3].map(i=>{const r=80+520*wave-i*46;return r>78?`<ellipse cx="${X}" cy="${Y}" rx="${r.toFixed(1)}" ry="${(r*.62).toFixed(1)}" fill="none" stroke="#6fd0c8" stroke-width="5" opacity="${((1-wave)*(1-i*.18)).toFixed(2)}"/>`:''}).join(''):'';
+  return`${rings}${back?small:''}${diskHole(X,Y,R,sec,bbEyes(0,-26,1.2)+(k>.55&&k<1?`<ellipse cy="${(6).toFixed(0)}" rx="12" ry="9" fill="#ff7a59"/>`:k>=1?'<path d="M-14 0q14 14 28 0" fill="none" stroke="#ff9a6a" stroke-width="5" stroke-linecap="round"/>':''))}${back?'':small}<text x="24" y="342">${k<.6?'Closer and closer…':k<1?'Uh-oh!':'Gulp! Space shakes'}</text>`;
+};
+const bbSnack=(t,sec)=>{
+  const k=ease(clamp((t-BBSNACK-.02)/.03)),e=ease(clamp((t-BBSNACK-.05)/.04)),bear=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#ff5a6a"><circle cx="-8" cy="-22" r="5"/><circle cx="8" cy="-22" r="5"/><circle cy="-14" r="11"/><ellipse cy="6" rx="13" ry="14"/><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="0" r="5"/><circle cx="-9" cy="19" r="6"/><circle cx="9" cy="19" r="6"/><circle cx="-4" cy="-15" r="1.6" fill="#2a0a10"/><circle cx="4" cy="-15" r="1.6" fill="#2a0a10"/></g>`;
+  return diskHole(150,156,50,sec,bbEyes(0,-16,.8)+'<path d="M-10 4q10 10 20 0" fill="none" stroke="#ff9a6a" stroke-width="4" stroke-linecap="round"/>')+`<text x="300" y="178" text-anchor="middle" style="font:400 52px 'Lilita One',Impact,sans-serif;fill:#6fd0c8" opacity="${k.toFixed(2)}">=</text><g opacity="${k.toFixed(2)}">${kid(420,236,2.7,'#6fd0c8')}${e<1?bear(mix(520,428,e).toFixed(1),mix(170,144,e).toFixed(1),mix(1,.25,e).toFixed(2)):''}</g><text x="24" y="342">Only a snack, like a gummy bear!</text>`;
+};
+const drawBB=(t=$('bbr').value/100,sec=0)=>{
+  $('bbg').innerHTML=inTurn(t,[0,()=>bbIntro(t,sec)],[BBONE,()=>bbHeavy(t,sec)],[BBTWO,()=>bbWide(t,sec)],[BBTHREE,()=>bbBright(t,sec)],[BBMEET,()=>bbMeet(t,sec)],[BBSNACK,()=>bbSnack(t,sec)]);
+  tell('bbo',t<BBONE?'Sagittarius A* is the black hole in the middle of our galaxy. TON 618 is one of the biggest we know.':t<BBTWO?'TON 618 is almost 10,000 times heavier.':t<BBTHREE?'If Sagittarius A* was a poppy seed, TON 618 would be as big as a house.':t<BBMEET?'The gas around our black hole is dim. The gas around TON 618 is super bright!'
+    :t<BBMEET+.155?'They circle each other, closer and closer. (Here Sagittarius A* is drawn much too big.)':t<BBSNACK?'Gulp! Now there is only one black hole, and ripples run through space.':'TON 618 hardly gets bigger. It is like you eating one gummy bear.');
+};
+player('bb',[[0,0],[4,BBONE],[5.5,BBONE+.02],[9,BBONE+.12],[11,BBTWO],[12,BBTWO+.02],[15.5,BBTWO+.12],[17.5,BBTHREE],[18.5,BBTHREE+.02],[22,BBTHREE+.12],[24,BBMEET],[25,BBMEET+.03],[31,BBMEET+.16],[34,BBSNACK-.02],[35,BBSNACK],[37.5,.93],[40,1],[41,1]],drawBB);
+}
+</script>
+</body>
+</html>

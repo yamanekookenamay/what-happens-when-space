@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../site.css">
 </head>
 <body>
-<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../stars.html">Stars</a></nav>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../faraway-planets.html">Faraway planets</a></nav>
 <main>
 <section class="band q" id="zombie-planets"><div class="in">
 <div class="pic"><svg id="zp" viewBox="0 0 600 360" role="img" aria-label="A star explodes and leaves a tiny spinning star with a sleepy zombie face and two beams of light. The leftover dust around it becomes three planets: Draugr, Poltergeist and Phobetor. We compare how heavy they are, stand on Poltergeist under glowing lights in the sky, and see how the star wobbles because the planets pull on it."></svg>
@@ -17,7 +17,7 @@
 <div><h1>What happens when planets orbit a zombie star?</h1>
 <p>It's real! Far away, three planets circle a star that is already dead. The star exploded long ago, but its tiny core is still there. It spins, and two beams of light sweep around. A star like this is called a <a href="pulsar.html">pulsar</a>.</p>
 <div class="big">161 spins every second</div>
-<p>That's faster than a kitchen blender! In our picture the star spins much more slowly.</p>
+<p>A washing machine spins only about 20 times a second! In our picture the star spins much more slowly.</p>
 <p><b>Why zombies?</b> The star is dead, but it still moves. So people named it Lich, like an undead wizard, and gave the planets spooky names too:</p>
 <p><b>Draugr</b> is a zombie from old Norse stories. It's a little planet, only about as heavy as 2 Moons.<br><b>Poltergeist</b> is a noisy ghost. It's about 4 times heavier than Earth.<br><b>Phobetor</b> brings scary dreams in an old Greek and Roman story. It's about 4 times heavier than Earth too.</p>
 <p><b>How can a dead star have planets?</b> Scientists think that after the star died, a disk of leftovers swirled around it. The leftovers stuck together and became new planets. So these planets got a second chance!</p>
@@ -69,7 +69,7 @@ const zpSky=(t,sec)=>{
   const ribbon=(y,h,p,o)=>{const top=Array.from({length:25},(_,i)=>{const x=-300+i*50;return[x,y+16*Math.sin(x*.012+sec*.5+p)+9*Math.sin(x*.027-sec*.35+p)]});return`<path d="M${top.map(([x,v])=>`${x} ${(v-h).toFixed(1)}`).join('L')}L${top.reverse().map(([x,v])=>`${x} ${v.toFixed(1)}`).join('L')}Z" fill="url(#zpa)" opacity="${o}"/>`};
   return`<rect x="-300" y="-700" width="1200" height="2060" fill="#14102a"/><g fill="#ffeee2">${dots(50,600,220,25900)}</g>${ribbon(150,110,0,.9)}${ribbon(205,120,2,.7)}${zpStar(430,84,9,sec)}
   <path d="M-300 268Q-80 236 90 262T330 254T610 262T900 250V1000H-300Z" fill="#4f9c78"/><path d="M-300 304Q-60 280 150 300T600 292T900 300V1000H-300Z" fill="#37785c"/><g fill="#2c6049"><ellipse cx="400" cy="286" rx="34" ry="8"/><ellipse cx="520" cy="322" rx="44" ry="10"/><ellipse cx="300" cy="326" rx="26" ry="7"/></g>
-  <g transform="translate(150 ${(268+2*Math.sin(sec*2)).toFixed(1)})"><path d="M-12 14V24M12 14V24" stroke="#e8e3ea" stroke-width="6" stroke-linecap="round"/><rect x="-22" y="-14" width="44" height="30" rx="9" fill="#e8e3ea"/><path d="M-22-2l-13 10M22-2l12-16" stroke="#e8e3ea" stroke-width="5" stroke-linecap="round"/><rect x="-18" y="-46" width="36" height="28" rx="9" fill="#e8e3ea"/><rect x="-13" y="-40" width="26" height="15" rx="7" fill="#2a0a10"/><circle cx="-5" cy="-32" r="3" fill="#6fd0c8"/><circle cx="6" cy="-32" r="3" fill="#6fd0c8"/><path d="M0-46v-10" stroke="#e8e3ea" stroke-width="3"/><circle cy="-59" r="4" fill="#ff7a59"/></g>
+  ${robot(150,268+2*Math.sin(sec*2),1,'M-22-2l-13 10M22-2l12-16')}
   <text x="24" y="342">A robot on Poltergeist</text>`;
 };
 const zpFind=(t,sec)=>{

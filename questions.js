@@ -61,15 +61,21 @@ const TOPICS=[
   ['white-dwarf-sun',"The Sun becomes a white dwarf"],
   ['betelgeuse-sun',"Betelgeuse replaces the Sun"],
   ['every-star',"Every star replaces the Sun"],
-  ['zombie-planets',"Planets orbit a zombie star"],
-  ['egg-planet',"A star stretches a planet into an egg"],
+  ['fastest-pulsar',"A star spins 716 times a second"],
+  ['coldest-place',"Earth visits the coldest place in space"],
   ['neutron-star-spoon',"A spoon of neutron star lands on Earth"],
   ['neutron-star-crash',"Neutron stars collide"]
+]},
+{page:'faraway-planets',name:'Faraway planets',picture:'glass-rain',questions:[
+  ['glass-rain',"It rains glass"],
+  ['egg-planet',"A star stretches a planet into an egg"],
+  ['zombie-planets',"Planets orbit a zombie star"]
 ]},
 {page:'black-holes',name:'Black holes',picture:'black-holes',questions:[
   ['black-holes',"Black holes collide"],
   ['black-hole-visit',"A black hole visits us"],
   ['ton-618-sun',"TON 618 replaces the Sun"],
+  ['black-hole-battle',"TON 618 meets our galaxy's black hole"],
   ['black-hole-sun',"The Sun becomes a black hole"]
 ]},
 {page:'comets-and-galaxies',name:'Comets and galaxies',picture:'galaxy-crash',questions:[
