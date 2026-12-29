@@ -3,7 +3,7 @@
 // about: the name inside "More about …", where it needs another form
 // questions: [file name in questions/ and pictures/, short title]
 // The home page shows the first three of these under "New". Put a new question at the front. Names that are not in TOPICS yet are skipped
-const NEWEST=['hungry-planet','huge-io','jupiter-giant-crash','every-star','galaxy-crash','comet-home'];
+const NEWEST=['ton-618-sun','zombie-planets','egg-planet','magnetar-moon','hungry-planet','huge-io','jupiter-giant-crash','every-star','galaxy-crash','comet-home'];
 const TOPICS=[
 {page:'earth',name:'Earth',picture:'earth-rings',questions:[
   ['dark-earth',"Earth goes dark"],
