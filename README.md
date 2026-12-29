@@ -5,7 +5,7 @@ A space website for curious kids: https://yamanekookenamay.github.io/what-happen
 Plain HTML, no build step. GitHub Pages serves the `main` branch as it is.
 
 - `index.html`: the home page with the topics. Old links such as `#dark-earth` jump from here to the right question.
-- `earth.html`, `moon.html`, `planets.html`, `stars.html`, `black-holes.html`, `comets-and-galaxies.html`: one page per topic.
+- `earth.html`, `moon.html`, `planets.html`, `stars.html`, `black-holes.html`, `comets-and-galaxies.html`: one page per topic. `planets.html` is the Solar System topic: it kept its old address so that links still work.
 - `questions/`: one page per question, with its text, its animation and its sources.
 - `questions.js`: the list of all questions. The cards on every page are built from it.
 - `pages.js`: builds the cards. `drawing.js`: drawing helpers that several questions share. `site.css`: the look.
@@ -16,7 +16,7 @@ Plain HTML, no build step. GitHub Pages serves the `main` branch as it is.
 
 1. Copy a page in `questions/` and change the title, the description, the text, the animation and the sources.
    The animation's drawing function must be named `draw` plus capital letters, such as `drawGX`: the video maker looks for it.
-2. Add a line with the file name and a short title to its topic in `questions.js`.
+2. Add a line with the file name and a short title to its topic in `questions.js`, and put the file name at the front of `NEWEST` there: the home page shows the first three under "New".
 3. Make the card picture: `node tools/picture.mjs <file name> <slider position in percent>`.
 4. Add the address to `sitemap.xml`.
 
