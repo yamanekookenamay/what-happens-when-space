@@ -41,6 +41,7 @@ const TOPICS=[
   ['brown-jupiter',"Mars hits Jupiter"],
   ['saturn-jupiter',"Saturn hits Jupiter"],
   ['jupiter-giant-crash',"Jupiter hits the biggest planet"],
+  ['hungry-planet',"A hungry planet eats Jupiter"],
   ['earth-venus-swap',"Earth and Venus swap places"],
   ['earth-neptune-swap',"Earth and Neptune swap places"],
   ['planets-line-up',"All the planets line up"],
