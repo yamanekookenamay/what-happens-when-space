@@ -8,7 +8,7 @@ const topics=document.getElementById('topics');
 if(topics)topics.innerHTML=TOPICS.map(t=>card(t.page+'.html',t.picture,t.name,t.questions.length+' questions')).join('');
 
 const newest=document.getElementById('newest');
-if(newest)newest.innerHTML=cards(NEWEST.slice(0,3).map(id=>TOPICS.flatMap(t=>t.questions).find(q=>q[0]===id)));
+if(newest)newest.innerHTML=cards(NEWEST.map(id=>TOPICS.flatMap(t=>t.questions).find(q=>q[0]===id)).filter(Boolean).slice(0,3));
 
 const list=document.getElementById('questions');
 if(list)list.innerHTML=cards(TOPICS.find(t=>t.page===list.dataset.topic).questions);
