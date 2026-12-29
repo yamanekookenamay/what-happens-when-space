@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when every star replaces the Sun? · What Happens When… Space</title>
+<meta name="description" content="Five stars take turns in the Sun's place. With a small red one Earth freezes, with a bright one the oceans turn into steam, and the biggest one swallows us.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../stars.html">Stars</a></nav>
+<main>
+<section class="band q" id="every-star"><div class="in">
+<div class="pic"><svg id="es" viewBox="0 0 600 360" role="img" aria-label="A house by the sea with the Sun in the sky. Then other stars take the Sun's place. With Proxima Centauri everything freezes. With Sirius the sea turns into steam. Arcturus is a huge orange ball and the ground is dry and hot. Rigel fills a big part of the sky and the rock melts. With Betelgeuse, Earth is inside the star. At the end, 18 of 24 stars are small and red."></svg>
+<div class="ctl"><div class="row"><label for="esr">Drag to swap the stars</label><button id="esb" type="button">Play</button></div><input id="esr" type="range" min="0" max="100" step="0.1" value="0"><output for="esr" id="eso"></output></div></div>
+<div><h1>What happens when every star replaces the Sun?</h1>
+<p>There are far too many stars to try them all. So let's pick five famous ones and give each a turn in the Sun's place! Earth stays where it is. What's your guess: which star would be good for us?</p>
+<p><b>Proxima Centauri</b> is the nearest star after the Sun. It's a small red star, called a red dwarf. We would get about 600 times less light. The sea would freeze, and after a while it would get so cold that even the air would freeze and fall like snow!</p>
+<p><b>Sirius</b> is the brightest star in our night sky. We would get 25 times more light, and the oceans would turn into steam.</p>
+<p><b>Arcturus</b> is an orange giant. It would look 25 times wider than the Sun does today! By our calculation, the ground would get hotter than 600 °C. That's hotter than a pizza oven.</p>
+<p><b>Rigel</b> is a blue supergiant, about 120,000 times brighter than the Sun. It would almost reach the path of Mercury. Rock would melt, and then even turn into gas!</p>
+<p><b>Betelgeuse</b> is so big that Earth would be <a href="betelgeuse-sun.html">inside the star</a>.</p>
+<div class="big">Too cold, too hot, too big!</div>
+<p><b>Could we save Earth?</b> Yes, by moving it. These are our calculations for getting as much light as today:</p>
+<p>Proxima Centauri: 25 times closer. A year would last only 8 days!<br>Sirius: 5 times farther, almost as far as Jupiter.<br>Arcturus: 13 times farther, past Saturn.<br>Rigel: about 350 times farther, way past Neptune.<br>Betelgeuse: about 300 times farther.</p>
+<p><b>And what about all the other stars?</b> About 3 out of 4 stars in our galaxy are red dwarfs, like Proxima Centauri. So with most stars, Earth would freeze. But you can't see even one red dwarf at night without a telescope, because they are so dim.</p>
+<p class="wow">Our Sun is just right for the place where we live. Red dwarfs have one superpower, though: they save their fuel. Proxima Centauri can shine for about 4 trillion years. That's hundreds of times longer than our Sun!</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos. In the sky, the stars are as big as they would really look from Earth, but their glow and their colors are stronger.</p>
+<p>Where the facts come from: <a href="https://en.wikipedia.org/wiki/Proxima_Centauri">Wikipedia, Proxima Centauri</a> · <a href="https://en.wikipedia.org/wiki/Sirius">Wikipedia, Sirius</a> · <a href="https://en.wikipedia.org/wiki/Arcturus">Wikipedia, Arcturus</a> · <a href="https://en.wikipedia.org/wiki/Rigel">Wikipedia, Rigel</a> · <a href="https://www.sci.news/astronomy/betelgeuse-size-distance-08957.html">Sci.News, the size of Betelgeuse</a> · <a href="https://earthsky.org/astronomy-essentials/what-is-a-red-dwarf-star-most-common/">EarthSky, red dwarfs</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Every star in the Sun's place, seen from the ground. wide: how wide the star looks from Earth, in degrees (true to its real size)
+const ESX=380,ESY=118,ESDEG=9,ESEND=290; // ESX, ESY: the star; ESDEG: picture units per degree; ESEND: where the picture stops and the words begin
+const ESWORLDS=[
+  {name:'The Sun',light:'Light like today',wide:.53,star:[255,217,138],dot:7,top:[62,140,200],low:[176,218,232],land:[105,179,107],sea:[47,143,176]},
+  {name:'Proxima Centauri',light:'600× less light',wide:.087,star:[232,84,60],dot:4,top:[14,8,26],low:[52,26,48],land:[196,204,226],sea:[142,164,200],cold:1,dark:1},
+  {name:'Sirius',light:'25× more light',wide:.91,star:[240,246,255],dot:9,top:[84,136,206],low:[214,226,244],land:[190,160,104],sea:[96,160,184],steam:1,dry:.35},
+  {name:'Arcturus',light:'170× more light',wide:13.6,star:[255,160,96],dot:12,top:[112,40,30],low:[236,132,78],land:[120,62,44],sea:[84,42,36],dry:1,crack:.55},
+  {name:'Rigel',light:'120,000× more light',wide:40.3,star:[150,192,255],dot:15,top:[52,66,150],low:[186,202,255],land:[142,46,30],sea:[255,142,52],dry:1,crack:1,melt:1},
+  {name:'Betelgeuse',light:'Inside the star!',wide:60,star:[255,122,69],dot:19,top:[120,30,24],low:[255,122,69],land:[142,46,30],sea:[255,142,52],dry:1,crack:1,melt:1,inside:1}
+];
+const ESFLAKES=Array.from({length:60},(_,i)=>({x:rnd(i+81100)*600,y:rnd(i+81300),r:1.5+2*rnd(i+81500),v:.05+.06*rnd(i+81700)}));
+const ESSPOTS=Array.from({length:18},(_,i)=>({x:rnd(i+82100)*600,y:rnd(i+82300)*290,r:24+46*rnd(i+82500),p:rnd(i+82700)*6.283}));
+const ESBIG=[2,7,9,16,18,23]; // 6 of the 24 stars at the end are not red dwarfs
+const ESALL=Array.from({length:24},(_,i)=>{const n=ESBIG.indexOf(i);return{x:58+i%6*97+34*(rnd(i+83100)-.5),y:44+Math.floor(i/6)*68+24*(rnd(i+83300)-.5),r:n<0?5+2*rnd(i+83500):[13,17,12,22,14,12][n],c:n<0?[232,84,60]:[[255,217,138],[150,192,255],[255,217,138],[255,160,96],[255,250,240],[255,190,120]][n]}});
+$('es').innerHTML=sky(8101)+`<defs><clipPath id="esk"><rect width="600" height="${ESEND}"/></clipPath>${glow('esi',[0,'#ffd08a'],[.6,'#ff8a4c'],[1,'#d8452f'])}</defs><g id="esg"></g>`;
+const drawES=(t=$('esr').value/100,sec=0)=>{
+  const u=t*6,i=Math.min(5,Math.floor(u)),f=ease(clamp((u-i-.25)/.5)),A=ESWORLDS[i],B=ESWORLDS[Math.min(5,i+1)],all=i===5?f:0,now=f<.5?A:B;
+  const v=k=>mix(A[k]||0,B[k]||0,f),c=k=>tint(A[k],B[k],f),fix=x=>x.toFixed(2);
+  const r=Math.exp(mix(Math.log(A.wide),Math.log(B.wide),f))*ESDEG/2,star=c('star'),cold=v('cold'),dry=v('dry'),melt=v('melt'),steam=Math.max(v('steam'),melt*.8),shine=mix(30,14,cold)+3*Math.sin(sec*2);
+  const land=c('land'),sea=c('sea'),alive=clamp(1-dry*1.3);
+  const wave=y=>Array.from({length:21},(_,k)=>`${-300+k*40} ${(y+2.5*(1-cold)*Math.sin(k*1.3+sec*1.6+y)).toFixed(1)}`).join('L');
+  const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0v-14" stroke="#6b3a2e" stroke-width="5"/><path d="M-15-10L0-46L15-10Z" fill="${tint([58,128,82],[150,104,60],clamp(dry*2.4))}"/>${cold?`<path d="M-8-27L0-46L8-27Q0-20-8-27Z" fill="#fff" opacity="${fix(cold)}"/>`:''}</g>`;
+  const puffs=steam>.02?STEAM.map((p,k)=>{const q=(sec*p.v*.3+p.o*7)%1;return`<circle cx="${(rnd(k+84100)*(melt>.5?600:330)-20+14*Math.sin(sec+k)).toFixed(1)}" cy="${(238-q*150).toFixed(1)}" r="${(p.r*(1+q*1.6)).toFixed(1)}" opacity="${(steam*.6*Math.sin(Math.PI*q)).toFixed(2)}"/>`}).join(''):'';
+  const flakes=cold>.3?ESFLAKES.map(p=>{const y=(p.y+sec*p.v)%1;return`<circle cx="${(p.x+8*Math.sin(sec*.8+p.y*20)).toFixed(1)}" cy="${(y*ESEND).toFixed(1)}" r="${p.r.toFixed(1)}"/>`}).join(''):'';
+  $('esg').innerHTML=`<g id="esv" clip-path="url(#esk)"><linearGradient id="esa" gradientUnits="userSpaceOnUse" x2="0" y1="-40" y2="220"><stop stop-color="${c('top')}"/><stop offset="1" stop-color="${c('low')}"/></linearGradient>
+  <rect x="-400" y="-500" width="1400" height="1500" fill="url(#esa)"/><g fill="#ffeee2" opacity="${fix(v('dark'))}">${dots(60,600,210,8300)}</g>
+  <circle cx="${ESX}" cy="${ESY}" r="${(r*1.12+shine*1.5).toFixed(1)}" fill="${star}" opacity=".18"/><circle cx="${ESX}" cy="${ESY}" r="${(r*1.05+shine*.7).toFixed(1)}" fill="${star}" opacity=".3"/><circle cx="${ESX}" cy="${ESY}" r="${Math.max(.7,r).toFixed(2)}" fill="${tint(A.star.map(x=>mix(x,255,.25)),B.star.map(x=>mix(x,255,.25)),f)}"/>
+  <path d="M-400 230L-60 200L20 176L74 204L128 160L208 230Z" fill="${land}"/><path d="M-400 230L-60 200L20 176L74 204L128 160L208 230Z" fill="#1b0b18" opacity=".3"/>
+  <path d="M-300 1000L${wave(217)}L500 1000Z" fill="${sea}"/><path d="M${wave(236)}M${wave(262)}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="34 46" opacity="${fix(.4*(1-cold)*(1-dry))}"/>
+  <path d="M170 1000Q190 270 262 246T420 212T1000 200V1000Z" fill="${land}"/>
+  <path d="M262 290l22-24l-6-16m6 16l30 6l24-20l34 6l20-26m-20 26l16 32m-52-38l-8-12m116 50l18-34l30 4l22-32m-22 32l24 34" fill="none" stroke="${tint([255,122,69],[255,214,120],melt)}" stroke-width="${(3+melt*4).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" opacity="${fix(v('crack')*(.8+.2*Math.sin(sec*3)))}"/>
+  <g opacity="${fix(alive)}">${tree(330,236,1)}${tree(492,220,1.15)}${tree(524,226,.85)}<path d="M388 226v-30h46v30Z" fill="#ffeedb"/><path d="M380 198L411 172L442 198Z" fill="${tint([217,88,60],[255,255,255],cold)}"/><rect x="406" y="206" width="12" height="20" fill="#6b3a2e"/><rect x="393" y="203" width="9" height="9" fill="${tint([111,208,200],[255,217,138],cold)}"/><rect x="422" y="203" width="9" height="9" fill="${tint([111,208,200],[255,217,138],cold)}"/></g>
+  <g fill="${tint([255,255,255],[255,190,120],melt)}">${puffs}</g><g fill="#fff" opacity="${fix(clamp((cold-.3)/.7)*.9)}">${flakes}</g>
+  ${v('inside')?`<g opacity="${fix(v('inside'))}"><rect x="-400" y="-500" width="1400" height="1500" fill="#d8452f"/><circle cx="${ESX}" cy="${ESY}" r="520" fill="url(#esi)"/>${ESSPOTS.map(p=>`<circle cx="${(p.x+16*Math.sin(sec*.5+p.p)).toFixed(1)}" cy="${(p.y+12*Math.cos(sec*.6+p.p)).toFixed(1)}" r="${(p.r*(1+.15*Math.sin(sec+p.p))).toFixed(1)}" fill="#ffe0a8" opacity=".22"/>`).join('')}</g>`:''}
+  ${all?`<g opacity="${fix(all)}"><rect x="-400" y="-500" width="1400" height="1500" fill="#110610"/>${ESALL.map((p,k)=>{const q=p.r*(1+.06*Math.sin(sec*2+k)),at=`cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" fill="rgb(${p.c.join(' ')})"`;return`<circle ${at} r="${(q*1.8).toFixed(1)}" opacity=".22"/><circle ${at} r="${q.toFixed(1)}"/>`}).join('')}</g>`:''}</g>
+  <g id="esw"><rect y="${ESEND}" width="600" height="70" fill="#110610"/>${all<.5?ESWORLDS.map((w,k)=>`${w===now?`<circle cx="${80+k*88}" cy="311" r="${w.dot+4}" fill="none" stroke="#ffeee2" stroke-width="2.5"/>`:''}<circle cx="${80+k*88}" cy="311" r="${w.dot*.9}" fill="rgb(${w.star.join(' ')})" opacity="${w===now?1:.55}"/>`).join(''):''}
+  ${all<.5?`<text x="24" y="353">${now.name}</text><text x="576" y="353" text-anchor="end">${now.light}</text>`:'<text x="300" y="334" text-anchor="middle">3 out of 4 stars are red dwarfs</text>'}</g>`;
+  tell('eso',all>=.5?'Most stars are small red dwarfs, like Proxima Centauri. So with most stars, Earth would freeze.':{
+    'The Sun':'Our Sun, as it looks from Earth. Just right!',
+    'Proxima Centauri':'The nearest star is only a tiny red dot. Brrr! The sea freezes, and later even the air falls like snow.',
+    'Sirius':'Sirius is much brighter than the Sun. The sea turns into steam.',
+    'Arcturus':'Arcturus is an orange giant. The sea is gone, and the ground is hotter than a pizza oven.',
+    'Rigel':'Rigel is a blue supergiant. It is so bright that rock melts and turns into gas!',
+    'Betelgeuse':'Betelgeuse is so big that Earth is inside the star. Gulp!'}[now.name]);
+};
+player('es',[[0,0],[3,0],[5,1/6],[9,1/6],[11,2/6],[15,2/6],[17,.5],[21,.5],[23,4/6],[27,4/6],[29,5/6],[32,5/6],[34,1],[39,1]],drawES);
+}
+</script>
+</body>
+</html>

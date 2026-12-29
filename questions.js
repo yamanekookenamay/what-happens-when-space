@@ -59,6 +59,7 @@ const TOPICS=[
   ['big-sun',"The Sun doubles in size"],
   ['white-dwarf-sun',"The Sun becomes a white dwarf"],
   ['betelgeuse-sun',"Betelgeuse replaces the Sun"],
+  ['every-star',"Every star replaces the Sun"],
   ['neutron-star-spoon',"A spoon of neutron star lands on Earth"],
   ['neutron-star-crash',"Neutron stars collide"]
 ]},
