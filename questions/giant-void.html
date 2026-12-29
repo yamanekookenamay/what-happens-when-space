@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when our galaxy moves into a giant empty space? · What Happens When… Space</title>
+<meta name="description" content="The Boötes void is a huge region of space with almost no galaxies. What if the Milky Way was right in the middle of it?">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../comets-and-galaxies.html">Comets and galaxies</a></nav>
+<main>
+<section class="band q" id="giant-void"><div class="in">
+<div class="pic"><svg id="bv" viewBox="0 0 600 360" role="img" aria-label="Thousands of galaxies make a pattern like a spider web, with a big dark hole in it: the Boötes void. Our spiral galaxy, the Milky Way, flies into the middle of the hole. On Earth, a child looks at the night sky, and it looks the same as before, but the telescope shows no other galaxies. Then a beam of light crosses the void, and it takes so long that dinosaurs come and go."></svg>
+<div class="ctl"><div class="row"><label for="bvr">Drag to move our galaxy</label><button id="bvb" type="button">Play</button></div><input id="bvr" type="range" min="0" max="100" step="0.1" value="0"><output for="bvr" id="bvo"></output></div></div>
+<div><h1>What happens when our galaxy moves into a giant empty space?</h1>
+<p>Galaxies are giant islands of stars. Most of them are not alone: together they make a pattern like a huge spider web. But between the threads there are big holes. One of the biggest is called the <b>Boötes void</b>. You say it "bo-OH-teez".</p>
+<div class="big">60 galaxies instead of 2,000</div>
+<p>That's how empty it is! In a region this big there should be about 2,000 galaxies. Scientists have found only about 60.</p>
+<p><b>What would we see if we lived there?</b> At first, nothing special! Every single star you can see at night belongs to our own galaxy. So the Sun, the Moon and the stars would look the same as now.</p>
+<p><b>And with a telescope?</b> Then we would notice it. The other galaxies would be so far away that they would be very hard to find. One scientist said that we wouldn't have known about other galaxies until the 1960s! We would have thought that our galaxy was all there is.</p>
+<p><b>How big is the void?</b> About 300 million light-years across. By our calculation, 3,000 Milky Ways would fit next to each other! If a light beam started on one side before the first dinosaurs lived, it would only now arrive on the other side.</p>
+<p><b>Why is it so empty?</b> Gravity pulled the galaxies together into the threads of the web, and that left holes. Maybe a few small holes joined and made this big one.</p>
+<p class="wow">Don't worry: the void can't swallow us. It's just empty space, about 700 million light-years away.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://asd.gsfc.nasa.gov/blueshift/?p=5659">NASA, the Boötes void</a> · <a href="https://en.wikipedia.org/wiki/Bo%C3%B6tes_Void">Wikipedia, the void in numbers</a> · <a href="https://skyatnightmagazine.com/space-science/bootes-void">BBC Sky at Night Magazine, how voids are made</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// The giant void: the web of galaxies (until BVMOVE), our galaxy flies in (until BVSKY), what we would see (until BVLIGHT), a light beam crosses it
+const BVMOVE=.25,BVSKY=.48,BVLIGHT=.74,BVX=300,BVY=158,BVR=112;
+// Knots of the web around the hole, threads between knots that are close, and galaxies along the threads
+const BVKNOTS=Array.from({length:340},(_,i)=>[rnd(i+91100)*820-110,rnd(i+91300)*1130-450]).filter(([x,y])=>Math.hypot(x-BVX,y-BVY)>BVR+10).concat(Array.from({length:14},(_,i)=>[BVX+(BVR+14)*Math.cos(i*.449),BVY+(BVR+14)*Math.sin(i*.449)]));
+const BVDOTS=BVKNOTS.flatMap(([x,y],i)=>BVKNOTS.slice(i+1).flatMap(([u,v],j)=>{const d=Math.hypot(u-x,v-y);return d<66&&d>4?Array.from({length:Math.round(d/5)},(_,k)=>{const s=i*977+j*31+k,q=rnd(s),w=5*(rnd(s+7)+rnd(s+13)-1);return[mix(x,u,q)+w*(v-y)/d,mix(y,v,q)-w*(u-x)/d,.7+1.5*rnd(s+19),s%5]}):[]})).filter(([x,y])=>Math.hypot(x-BVX,y-BVY)>BVR);
+const BVWEB=`<g>${['#ffeee2','#ffd98a','#c9a4ff','#9fdcf0','#ffb9a0'].map((c,n)=>`<path fill="none" stroke="${c}" stroke-linecap="round" stroke-width="3" opacity=".8" d="${BVDOTS.filter(d=>d[3]===n).map(([x,y])=>`M${x.toFixed(1)} ${y.toFixed(1)}h.1`).join('')}"/>`).join('')}${BVKNOTS.map(([x,y],i)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2+2.6*rnd(i+91500)).toFixed(1)}" fill="#fff6e8" opacity=".9"/>`).join('')}</g>`;
+const BVFEW=Array.from({length:9},(_,i)=>[BVX-92+i*23,BVY+46+16*Math.sin(i*2.1)]);
+const BVARMS=Array.from({length:230},(_,i)=>{const o=rnd(i+92100)**.7,a=o*5.4+(i%2)*Math.PI+(rnd(i+92300)-.5)*.75;return[o*100*Math.cos(a),o*100*Math.sin(a),1.6+2.8*rnd(i+92500),i%4]});
+$('bv').innerHTML=sky(91011)+`<defs>${glow('bvc',[0,'#fff6e0'],[.3,'#ffd98a',.8],[1,'#c98a6a',0])}${glow('bvh',[0,'#8fb4ff',.35],[1,'#5f6fd0',0])}<clipPath id="bvt"><circle cx="430" cy="118" r="84"/></clipPath></defs><g id="bvg"></g>`;
+const BVSTARS=Array.from({length:220},(_,i)=>`<circle cx="${(rnd(i+92700)*700-50).toFixed(1)}" cy="${(rnd(i+92900)*740-480).toFixed(1)}" r="${(.9+2*rnd(i+93100)**2).toFixed(1)}" opacity="${(.55+.45*rnd(i+93300)).toFixed(2)}"/>`).join('');
+const bvGalaxy=(x,y,r,sec,flat=.62)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(r/100).toFixed(3)} ${(r*flat/100).toFixed(3)})"><circle r="120" fill="url(#bvh)"/><g transform="rotate(${(sec*8%360).toFixed(1)})">${BVARMS.map(([a,b,s,n])=>`<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="${s.toFixed(1)}" fill="${['#cfe0ff','#ffeee2','#9fbcff','#ffc49a'][n]}"/>`).join('')}</g><circle r="34" fill="url(#bvc)"/></g>`;
+const bvFew=`<g fill="#ffeee2">${BVFEW.map(([x,y])=>`<circle cx="${x}" cy="${y.toFixed(1)}" r="1.8"/>`).join('')}</g>`;
+const bvLook=(t,sec)=>{
+  const k=ease(clamp((t-.1)/.05));
+  return`${BVWEB}${bvFew}<circle cx="${BVX}" cy="${BVY}" r="${BVR-4}" fill="none" stroke="#6fd0c8" stroke-width="4" stroke-dasharray="4 10" stroke-linecap="round" opacity="${k.toFixed(2)}"/><g opacity="${k.toFixed(2)}"><text x="${BVX}" y="${BVY-12}" text-anchor="middle" style="fill:#6fd0c8">The Boötes</text><text x="${BVX}" y="${BVY+16}" text-anchor="middle" style="fill:#6fd0c8">void</text></g><text x="24" y="342" stroke="#110610" stroke-width="9" paint-order="stroke">${k<.5?'Every dot is a galaxy':'Almost nothing here!'}</text>`;
+};
+const bvMove=(t,sec)=>{
+  // Our galaxy is drawn much too big, or it would be smaller than a dot
+  const k=ease(clamp((t-BVMOVE-.03)/.12));
+  return`<g opacity="${mix(.95,.6,k).toFixed(2)}">${BVWEB}</g>${bvFew}${bvGalaxy(mix(520,BVX,k),mix(70,BVY-8,k),mix(38,58,k),sec)}<text x="24" y="342" stroke="#110610" stroke-width="9" paint-order="stroke">${k<.95?'Here comes the Milky Way!':'All alone now'}</text>`;
+};
+const bvSky=(t,sec)=>{
+  const k=ease(clamp((t-BVSKY-.12)/.04));
+  return`<rect x="-400" y="-900" width="1400" height="2400" fill="#1a1230"/><path d="M-60 210Q180 40 660-30L690 40Q230 110-30 270Z" fill="#cfd8ff" opacity=".13"/>${nightHill(96)}<rect y="359" width="600" height="900" fill="#26233f"/><g fill="#ffeee2">${BVSTARS}</g>${k?`<g opacity="${k.toFixed(2)}"><path d="M152 256L356 78M152 262L380 186" stroke="#6fd0c8" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round"/><circle cx="430" cy="118" r="87" fill="#070309" stroke="#6fd0c8" stroke-width="5"/><g clip-path="url(#bvt)">${bvGalaxy(430,118,.1,sec)}</g><text x="430" y="112" text-anchor="middle">No other</text><text x="430" y="140" text-anchor="middle">galaxies!</text></g>`:''}<text x="24" y="345" stroke="#1a1230" stroke-width="5" paint-order="stroke">${k<.5?'The stars look the same':'Where is everybody?'}</text>`;
+};
+const bvDino=(x,y,s,sec)=>`<g transform="translate(${x.toFixed(1)} ${(y-2*Math.abs(Math.sin(sec*4))).toFixed(1)}) scale(${s})" fill="#69b36b"><path d="M-74-22Q-46-30-32-42Q-14-60 12-54Q26-52 32-72Q36-98 58-100Q78-100 78-88Q78-78 58-78Q52-78 50-64Q46-26 14-20H-28Q-54-16-74-22Z"/><path d="M-24-24V0h10v-22M8-24V0h10v-26"/><circle cx="62" cy="-91" r="3" fill="#2a0a10"/></g>`;
+const bvLight=(t,sec)=>{
+  const k=clamp((t-BVLIGHT-.03)/.16),x=mix(50,550,k),my=Math.round(k*30)*10,dino=clamp((my-60)/20)*(1-clamp((my-230)/20));
+  return`<g fill="#ffeee2">${[[34,96],[22,130],[44,70],[26,160],[50,118],[566,92],[580,126],[556,150],[574,66],[590,108]].map(([a,b],i)=>`<circle cx="${a}" cy="${b}" r="${3+i%3}"/>`).join('')}</g><path d="M50 110H550" stroke="#e0bfc0" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round" opacity=".5"/><path d="M50 110H${x.toFixed(1)}" stroke="#ffd98a" stroke-width="6" stroke-linecap="round"/><circle cx="${x.toFixed(1)}" cy="110" r="11" fill="#fff"/><text x="300" y="60" text-anchor="middle" style="font-size:32px;fill:#ffd98a">${my} million years</text>
+  <rect x="-20" y="290" width="640" height="900" fill="#1d3b36"/><path d="M-20 296H620" stroke="#4f9c78" stroke-width="16"/>${dino>.02?`<g opacity="${dino.toFixed(2)}">${bvDino(mix(140,440,clamp((my-60)/190)),288,1.15,sec)}</g>`:''}${my>=300?kid(300,288,1.7,'#ff7a59'):''}<text x="24" y="345">${k<=0?'Light starts to cross…':my<250?'Dinosaurs come and go…':k<1?'Still flying…':'Finally across!'}</text>`;
+};
+const drawBV=(t=$('bvr').value/100,sec=0)=>{
+  $('bvg').innerHTML=inTurn(t,[0,()=>bvLook(t,sec)],[BVMOVE,()=>bvMove(t,sec)],[BVSKY,()=>bvSky(t,sec)],[BVLIGHT,()=>bvLight(t,sec)]);
+  tell('bvo',t<.1?'Galaxies make a pattern like a giant spider web.':t<BVMOVE?'This big hole is the Boötes void. It has only about 60 galaxies instead of 2,000.':t<BVSKY?'We move the Milky Way into the middle of the void. (It is drawn much too big.)':t<BVSKY+.12?'All the stars you can see at night belong to our own galaxy. So the sky looks the same!'
+    :t<BVLIGHT?'But even with a telescope, it would be very hard to find another galaxy.':'Light needs about 300 million years to cross the void. That is longer ago than the first dinosaurs!');
+};
+player('bv',[[0,0],[4,.1],[8.5,BVMOVE],[9.5,BVMOVE+.03],[14,BVMOVE+.16],[16.5,BVSKY],[21,BVSKY+.11],[23,BVSKY+.16],[27,BVLIGHT],[28,BVLIGHT+.03],[36,BVLIGHT+.19],[39,1],[40,1]],drawBV);
+}
+</script>
+</body>
+</html>

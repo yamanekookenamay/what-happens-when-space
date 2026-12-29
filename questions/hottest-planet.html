@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when a planet is hotter than most stars? · What Happens When… Space</title>
+<meta name="description" content="KELT-9b is the hottest planet we know. It is so hot there that iron turns into gas!">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../faraway-planets.html">Faraway planets</a></nav>
+<main>
+<section class="band q" id="hottest-planet"><div class="in">
+<div class="pic"><svg id="kh" viewBox="0 0 600 360" role="img" aria-label="A thermometer climbs from a pizza oven to lava, to most stars and to the planet KELT-9b at 4,300 degrees Celsius. Only the Sun is hotter. An iron frying pan melts and turns into gas. The planet flies over the bright poles of its blue star and has two summers and two winters every year. At the end its gas streams away like the tail of a comet."></svg>
+<div class="ctl"><div class="row"><label for="khr">Drag to turn up the heat</label><button id="khb" type="button">Play</button></div><input id="khr" type="range" min="0" max="100" step="0.1" value="0"><output for="khr" id="kho"></output></div></div>
+<div><h1>What happens when a planet is hotter than most stars?</h1>
+<p>Stars are hot and planets are cold, right? Not always! <b>KELT-9b</b> is the hottest planet we know.</p>
+<div class="big">4,300&nbsp;°C on the day side</div>
+<p>That's hotter than most stars! Most stars are small red ones, and their outsides have only about 3,000&nbsp;°C. Our Sun is hotter, with about 5,500&nbsp;°C. But for a planet, 4,300&nbsp;°C is a record!</p>
+<p><b>What would happen to a frying pan there?</b> It would melt, and then it would turn into gas! Scientists really found iron gas in the air of this planet.</p>
+<p><b>Why is it so hot?</b> Its star is a blue one, almost twice as hot as our Sun, and the planet is very close to it. One side always faces the star, so it never gets a cool night.</p>
+<p><b>Two summers in one year?</b> Yes! The star spins so fast that it's squashed like an orange. Its top and bottom are hotter than its middle. The planet flies over the top and the bottom, so every year has two summers and two winters. But a whole year lasts only 36 hours, and each season only 9 hours!</p>
+<p><b>Will it stay there forever?</b> Maybe not. The star is so strong that it blows the planet's gas away, bit by bit. Maybe the planet even has a tail like a comet!</p>
+<p class="wow">Don't worry: KELT-9b is about 670 light-years away. We only feel the heat of our own Sun.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.jpl.nasa.gov/news/astronomers-find-planet-hotter-than-most-stars/">NASA, a planet hotter than most stars</a> · <a href="https://science.nasa.gov/svs/nasas-tess-provides-new-insights-into-an-ultrahot-world/">NASA, two summers and two winters</a> · <a href="https://www.unige.ch/medias/en/2018/iron-and-titanium-in-the-atmosphere-of-an-exoplanet">University of Geneva, iron gas in its air</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// The hottest planet: the thermometer climbs (until KHIRON), a frying pan turns into gas (until KHYEAR), two summers a year (until KHTAIL), the planet's gas streams away
+const KHIRON=.34,KHYEAR=.56,KHTAIL=.8;
+const KHLIST=[['Pizza oven',400],['Lava',1200],['Most stars',3000],['KELT-9b',4300],['Our Sun',5500]];
+const KHGAS=Array.from({length:150},(_,i)=>({f:rnd(i+83100),j:rnd(i+83300)*2-1,r:2+4*rnd(i+83500),v:.7+.6*rnd(i+83700)}));
+$('kh').innerHTML=sky(83014)+`<defs>${glow('khb',[.4,'#a8ccff',.75],[1,'#5f8cf0',0])}${glow('khf',[0,'#ffd98a',.8],[1,'#ff7a59',0])}<linearGradient id="khs" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#8fb4ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient><linearGradient id="khp"><stop offset="0" stop-color="#fff0b0"/><stop offset=".45" stop-color="#ff9a4a"/><stop offset="1" stop-color="#8c2c28"/></linearGradient></defs><g id="khg"></g>`;
+const khPlanet=(x,y,r,turn=0,face='')=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${(r*1.5).toFixed(1)}" fill="url(#khf)" opacity=".7"/><g transform="rotate(${turn.toFixed(1)})"><circle r="${r.toFixed(1)}" fill="url(#khp)"/></g>${face}</g>`;
+const khTemp=(t,sec)=>{
+  const f=clamp((t-.02)/.28)*5,n=Math.floor(f),part=ease(clamp((f-n)*2)),now=n>=5?5500:mix(n?KHLIST[n-1][1]:20,KHLIST[n][1],part),h=mix(6,218,now/5500),c=tint([255,122,89],[255,240,190],now/5500);
+  return`<rect x="66" y="34" width="34" height="240" rx="17" fill="#3a1730" stroke="#ffeee2" stroke-width="4"/><rect x="74" y="${(262-h).toFixed(1)}" width="18" height="${(h+14).toFixed(1)}" rx="9" fill="${c}"/><circle cx="83" cy="280" r="25" fill="${c}" stroke="#ffeee2" stroke-width="4"/>
+  ${KHLIST.map(([name,v],i)=>{const o=ease(clamp((f-i)*3)),y=230-i*50;return o?`<g opacity="${o.toFixed(2)}" transform="translate(${(16*(1-o)).toFixed(1)} 0)"><rect x="150" y="${y}" width="426" height="42" rx="21" fill="${i===3?'#ff7a59':'#3a1730'}"/><text x="172" y="${y+29}" ${i===3?'style="fill:#2a0a10"':''}>${name}</text><text x="556" y="${y+29}" text-anchor="end" style="fill:${i===3?'#2a0a10':'#ffd98a'}">${v>999?Math.floor(v/1000)+','+String(v%1000).padStart(3,'0'):v} °C</text></g>`:''}).join('')}<text x="24" y="342">${f<3.3?'Hotter and hotter…':'Hotter than most stars!'}</text>`;
+};
+const khIron=(t,sec)=>{
+  // The pan sinks into a glowing puddle, and the puddle turns into gas
+  const m=ease(clamp((t-KHIRON-.05)/.06)),g=ease(clamp((t-KHIRON-.12)/.07)),hot=clamp((t-KHIRON-.02)/.05),c=tint([92,84,100],[255,140,60],hot),X=280,Y=206;
+  return`<circle cx="${X}" cy="${Y-10}" r="190" fill="url(#khf)" opacity="${(.45*hot).toFixed(2)}"/>
+  <g opacity="${(1-g).toFixed(2)}"><ellipse cx="${X+10}" cy="${Y+30}" rx="${mix(60,170,m).toFixed(1)}" ry="${mix(4,24,m).toFixed(1)}" fill="${c}" opacity="${m.toFixed(2)}"/><g transform="translate(${X} ${Y+30*m}) scale(${mix(1,1.15,m).toFixed(3)} ${(1-.94*m).toFixed(3)})"><path d="M96-14L214-40Q226-42 228-32T218-20L98 6Z" fill="${c}"/><path d="M-110-22H110Q104 34 60 34H-60Q-104 34-110-22Z" fill="${c}"/><ellipse cy="-22" rx="110" ry="20" fill="${tint([58,52,66],[255,196,110],hot)}"/></g></g>
+  ${g>0?KHGAS.slice(0,110).map(p=>{const q=(p.f+sec*.16*p.v)%1;return`<circle cx="${(X+10+p.j*(120+90*q)+14*Math.sin(sec*2+p.f*20)).toFixed(1)}" cy="${(Y+26-230*q).toFixed(1)}" r="${(p.r*(1.4+2.4*q)).toFixed(1)}" fill="${['#ffb27a','#ff9a6a','#ffd98a'][Math.floor(p.r*9)%3]}" opacity="${(.6*g*Math.sin(q*Math.PI)).toFixed(2)}"/>`}).join(''):''}<text x="24" y="342">${m<.1?'An iron pan on KELT-9b':g<.3?'It melts…':'…and turns into gas!'}</text>`;
+};
+const khYear=(t,sec)=>{
+  // Seen from the side: the planet flies over the star's hot top and bottom
+  const X=230,Y=160,a=sec*.9-1.57,x=X+64*Math.cos(a),y=Y+132*Math.sin(a),front=Math.cos(a)>0,p=khPlanet(x,y,17,Math.atan2(Y-y,X-x)/DEG),warm=Math.abs(Math.sin(a))>.707;
+  return`<ellipse cx="${X}" cy="${Y}" rx="64" ry="132" fill="none" stroke="#e0bfc0" stroke-width="2" stroke-dasharray="3 7" opacity=".55"/>${front?'':p}<ellipse cx="${X}" cy="${Y}" rx="150" ry="112" fill="url(#khb)"/><ellipse cx="${X}" cy="${Y}" rx="88" ry="66" fill="url(#khs)"/>${front?p:''}
+  <g transform="translate(478 140)">${warm?`<circle r="30" fill="#ffd98a"/><g stroke="#ffd98a" stroke-width="7" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(d=>`<path d="M42 0H54" transform="rotate(${(d+sec*20)%360})"/>`).join('')}</g>`:`<g stroke="#9fdcf0" stroke-width="7" stroke-linecap="round" fill="none">${[0,60,120,180,240,300].map(d=>`<path d="M0 0V-48M-11-41L0-30L11-41" transform="rotate(${d})"/>`).join('')}</g>`}<text y="92" text-anchor="middle" style="fill:${warm?'#ffd98a':'#9fdcf0'}">${warm?'Summer':'Winter'}</text></g><text x="24" y="342">2 summers in 36 hours!</text>`;
+};
+const khTail=(t,sec)=>{
+  const k=ease(clamp((t-KHTAIL-.02)/.08)),X=236,Y=160;
+  return`<ellipse cx="-20" cy="${Y}" rx="190" ry="180" fill="url(#khb)"/><ellipse cx="-20" cy="${Y}" rx="112" ry="100" fill="url(#khs)"/>${KHGAS.map(p=>{const q=(p.f+sec*.12*p.v)%1;if(q>k*1.1)return'';return`<circle cx="${(X+20+350*q).toFixed(1)}" cy="${(Y+p.j*(40+36*q)+26*q*q*2).toFixed(1)}" r="${(p.r*(1.2+q)).toFixed(1)}" fill="${tint([255,196,110],[212,90,110],q)}" opacity="${(.75*(1-q)).toFixed(2)}"/>`}).join('')}
+  ${khPlanet(X,Y,48,180,`<circle cx="-13" cy="-9" r="8" fill="#ffeee2"/><circle cx="17" cy="-9" r="8" fill="#ffeee2"/><circle cx="-14" cy="-8" r="4" fill="#2a0a10"/><circle cx="16" cy="-8" r="4" fill="#2a0a10"/><path d="M-9 17q11-9 22 0" fill="none" stroke="#2a0a10" stroke-width="4" stroke-linecap="round"/>`)}<text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">Its gas blows away</text>`;
+};
+const drawKH=(t=$('khr').value/100,sec=0)=>{
+  $('khg').innerHTML=inTurn(t,[0,()=>khTemp(t,sec)],[KHIRON,()=>khIron(t,sec)],[KHYEAR,()=>khYear(t,sec)],[KHTAIL,()=>khTail(t,sec)]);
+  tell('kho',t<.19?'How hot can it get? Hotter than a pizza oven, hotter than lava…':t<KHIRON?'KELT-9b has 4,300 °C. That is hotter than most stars! Our Sun is still hotter.':t<KHYEAR?'An iron pan would melt there, and then it would turn into gas. There really is iron gas in the planet\'s air!'
+    :t<KHTAIL?'The star is hotter at its top and bottom. The planet flies over both, so it gets two summers and two winters every year.':'The strong star blows the planet\'s gas away. Maybe it has a tail like a comet!');
+};
+player('kh',[[0,0],[1,.02],[13,.3],[15,KHIRON],[16,KHIRON+.02],[23,KHIRON+.19],[25,KHYEAR],[33,KHTAIL],[34,KHTAIL+.02],[37,.92],[41,1],[42,1]],drawKH);
+}
+</script>
+</body>
+</html>
