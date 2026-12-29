@@ -40,6 +40,7 @@ const TOPICS=[
   ['mars-crash',"Mars hits Earth"],
   ['brown-jupiter',"Mars hits Jupiter"],
   ['saturn-jupiter',"Saturn hits Jupiter"],
+  ['jupiter-giant-crash',"Jupiter hits the biggest planet"],
   ['earth-venus-swap',"Earth and Venus swap places"],
   ['earth-neptune-swap',"Earth and Neptune swap places"],
   ['planets-line-up',"All the planets line up"],
@@ -48,7 +49,8 @@ const TOPICS=[
   ['tiny-jupiter',"Jupiter becomes the smallest"],
   ['plain-jupiter',"Jupiter loses its stripes"],
   ['close-saturn',"Saturn gets closer to the Sun"],
-  ['hot-uranus',"Uranus gets as hot as the Sun"]
+  ['hot-uranus',"Uranus gets as hot as the Sun"],
+  ['huge-io',"Jupiter's moon Io gets huge"]
 ]},
 {page:'stars',name:'Stars',picture:'nebula-birth',questions:[
   ['star-visitor',"A star visits us"],

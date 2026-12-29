@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Jupiter's moon Io gets huge? · What Happens When… Space</title>
+<meta name="description" content="Io is a yellow moon of Jupiter with hundreds of volcanoes. Our explorer's idea: make it big! What happens when Io is as wide as Earth?">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../planets.html">Planets</a></nav>
+<main>
+<section class="band q" id="huge-io"><div class="in">
+<div class="pic"><svg id="io" viewBox="0 0 600 360" role="img" aria-label="Giant Jupiter, its small yellow moon Io, and Earth. Io gets squeezed again and again, and its volcanoes spray gas into space. Then Io grows until it is as wide as Earth, and hot lava glows all over it. At the end we stand on huge Io. A volcano sprays lava, and Jupiter hangs in the dark sky."></svg>
+<div class="ctl"><div class="row"><label for="ior">Drag to grow Io</label><button id="iob" type="button">Play</button></div><input id="ior" type="range" min="0" max="100" step="0.1" value="0"><output for="ior" id="ioo"></output></div></div>
+<div><h1>What happens when Jupiter's moon Io gets huge?</h1>
+<p>Meet <b>Io</b>, a moon of Jupiter! It is a little bigger than our Moon. It looks like a giant pizza, because it is covered with yellow and orange <b>sulfur</b>.</p>
+<p>Io has more than 400 active volcanoes. No other world near our Sun has so many! Some of them spray gas up to 500 km high.</p>
+<p><b>Why is it so hot inside?</b> Jupiter pulls on Io very hard. Two other moons, <b>Europa</b> and <b>Ganymede</b>, tug on it too, so Io is sometimes closer to Jupiter and sometimes farther. That squeezes it again and again, and its ground can move up and down by as much as 100 meters! If you bend a metal wire many times, it gets warm. Io gets hot in the same way.</p>
+<p><b>Our explorer's idea:</b> make Io big! So let's grow it until it is as wide as Earth. That's 3.5 times wider than now.</p>
+<div class="big">500 times more heat!</div>
+<p>A bigger ball gets squeezed much more. By our rough calculation, huge Io would make about <b>500 times more heat</b> inside. It would also have more ground to let the heat out. But every piece of ground would still get about 40 times more heat than now. So there would be much more lava!</p>
+<p><b>Would the volcanoes spray higher?</b> Surprise: no! Huge Io would have stronger gravity, and that pulls everything back down. The same spray would go only about a third as high.</p>
+<p><b>Could you jump there?</b> On real Io you would weigh 5 times less than on Earth, so you could jump really high. On huge Io you would weigh about two thirds as much as on Earth.</p>
+<p><b>Would the other moons mind?</b> Yes. Huge Io would be about 40 times heavier than now, and its gravity would mess up their paths.</p>
+<p class="wow">Don't worry: real Io can't grow like that. But it is amazing just as it is! It has a lake of lava 200 km long, called <b>Loki Patera</b>. The spacecraft Juno flew past Io and found that parts of the lake may be as smooth as glass.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos. Io and Earth are drawn at the right size next to each other. Jupiter is much bigger and farther away in real life.</p>
+<p>Where the facts come from: <a href="https://science.nasa.gov/jupiter/jupiter-moons/io/facts">NASA, Io</a> · <a href="https://en.wikipedia.org/wiki/Io_(moon)">Wikipedia, Io in numbers</a> · <a href="https://www.jpl.nasa.gov/news/nasas-juno-gives-aerial-views-of-mountain-lava-lake-on-io">NASA, the lava lake on Io</a> · <a href="https://www.skyatnightmagazine.com/space-science/io-jupiter-volcanic-moon">Sky at Night, the pizza moon</a> · <a href="https://en.wikipedia.org/wiki/Tidal_heating_of_Io">Wikipedia, how squeezing heats Io</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Io grows until it is as wide as Earth, then we land on it. The slider is time: it grows from IOGROW to IOBIG, and we stand on the ground from IOLAND on.
+// The widths of Io and Earth are true to each other
+const IOGROW=.24,IOBIG=.58,IOLAND=.76,IOY=160,IOR=91; // IOR: Earth's radius in the picture
+const ioSpot=(lon,lat,s,wob=.25)=>Array.from({length:18},(_,i)=>{const a=i*20*DEG,q=s*(1+wob*Math.sin(a*3+lon));return[lon+q*Math.cos(a)/Math.max(.3,Math.cos(lat*DEG)),lat+q*Math.sin(a)]});
+const IOSPOTS=Array.from({length:46},(_,i)=>[rnd(i+95100)*360,Math.asin(rnd(i+95300)*1.7-.85)/DEG,3+6*rnd(i+95500)]);
+const IOPATCH=[['#fff3c4',[[20,12,24],[130,-20,28],[235,25,26],[310,-12,20]]],['#e0a03c',[[70,30,18],[175,20,20],[280,-34,18],[345,34,16],[95,-38,17]]],['#c9603a',[[45,-18,13],[200,-14,14]]],['#f4d35e',[[45,-18,8],[200,-14,9]]]].map(([c,l])=>[c,l.map(p=>ioSpot(...p))]);
+const IOPOLES=[78,-78].map(lat=>circleAt(lat));
+const IODARK=IOSPOTS.map(p=>ioSpot(...p,.35)),IOLAVA=IOSPOTS.map(([a,b,s])=>ioSpot(a,b,s*.55,.35));
+const IOVENTS=[-68,-24,18,63,112,158].map((a,i)=>({a:a*DEG,p:rnd(i+96100)}));
+const IODROPS=Array.from({length:34},(_,i)=>({p:rnd(i+96300),s:rnd(i+96500)*2-1,r:.6+.8*rnd(i+96700)}));
+const IOFOUNT=Array.from({length:150},(_,i)=>({p:rnd(i+97100),s:rnd(i+97300)*2-1,h:.55+.45*rnd(i+97500),r:2+4*rnd(i+97700),c:['#fff0a0','#ffb52e','#ff7a3c','#ff5a3c'][i%4]}));
+$('io').innerHTML=sky(8101)+`<defs>${EDGES}${glow('ioh',[.6,'#ff7a3c',.7],[1,'#ff7a3c',0])}${glow('iov',[0,'#ffd08a',.9],[1,'#ff7a3c',0])}<linearGradient id="ios" x2="0" y2="1"><stop stop-color="#110610"/><stop offset="1" stop-color="#4a2630"/></linearGradient></defs><g id="iog"></g>`;
+const ioBall=(x,y,r,sec,k)=>{ // k: how far it has grown
+  const squeeze=1+.05*Math.sin(sec*2.4),o={x:0,y:0,r:100,spin:sec*.25,nod:.15};
+  const plume=v=>`<g transform="rotate(${(v.a/DEG).toFixed(1)}) translate(98 0)">${IODROPS.map(d=>{const q=(sec*.45+d.p+v.p)%1,h=mix(34,15,k);return`<circle cx="${(4*h*q*(1-q)).toFixed(1)}" cy="${(d.s*h*.8*q).toFixed(1)}" r="${(d.r*mix(2.2,1.2,k)).toFixed(1)}" opacity="${(1-q*.7).toFixed(2)}"/>`}).join('')}</g>`;
+  return`<g transform="translate(${x.toFixed(1)} ${y}) scale(${(r/100*squeeze).toFixed(4)} ${(r/100/squeeze).toFixed(4)})">${k?`<circle r="150" fill="url(#ioh)" opacity="${(k*(.7+.15*Math.sin(sec*3))).toFixed(2)}"/>`:''}<g fill="#cfe0ff">${IOVENTS.map(plume).join('')}</g>
+  <circle r="100" fill="#f0c94a"/>${IOPATCH.map(([c,l])=>`<path d="${onGlobe(l,o)}" fill="${c}"/>`).join('')}<path d="${onGlobe(IOPOLES,o)}" fill="#a8683c"/><path d="${onGlobe(IODARK,o)}" fill="${tint([96,58,36],[74,30,24],k)}"/><path d="${onGlobe(k?IOLAVA:IOLAVA.slice(0,16),o)}" fill="${tint([255,122,60],[255,196,70],k*(.6+.4*Math.sin(sec*4)))}"/></g>`;
+};
+const drawIO=(t=$('ior').value/100,sec=0)=>{
+  const k=ease(clamp((t-IOGROW)/(IOBIG-IOGROW))),r=IOR*mix(1/3.5,1,k),times=(r/IOR*3.5)**5,x=mix(255,290,k);
+  const space=()=>`<g id="iospace">${jove(-10,IOY,150,sec*.5)}${ioBall(x,IOY,r,sec,k)}<circle cx="492" cy="${IOY}" r="${IOR}" fill="#2f8fb0"/>${landOn({x:492,y:IOY,r:IOR,spin:sec*.25,nod:.25})}</g>
+  <g id="iow"><text x="${x.toFixed(1)}" y="290" text-anchor="middle">Io</text><text x="492" y="290" text-anchor="middle">Earth</text><text x="24" y="342">${k===0?'Real Io':k<1?'Growing!':'As wide as Earth!'}</text><text x="576" y="342" text-anchor="end">Heat inside: ${times<1.05?'like now':`${times<10?times.toFixed(0):times<100?Math.round(times/10)*10:Math.round(times/100)*100}×`}</text></g>`;
+  const ground=()=>{
+    const flow=a=>`<path d="${a}" fill="none" stroke="#ff7a3c" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="${a}" fill="none" stroke="#ffd83a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 14" stroke-dashoffset="${(-sec*22).toFixed(1)}"/>`;
+    const fount=(X,Y,H,W)=>`<circle cx="${X}" cy="${Y}" r="${H*.7}" fill="url(#iov)" opacity="${(.7+.12*Math.sin(sec*5)).toFixed(2)}"/>${IOFOUNT.map(d=>{const q=(sec*.55+d.p)%1;return`<circle cx="${(X+d.s*W*q).toFixed(1)}" cy="${(Y-4*H*d.h*q*(1-q)).toFixed(1)}" r="${(d.r*(1-.4*q)).toFixed(1)}" fill="${d.c}"/>`}).join('')}`;
+    return`<g id="ioground"><rect x="-400" y="-500" width="1400" height="760" fill="url(#ios)"/><g fill="#ffeee2">${dots(50,600,200,8300)}</g>${jove(150,96,74,sec*.5)}
+    <path d="M-400 236L-60 216L40 232L120 206L210 236L300 220L470 238L620 214L1000 236V1100H-400Z" fill="#b98a3a"/>${fount(410,172,120,120)}<path d="M296 262Q370 236 392 172H428Q450 236 530 262Z" fill="#6b3a2e"/><path d="M392 172H428L422 182H398Z" fill="#ffd83a"/>
+    <path d="M-400 262Q100 240 330 258T1000 250V1100H-400Z" fill="#e8c04e"/><g fill="#fff3c4"><ellipse cx="80" cy="300" rx="54" ry="9"/><ellipse cx="540" cy="306" rx="44" ry="8"/><ellipse cx="260" cy="350" rx="60" ry="9"/></g><g fill="#c98a3a"><ellipse cx="205" cy="286" rx="30" ry="6"/><ellipse cx="500" cy="344" rx="40" ry="7"/></g>
+    ${flow('M410 176L404 214L418 246L396 276L424 304L398 336L430 420L400 520L430 700')}${flow('M404 214L372 246L340 262L300 282')}${kid(150,318,1.25,'#6fd0c8',1)}</g>
+    <g id="iow"><text x="24" y="352" style="fill:#2a0a10">On huge Io</text></g>`;
+  };
+  $('iog').innerHTML=inTurn(t,[0,space],[IOLAND,ground]);
+  tell('ioo',t<.1?'This is Io next to Earth. It is a little bigger than our Moon.':t<IOGROW?'Jupiter and two other moons squeeze Io again and again. That makes it hot inside.':t<IOBIG?'Io is growing! The bigger it gets, the more heat the squeezing makes.':t<IOLAND?'Now Io is as wide as Earth. Inside, there is about 500 times more heat!':'Lava everywhere! But strong gravity pulls the sprays down, so they can\'t go as high as on real Io.');
+};
+player('io',[[0,0],[6,IOGROW],[12,IOBIG],[15,IOLAND-.02],[16,IOLAND+.03],[22,1],[23,1]],drawIO);
+}
+</script>
+</body>
+</html>
