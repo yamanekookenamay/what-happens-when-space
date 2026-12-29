@@ -37,12 +37,12 @@
 {
 // The black planet: hide-and-seek (until DKBOUNCE), light falls on it and on Jupiter (until DKGLOW), its red glow (until DKPAINT), Earth painted black
 const DKBOUNCE=.24,DKGLOW=.52,DKPAINT=.72,DKX=350,DKY=158,DKR=86;
-const DKSTARS=Array.from({length:260},(_,i)=>({x:rnd(i+81100)*640-20,y:rnd(i+81300)*400-20,r:.8+1.8*rnd(i+81500),o:.4+.6*rnd(i+81700)}));
+const DKSTARS=Array.from({length:700},(_,i)=>`<circle cx="${(rnd(i+81100)*640-20).toFixed(1)}" cy="${(rnd(i+81300)*1100-440).toFixed(1)}" r="${(.8+1.8*rnd(i+81500)).toFixed(1)}" opacity="${(.4+.6*rnd(i+81700)).toFixed(2)}"/>`).join('');
 const DKLIGHT=Array.from({length:72},(_,i)=>({f:i*.618%1,x:rnd(i+82100)*2-1,n:i}));
 $('dk').innerHTML=sky(81012)+`<defs>${EDGES}${glow('dkp',[0,'#5a1414'],[.7,'#2a0a10'],[1,'#120509'])}${glow('dkh',[.55,'#d43d30',.55],[1,'#d43d30',0])}</defs><g id="dkg"></g>`;
 const dkHide=(t,sec)=>{
   const k=ease(clamp((t-.1)/.05));
-  return`<g fill="#ffeee2">${DKSTARS.map(s=>`<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${s.r.toFixed(1)}" opacity="${s.o.toFixed(2)}"/>`).join('')}</g><circle cx="${DKX}" cy="${DKY}" r="${DKR}" fill="#110610"/><circle cx="${DKX}" cy="${DKY}" r="${DKR+3}" fill="none" stroke="#6fd0c8" stroke-width="4" stroke-dasharray="${(k*562).toFixed(0)} 600" stroke-linecap="round"/>${k>.9?`<g transform="translate(${DKX} ${DKY})"><circle cx="-24" cy="-12" r="12" fill="#ffeee2"/><circle cx="24" cy="-12" r="12" fill="#ffeee2"/><circle cx="${(-24+4*Math.sin(sec*2)).toFixed(1)}" cy="-11" r="6" fill="#2a0a10"/><circle cx="${(24+4*Math.sin(sec*2)).toFixed(1)}" cy="-11" r="6" fill="#2a0a10"/></g>`:''}
+  return`<g fill="#ffeee2">${DKSTARS}</g><circle cx="${DKX}" cy="${DKY}" r="${DKR}" fill="#110610"/><circle cx="${DKX}" cy="${DKY}" r="${DKR+3}" fill="none" stroke="#6fd0c8" stroke-width="4" stroke-dasharray="${(k*562).toFixed(0)} 600" stroke-linecap="round"/>${k>.9?`<g transform="translate(${DKX} ${DKY})"><circle cx="-24" cy="-12" r="12" fill="#ffeee2"/><circle cx="24" cy="-12" r="12" fill="#ffeee2"/><circle cx="${(-24+4*Math.sin(sec*2)).toFixed(1)}" cy="-11" r="6" fill="#2a0a10"/><circle cx="${(24+4*Math.sin(sec*2)).toFixed(1)}" cy="-11" r="6" fill="#2a0a10"/></g>`:''}
   <text x="24" y="342" stroke="#110610" stroke-width="7" paint-order="stroke">${k<=0?'Can you find the planet?':k<.9?'Here it is…':'Found you!'}</text>`;
 };
 const dkBounce=(t,sec)=>{
