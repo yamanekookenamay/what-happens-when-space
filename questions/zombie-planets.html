@@ -57,7 +57,7 @@ const zpBorn=(t,sec)=>{
 };
 const zpRun=(t,sec)=>{
   const back=[],front=[];
-  ZPW.forEach(([name,path,r,,,days],n)=>{const a=n*2.2+1+sec*36/days,x=ZPX+path*Math.cos(a),y=ZPY+path*ZPF*Math.sin(a);(Math.sin(a)<0?back:front).push(zpBall(n,x,y,r)+`<text x="${Math.max(70,Math.min(530,x)).toFixed(1)}" y="${(Math.sin(a)<0?y-r-8:y+r+24).toFixed(1)}" text-anchor="middle" stroke="#110610" stroke-width="5" paint-order="stroke">${name}</text>`)});
+  ZPW.forEach(([name,path,r,,,days],n)=>{const a=n*2.2+1+sec*36/days,x=ZPX+path*Math.cos(a),y=ZPY+path*ZPF*Math.sin(a);(Math.sin(a)<0?back:front).push(zpBall(n,x,y,r)+(n<2?`<text x="${(x+(x<ZPX?-r-8:r+8)).toFixed(1)}" y="${(y+8).toFixed(1)}" text-anchor="${x<ZPX?'end':'start'}" stroke="#110610" stroke-width="5" paint-order="stroke">${name}</text>`:`<text x="${Math.max(70,Math.min(530,x)).toFixed(1)}" y="${(Math.sin(a)<0?y-r-8:y+r+24).toFixed(1)}" text-anchor="middle" stroke="#110610" stroke-width="5" paint-order="stroke">${name}</text>`))});
   return ZPW.map(([, path])=>`<ellipse cx="${ZPX}" cy="${ZPY}" rx="${path}" ry="${path*ZPF}" fill="none" stroke="#e0bfc0" stroke-width="2" stroke-dasharray="3 7" opacity=".55"/>`).join('')+back.join('')+zpStar(ZPX,ZPY,16,sec)+front.join('')+'<text x="24" y="342">The zombie planets</text>';
 };
 const zpSize=(t,sec)=>{
