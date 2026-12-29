@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Jupiter crashes into the biggest planet? · What Happens When… Space</title>
+<meta name="description" content="Far away there is a planet twice as wide as Jupiter. We gave it a mouth and let it eat Jupiter. What's your guess: who wins?">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../planets.html">Solar System</a></nav>
+<main>
+<section class="band q" id="jupiter-giant-crash"><div class="in">
+<div class="pic"><svg id="ej" viewBox="0 0 600 360" role="img" aria-label="Jupiter flies toward a fluffy giant planet with eyes and a big mouth. The mouth opens, there is a bright flash, and Jupiter turns yellow and is swallowed. The giant glows bright yellow. Then it cools down and shrinks. At the end the new planet sits next to old Jupiter, and both are about the same size."></svg>
+<div class="ctl"><div class="row"><label for="ejr">Drag to feed the giant</label><button id="ejb" type="button">Play</button></div><input id="ejr" type="range" min="0" max="100" step="0.1" value="0"><output for="ejr" id="ejo"></output></div></div>
+<div><h1>What happens when Jupiter crashes into the biggest planet?</h1>
+<p>Jupiter is the biggest planet near our Sun. But far away, around another star, there is a much bigger one! Its name is <b>HAT-P-67 b</b>. It is one of the biggest planets we know, and the biggest one that scientists have measured well. It is more than twice as wide as Jupiter. Almost 10 Jupiters would fit inside!</p>
+<p><b>Our explorer's idea:</b> the giant has a mouth, and Jupiter turns yellow and dies. What's your guess: who wins?</p>
+<p>A real planet has no mouth. But it has <b>gravity</b>, and that works a bit like one: it pulls things in! The two planets would fall together, faster and faster. By our calculation, they would crash at about 40 km every second.</p>
+<div class="big">Gulp!</div>
+<p><b>Would Jupiter turn yellow?</b> It could! The crash would make the gas so hot that it glows. Very hot things can glow yellow, like a candle flame. Later, when it cools down, the glow turns orange, then red, and then it's gone. Nobody has seen a crash like this up close, so our colors are a guess.</p>
+<p><b>Would Jupiter die?</b> In a way, yes. There is no hard ground on these planets, so they would mix into <b>one new planet</b>. But the giant would be gone too!</p>
+<p><b>So who wins?</b> Here is the surprise. The giant is big, but it is <b>fluffy</b>, even lighter than a marshmallow of the same size! Jupiter is about twice as heavy. So most of the new planet would be made of Jupiter!</p>
+<p>The new planet would be about as heavy as 460 Earths, if no gas flies away. Far from any star it would slowly cool down and shrink, until it is about as wide as Jupiter is now.</p>
+<p class="wow">Don't worry: HAT-P-67 b is about 1,200 light-years away, so it can't eat our Jupiter. But one day it will be eaten itself! Its star is growing, and scientists think it will swallow the planet in 150 to 500 million years.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos. Before the crash, the two planets are drawn at the right size next to each other. The mouth is just for fun!</p>
+<p>Where the facts come from: <a href="https://en.wikipedia.org/wiki/HAT-P-67b">Wikipedia, HAT-P-67 b</a> · <a href="https://arxiv.org/abs/2504.13997">Scientists weigh HAT-P-67 b again</a> · <a href="https://en.wikipedia.org/wiki/List_of_largest_exoplanets">Wikipedia, the biggest planets we know</a> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html">NASA, Jupiter in numbers</a> · <a href="https://www.sciencefocus.com/space/gas-planets-collide">BBC Science Focus, when gas planets collide</a> · <a href="https://arxiv.org/abs/2006.10067">Li and others, giant planets crashed on computers</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Jupiter meets a fluffy giant planet with a mouth: the slider is time. They touch at EJHIT, the hot gas glows until EJCOOL, the new planet is ready at EJEND.
+// Before the crash both sizes are true to each other: the giant is 2.14 times wider
+const EJHIT=.3,EJCOOL=.68,EJEND=.9,EJX=400,EJY=168,EJR=96,EJJ=45; // EJX, EJY, EJR: the giant; EJJ: Jupiter's radius
+const EJFLUFF=Array.from({length:40},(_,i)=>({a:i*.15708,r:13+9*rnd(i+91100),p:rnd(i+91300)*6.283}));
+const EJBLOBS=Array.from({length:50},(_,i)=>({a:i*2.4,o:Math.sqrt((i+.5)/50),r:.22+.24*rnd(i+91500),c:['#ffd83a','#fff0a0','#ffb52e','#ffe566'][i%4]}));
+const EJBITS=Array.from({length:110},(_,i)=>({a:Math.PI+2.5*(rnd(i+92100)-.5),v:70+190*rnd(i+92300),r:2+4*rnd(i+92500),late:.09*rnd(i+92700),c:['#fff0a0','#ffd83a','#ffc49a','#ffeedb'][i%4]}));
+const EJNEW=STRIPES.map((s,i)=>({...s,c:tint(s.c,i%2?[255,236,180]:[232,170,84],.5)}));
+$('ej').innerHTML=sky(8101)+`<defs>${EDGES}<clipPath id="ejk"><circle r="${EJR}"/></clipPath>${glow('ejh',[.5,'#ffd83a',.75],[1,'#ffb52e',0])}${glow('eja',[.72,'#ffb08a',.5],[1,'#ffb08a',0])}${glow('ejf',[0,'#fff'],[.4,'#fff0a0'],[1,'#ffb52e',0])}</defs><g id="ejg"></g>`;
+const drawEJ=(t=$('ejr').value/100,sec=0)=>{
+  const fix=x=>x.toFixed(2),fall=clamp(t/EJHIT)**1.9,sink=clamp((t-EJHIT)/.12);
+  const touch=EJX-EJR-EJJ,jx=mix(mix(62,touch,fall),EJX-18,ease(sink)),jy=mix(110,EJY+10,fall)+4*(1-fall)*Math.sin(sec);
+  const wide=ease(clamp((t-.08)/.17))*(1-ease(clamp((t-.385)/.05))); // the mouth opens and shuts
+  const hot=ease(clamp((t-.42)/.13)),cool=ease(clamp((t-EJCOOL)/(EJEND-EJCOOL-.03))),done=ease(clamp((t-EJEND+.02)/.06)),yellow=clamp((t-.24)/.1);
+  const near=clamp((t-.12)/.18),r=mix(EJR*(1+.1*hot+.05*sink*(1-hot)),62,cool),gx=mix(EJX,430,done),shake=t>EJHIT&&t<.44?4*Math.sin(sec*50)*(1-(t-EJHIT)/.14):0;
+  let giant='';
+  if(hot<1){
+    const mouth=`<ellipse cx="-66" cy="14" rx="${fix(26+58*wide)}" ry="${fix(3+57*wide)}"`,look=Math.atan2(jy-EJY+44,jx-EJX),chew=t>.42?3*Math.sin(sec*14):0;
+    const eye=(x,y)=>`<circle cx="${x}" cy="${y}" r="15" fill="#fff"/><circle cx="${fix(x+6*Math.cos(look))}" cy="${fix(y+6*Math.sin(look))}" r="7.5" fill="#2a0a10"/>`;
+    giant=`<circle r="${EJR*1.45}" fill="url(#eja)"/><g fill="#f4b795">${EJFLUFF.map(p=>`<circle cx="${fix((EJR-6)*Math.cos(p.a))}" cy="${fix((EJR-6)*Math.sin(p.a))}" r="${fix(p.r*(1+.12*Math.sin(sec*1.5+p.p)))}"/>`).join('')}</g>
+    <g clip-path="url(#ejk)"><circle r="${EJR}" fill="#f4b795"/><g fill="none" stroke-linecap="round"><path d="M-110-70Q0-44 110-70" stroke="#ffd9bd" stroke-width="20"/><path d="M-110 52Q0 78 110 52" stroke="#e59a7c" stroke-width="16"/><path d="M-110 84Q0 104 110 84" stroke="#ffd9bd" stroke-width="16"/><path d="M-20-6Q50 6 110-8" stroke="#e59a7c" stroke-width="12"/></g>
+    <g transform="translate(0 ${fix(chew)})">${mouth} fill="#4a1426" stroke="#c9604f" stroke-width="7"/>${wide>.3?`<ellipse cx="-46" cy="${fix(14+42*wide)}" rx="${fix(30*wide)}" ry="${fix(14*wide)}" fill="#e8636b"/>`:''}</g></g>
+    ${eye(-34,-60)}${eye(12,-62)}<circle cx="30" cy="-20" r="11" fill="#ff8f7a" opacity=".6"/>`;
+    giant=`<g transform="translate(${fix(EJX+shake)} ${EJY}) scale(${fix(r/EJR)})">${giant}</g>`;
+    if(sink<1)giant+=`<clipPath id="ejm"><path clip-rule="evenodd" d="M-400-400H1000V800H-400ZM${EJX-EJR-6} ${EJY}a${EJR+6} ${EJR+6} 0 1 0 ${2*EJR+12} 0a${EJR+6} ${EJR+6} 0 1 0 ${-2*EJR-12} 0Z"/></clipPath><clipPath id="ejn" clip-path="url(#ejo2)">${mouth.replace('cx="-66" cy="14"',`cx="${EJX-66}" cy="${EJY+14}"`)}/></clipPath><clipPath id="ejo2"><circle cx="${EJX}" cy="${EJY}" r="${EJR+6}"/></clipPath>
+    ${['ejm','ejn'].map(c=>`<g clip-path="url(#${c})">${near?`<path d="M${fix(jx)} ${fix(jy-EJJ*.9)}L${fix(jx-150*near)} ${fix(jy-26*near)}L${fix(jx)} ${fix(jy+EJJ*.9)}Z" fill="#ffe566" opacity="${fix(.35*near*(1-sink))}"/>`:''}${jove(jx,jy,EJJ,sec)}<circle cx="${fix(jx)}" cy="${fix(jy)}" r="${EJJ}" fill="#ffd83a" opacity="${fix(.85*yellow)}"/></g>`).join('')}`;
+  }
+  const stripes=(list)=>list.map((s,i)=>`<path d="M${Array.from({length:14},(_,k)=>{const q=-104+k*16;return`${q} ${(s.y+(i?3:0)*Math.sin(q*.07+sec*s.wind*.02+i*2)).toFixed(1)}`}).join('L')}V104H-104Z" fill="${s.c}"/>`).join('');
+  const fresh=hot?`<g opacity="${fix(hot)}"><circle cx="${fix(gx)}" cy="${EJY}" r="${fix(r*1.75)}" fill="url(#ejh)" opacity="${fix((1-cool)*(.85+.1*Math.sin(sec*3)))}"/><g transform="translate(${fix(gx)} ${EJY}) scale(${(r/100).toFixed(4)})"><g clip-path="url(#jmk)">${stripes(EJNEW)}${cool<1?`<g opacity="${fix(1-cool)}"><circle r="100" fill="#ffc936"/>${EJBLOBS.map(b=>{const a=b.a+sec*(.8-.5*b.o);return`<circle cx="${fix(100*b.o*Math.cos(a))}" cy="${fix(100*b.o*Math.sin(a))}" r="${fix(100*b.r*(1+.12*Math.sin(sec*2+b.a)))}" fill="${b.c}" opacity=".55"/>`}).join('')}</g>`:''}</g></g></g>`:'';
+  const bits=EJBITS.map(b=>{const q=(t-EJHIT-b.late)/.26;return q>0&&q<1?`<circle cx="${fix(EJX-EJR+b.v*q*Math.cos(b.a))}" cy="${fix(EJY+10+b.v*q*Math.sin(b.a))}" r="${fix(b.r*(1-.5*q))}" fill="${b.c}" opacity="${fix(Math.min(1,2-2*q))}"/>`:''}).join('');
+  const flash=t>EJHIT?1-clamp((t-EJHIT)/.09):0;
+  $('ejg').innerHTML=`${giant}${fresh}${bits}${flash?`<circle cx="${EJX-EJR}" cy="${EJY+8}" r="${fix(mix(120,50,flash))}" fill="url(#ejf)" opacity="${fix(flash)}"/>`:''}
+  <text x="24" y="342">${t<.12?'Jupiter':t<EJHIT?'Faster and faster!':t<.4?'CRASH!':t<.5?'Gulp!':t<EJCOOL?'Glowing yellow!':t<EJEND-.03?'Cooling down':''}</text>${t<EJHIT?'<text x="576" y="342" text-anchor="end">HAT-P-67 b</text>':''}
+  ${done?`<g opacity="${fix(done)}">${jove(150,EJY,62,sec)}<text x="150" y="272" text-anchor="middle">Old Jupiter</text><text x="430" y="272" text-anchor="middle">New planet</text><text x="150" y="304" text-anchor="middle">318 Earths</text><text x="430" y="304" text-anchor="middle">about 460 Earths</text></g>`:''}`;
+  tell('ejo',t<.12?'Jupiter meets a giant that is twice as wide. We gave it a mouth!':t<EJHIT?'Gravity pulls them together, faster and faster. Open wide!':t<.4?'Crash! Jupiter gets hot and dives into the fluffy giant.':t<.5?'Gulp! Jupiter is inside.':t<EJCOOL?'The gas is so hot that it glows. The two planets mix into one.':t<EJEND-.03?'Very slowly, the new planet cools down and shrinks.':'Both old planets are gone. Now there is one new planet, and most of it is Jupiter!');
+};
+player('ej',[[0,0],[2,.06],[7,EJHIT],[10,.42],[12,.5],[16,EJCOOL],[21,EJEND],[22.5,1],[26,1]],drawEJ);
+}
+</script>
+</body>
+</html>
