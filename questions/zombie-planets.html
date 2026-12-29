@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when planets orbit a zombie star? · What Happens When… Space</title>
+<meta name="description" content="Far away, three real planets circle a star that is already dead. Their names are Draugr, Poltergeist and Phobetor, like monsters from old stories.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../stars.html">Stars</a></nav>
+<main>
+<section class="band q" id="zombie-planets"><div class="in">
+<div class="pic"><svg id="zp" viewBox="0 0 600 360" role="img" aria-label="A star explodes and leaves a tiny spinning star with a sleepy zombie face and two beams of light. The leftover dust around it becomes three planets: Draugr, Poltergeist and Phobetor. We compare how heavy they are, stand on Poltergeist under glowing lights in the sky, and see how the star wobbles because the planets pull on it."></svg>
+<div class="ctl"><div class="row"><label for="zpr">Drag to visit the zombie planets</label><button id="zpb" type="button">Play</button></div><input id="zpr" type="range" min="0" max="100" step="0.1" value="0"><output for="zpr" id="zpo"></output></div></div>
+<div><h1>What happens when planets orbit a zombie star?</h1>
+<p>It's real! Far away, three planets circle a star that is already dead. The star exploded long ago, but its tiny core is still there. It spins, and two beams of light sweep around. A star like this is called a <a href="pulsar.html">pulsar</a>.</p>
+<div class="big">161 spins every second</div>
+<p>That's faster than a kitchen blender! In our picture the star spins much more slowly.</p>
+<p><b>Why zombies?</b> The star is dead, but it still moves. So people named it Lich, like an undead wizard, and gave the planets spooky names too:</p>
+<p><b>Draugr</b> is a zombie from old Norse stories. It's a little planet, only about as heavy as 2 Moons.<br><b>Poltergeist</b> is a noisy ghost. It's about 4 times heavier than Earth.<br><b>Phobetor</b> brings scary dreams in an old Greek and Roman story. It's about 4 times heavier than Earth too.</p>
+<p><b>How can a dead star have planets?</b> Scientists think that after the star died, a disk of leftovers swirled around it. The leftovers stuck together and became new planets. So these planets got a second chance!</p>
+<p><b>Could we live there?</b> No. The pulsar blasts its planets with dangerous rays all the time. Maybe the rays make the sky glow, like the northern lights. But nobody has ever seen these planets up close.</p>
+<p><b>How did we find them?</b> The planets pull on their star, so it wobbles a tiny bit. That's why its blinks come a little too early, then a little too late. Alexander Wolszczan and Dale Frail noticed that. In 1992 these became the first planets ever found around another star!</p>
+<p class="wow">Don't worry: the zombie star is about 2,000 light-years away. And our Sun is too small to explode like that.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://science.nasa.gov/resource/zombie-worlds-galaxy-of-horrors-poster-english/">NASA, zombie worlds</a> · <a href="https://science.nasa.gov/exoplanet-catalog/psr-b125712-b/">NASA, Draugr in numbers</a> · <a href="https://exoplanetarchive.ipac.caltech.edu/overview/Draugr">NASA Exoplanet Archive, all three planets</a> · <a href="https://science.psu.edu/news/astronomers-weigh-pulsars-planets">Penn State, how the planets were found and weighed</a> · <a href="https://en.wikipedia.org/wiki/PSR_B1257%2B12">Wikipedia, the star and the names</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Zombie planets: the dead star and its leftovers (until ZPRUN), the three planets on their paths (until ZPSIZE), how heavy they are (until ZPSKY), standing on Poltergeist (until ZPFIND), how the wobble gave them away
+const ZPRUN=.3,ZPSIZE=.47,ZPSKY=.64,ZPFIND=.81,ZPX=300,ZPY=156,ZPF=.52;
+const ZPW=[['Draugr',82,7,'#c9b0a8','#8c7070',25.3],['Poltergeist',156,14,'#8fd6a8','#4f9c78',66.5],['Phobetor',224,13,'#b79be0','#7a5cb0',98.2]]; // name, path, size, colors, days for one trip. The paths have the right sizes next to each other
+const ZPDUST=Array.from({length:130},(_,i)=>({a:rnd(i+25100)*6.283,o:60+190*rnd(i+25300),w:i%5?1+i%2:0,r:1.4+2.4*rnd(i+25500),p:.35*(rnd(i+25700)-.5)}));
+$('zp').innerHTML=sky(25011)+`<defs>${glow('zpq',[0,'#d6fff4',.95],[.35,'#8ff0dc',.5],[1,'#6fd0c8',0])}${glow('zpb',[0,'#fff'],[.4,'#ffd2a0',.9],[1,'#ff7a59',0])}<linearGradient id="zpl"><stop offset="0" stop-color="#e8fff8" stop-opacity=".9"/><stop offset="1" stop-color="#6fd0c8" stop-opacity="0"/></linearGradient><linearGradient id="zpa" x2="0" y2="1"><stop offset="0" stop-color="#8ff0a8" stop-opacity="0"/><stop offset=".6" stop-color="#8ff0a8" stop-opacity=".55"/><stop offset="1" stop-color="#6fd0c8" stop-opacity="0"/></linearGradient></defs><g id="zpg"></g>`;
+// The little dead star with its sleepy face. The beams turn slowly here
+const zpStar=(x,y,r,sec,beams=1)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${beams?`<g transform="scale(1 ${ZPF+.1})" opacity="${beams.toFixed(2)}">${[0,180].map(d=>`<path transform="rotate(${((sec*55+d)%360).toFixed(1)})" d="M0-3L${r*13}-${r*1.7}V${r*1.7}L0 3Z" fill="url(#zpl)" opacity=".55"/>`).join('')}</g>`:''}<circle r="${r*2.6}" fill="url(#zpq)"/><circle r="${r}" fill="#e4fff6"/>
+  <g transform="scale(${(r/20).toFixed(3)})"><path d="M-12-6h9M3-3h10" stroke="#2f6b66" stroke-width="3" stroke-linecap="round"/><circle cx="-7" cy="-2" r="3.4" fill="#2a0a10"/><circle cx="8" cy="1" r="3.4" fill="#2a0a10"/><path d="M-8 10l4-3 4 3 4-3 4 3" fill="none" stroke="#2f6b66" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></g>`;
+const zpBall=(n,x,y,r)=>{const[, , ,c,d]=ZPW[n];return`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(r/20).toFixed(3)})"><circle r="20" fill="${c}"/><g fill="${d}">${n===0?'<circle cx="-7" cy="-6" r="4.5"/><circle cx="7" cy="-9" r="3"/><circle cx="5" cy="7" r="5.5"/><circle cx="-9" cy="8" r="3"/>':n===1?'<path d="M-18-6q9-8 17-2t16-4q3 4 3 7-9 6-17 1t-19 2ZM-15 9q8-5 15 0t13-1q-4 7-9 9-10-6-19-8Z"/>':'<path d="M-16-10q8 5 16 0t15 1l2 5q-8-5-16 0t-18-1ZM-19 5q9 5 18 0t19 0l-3 7q-8-5-16 0t-15 0Z"/>'}</g></g>`};
+const zpBorn=(t,sec)=>{
+  const boom=clamp(t/.1),disk=ease(clamp((t-.07)/.06)),form=ease(clamp((t-.17)/.1));
+  const dust=front=>ZPDUST.map((d,i)=>{
+    const[, path]=ZPW[d.w],a=d.a+sec*14/d.o,aim=d.w*2.2+1+sec*14/path,far=((d.a-d.w*2.2-1+9.42)%6.283)-3.1416,o=mix(d.o,path,form),b=mix(a,aim+(form>0?far:0),form>0?1:0)-far*(form>0?form:0);
+    const q=form>0?aim+far*(1-form):aim+far,x=o*Math.cos(q),y=o*ZPF*Math.sin(q);
+    return y>0===front?`<circle cx="${(ZPX+x).toFixed(1)}" cy="${(ZPY+y+d.p*40*(1-form)).toFixed(1)}" r="${d.r.toFixed(1)}" fill="${['#ffc49a','#e0bfc0','#ff9a6a','#9fdcf0'][i%4]}" opacity="${(.85*disk).toFixed(2)}"/>`:'';
+  }).join('');
+  const balls=form>.3?ZPW.map(([, path,r],n)=>{const a=n*2.2+1+sec*14/path;return zpBall(n,ZPX+path*Math.cos(a),ZPY+path*ZPF*Math.sin(a),r*clamp((form-.3)/.7))}).join(''):'';
+  return`${dust(false)}${zpStar(ZPX,ZPY,16,sec,ease(clamp((t-.1)/.05)))}${dust(true)}${balls}${boom<1?`<circle cx="${ZPX}" cy="${ZPY}" r="${(70+260*boom).toFixed(1)}" fill="url(#zpb)" opacity="${((1-boom)**1.3).toFixed(2)}"/>`:''}<text x="24" y="342">${t<.07?'A star explodes':t<.17?'Only its core is left':t<.26?'The leftovers stick together':'Three new planets!'}</text>`;
+};
+const zpRun=(t,sec)=>{
+  const back=[],front=[];
+  ZPW.forEach(([name,path,r,,,days],n)=>{const a=n*2.2+1+sec*36/days,x=ZPX+path*Math.cos(a),y=ZPY+path*ZPF*Math.sin(a);(Math.sin(a)<0?back:front).push(zpBall(n,x,y,r)+`<text x="${Math.max(70,Math.min(530,x)).toFixed(1)}" y="${(Math.sin(a)<0?y-r-8:y+r+24).toFixed(1)}" text-anchor="middle" stroke="#110610" stroke-width="5" paint-order="stroke">${name}</text>`)});
+  return ZPW.map(([, path])=>`<ellipse cx="${ZPX}" cy="${ZPY}" rx="${path}" ry="${path*ZPF}" fill="none" stroke="#e0bfc0" stroke-width="2" stroke-dasharray="3 7" opacity=".55"/>`).join('')+back.join('')+zpStar(ZPX,ZPY,16,sec)+front.join('')+'<text x="24" y="342">The zombie planets</text>';
+};
+const zpSize=(t,sec)=>{
+  const k=q=>ease(clamp((t-ZPSIZE-.01-q*.025)/.03));
+  const col=(q,x,r,ball,name,note)=>`<g opacity="${k(q).toFixed(2)}" transform="translate(0 ${(14*(1-k(q))).toFixed(1)})">${ball}<text x="${x}" y="246" text-anchor="middle">${name}</text><text x="${x}" y="276" text-anchor="middle" style="fill:#6fd0c8">${note}</text></g>`;
+  return col(0,78,0,planet(2,78,150,33,sec),'Earth','')+col(1,208,0,zpBall(0,208,150,11),'Draugr','2 Moons')+col(2,350,0,zpBall(1,350,150,52),'Poltergeist','4 Earths')+col(3,510,0,zpBall(2,510,150,50),'Phobetor','4 Earths')+'<text x="24" y="342">How heavy are they?</text>';
+};
+const zpSky=(t,sec)=>{
+  const ribbon=(y,h,p,o)=>{const top=Array.from({length:25},(_,i)=>{const x=-300+i*50;return[x,y+16*Math.sin(x*.012+sec*.5+p)+9*Math.sin(x*.027-sec*.35+p)]});return`<path d="M${top.map(([x,v])=>`${x} ${(v-h).toFixed(1)}`).join('L')}L${top.reverse().map(([x,v])=>`${x} ${v.toFixed(1)}`).join('L')}Z" fill="url(#zpa)" opacity="${o}"/>`};
+  return`<rect x="-300" y="-700" width="1200" height="2060" fill="#14102a"/><g fill="#ffeee2">${dots(50,600,220,25900)}</g>${ribbon(150,110,0,.9)}${ribbon(205,120,2,.7)}${zpStar(430,84,9,sec)}
+  <path d="M-300 268Q-80 236 90 262T330 254T610 262T900 250V1000H-300Z" fill="#4f9c78"/><path d="M-300 304Q-60 280 150 300T600 292T900 300V1000H-300Z" fill="#37785c"/><g fill="#2c6049"><ellipse cx="400" cy="286" rx="34" ry="8"/><ellipse cx="520" cy="322" rx="44" ry="10"/><ellipse cx="300" cy="326" rx="26" ry="7"/></g>
+  <g transform="translate(150 ${(268+2*Math.sin(sec*2)).toFixed(1)})"><path d="M-12 14V24M12 14V24" stroke="#e8e3ea" stroke-width="6" stroke-linecap="round"/><rect x="-22" y="-14" width="44" height="30" rx="9" fill="#e8e3ea"/><path d="M-22-2l-13 10M22-2l12-16" stroke="#e8e3ea" stroke-width="5" stroke-linecap="round"/><rect x="-18" y="-46" width="36" height="28" rx="9" fill="#e8e3ea"/><rect x="-13" y="-40" width="26" height="15" rx="7" fill="#2a0a10"/><circle cx="-5" cy="-32" r="3" fill="#6fd0c8"/><circle cx="6" cy="-32" r="3" fill="#6fd0c8"/><path d="M0-46v-10" stroke="#e8e3ea" stroke-width="3"/><circle cy="-59" r="4" fill="#ff7a59"/></g>
+  <text x="24" y="342">A robot on Poltergeist</text>`;
+};
+const zpFind=(t,sec)=>{
+  // The planet pulls the star a little to and fro. The blinks on the strip below come early or late (much more than for real)
+  const a=sec*.9,x=170,y=112,sx=x-13*Math.cos(a),sy=y-7*Math.sin(a),px=x+112*Math.cos(a),py=y+58*Math.sin(a),behind=Math.sin(a)<0,ball=zpBall(1,px,py,15);
+  const ticks=Array.from({length:9},(_,i)=>{const w=i*52+66-(sec*26%52),n=Math.floor(sec*26/52)+i,late=15*Math.sin(n*1.05);return w<44||w>556?'':`<path d="M${w.toFixed(1)} 268v16" stroke="#e0bfc0" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M${(w+late).toFixed(1)} 262V${late>5||late<-5?226:232}" stroke="${late>5?'#ff9a6a':late<-5?'#6fd0c8':'#ffeee2'}" stroke-width="7" stroke-linecap="round"/>`}).join('');
+  return`<ellipse cx="${x}" cy="${y}" rx="112" ry="58" fill="none" stroke="#e0bfc0" stroke-width="2" stroke-dasharray="3 7" opacity=".5"/>${behind?ball:''}${zpStar(sx,sy,20,sec,.8)}${behind?'':ball}
+  <g transform="translate(470 150)"><path d="M0-34L-26 34M0-34L26 34M-14 6H14" stroke="#e0bfc0" stroke-width="5" stroke-linecap="round"/><path d="M-52-62Q-40 0 24-10Z" fill="#ffeee2" stroke="#e0bfc0" stroke-width="3" stroke-linejoin="round"/><path d="M-14-36L-40-52" stroke="#e0bfc0" stroke-width="4" stroke-linecap="round"/><circle cx="-42" cy="-54" r="5" fill="#ff7a59"/></g>
+  <rect x="24" y="210" width="552" height="88" rx="16" fill="#3a1730"/>${ticks}<text x="24" y="342">Blink… <tspan style="fill:#6fd0c8">early!</tspan> Blink… <tspan style="fill:#ff9a6a">late!</tspan></text>`;
+};
+const drawZP=(t=$('zpr').value/100,sec=0)=>{
+  $('zpg').innerHTML=inTurn(t,[0,()=>zpBorn(t,sec)],[ZPRUN,()=>zpRun(t,sec)],[ZPSIZE,()=>zpSize(t,sec)],[ZPSKY,()=>zpSky(t,sec)],[ZPFIND,()=>zpFind(t,sec)]);
+  tell('zpo',t<.07?'Long ago, a big star exploded.':t<.17?'Its tiny core is still there. It is dead, but it spins and shines two beams around.':t<ZPRUN?'Leftovers swirl around the dead star, stick together and become planets.':t<ZPSIZE?'Draugr needs 25 days for one trip around the star, Poltergeist 67 days and Phobetor 98 days.':t<ZPSKY?'Draugr is tiny. The other two are about 4 times heavier than Earth. (How wide they are is our guess.)'
+    :t<ZPFIND?'Dangerous rays hit the planet all the time. Maybe they make the sky glow! (This view is our guess.)':'The planets pull on the star, so it wobbles and its blinks come early or late. That\'s how we found them!');
+};
+player('zp',[[0,0],[2.5,.1],[5,.17],[8,.27],[10,ZPRUN],[17,ZPSIZE],[18,ZPSIZE+.01],[20,.57],[24,ZPSKY],[31,ZPFIND],[40,1],[41,1]],drawZP);
+}
+</script>
+</body>
+</html>

@@ -30,6 +30,7 @@ const TOPICS=[
   ['jupiter-moon',"Jupiter replaces the Moon"],
   ['biggest-asteroid',"The biggest asteroid flies by"],
   ['diamond-moon',"The Moon turns into a diamond"],
+  ['magnetar-moon',"A magnetar replaces the Moon"],
   ['moon-day-off',"The Moon disappears for one day"]
 ]},
 {page:'planets',name:'Planets',picture:'bright-saturn',questions:[
@@ -60,12 +61,15 @@ const TOPICS=[
   ['white-dwarf-sun',"The Sun becomes a white dwarf"],
   ['betelgeuse-sun',"Betelgeuse replaces the Sun"],
   ['every-star',"Every star replaces the Sun"],
+  ['zombie-planets',"Planets orbit a zombie star"],
+  ['egg-planet',"A star stretches a planet into an egg"],
   ['neutron-star-spoon',"A spoon of neutron star lands on Earth"],
   ['neutron-star-crash',"Neutron stars collide"]
 ]},
 {page:'black-holes',name:'Black holes',picture:'black-holes',questions:[
   ['black-holes',"Black holes collide"],
   ['black-hole-visit',"A black hole visits us"],
+  ['ton-618-sun',"TON 618 replaces the Sun"],
   ['black-hole-sun',"The Sun becomes a black hole"]
 ]},
 {page:'comets-and-galaxies',name:'Comets and galaxies',picture:'galaxy-crash',questions:[
