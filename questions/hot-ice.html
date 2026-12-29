@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when ice is burning hot? · What Happens When… Space</title>
+<meta name="description" content="Deep inside the planet Gliese 436 b there may be ice that is hotter than a pizza oven. How can ice be hot? It gets squeezed!">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../faraway-planets.html">Faraway planets</a></nav>
+<main>
+<section class="band q" id="hot-ice"><div class="in">
+<div class="pic"><svg id="hi" viewBox="0 0 600 360" role="img" aria-label="The planet Gliese 436 b circles a small red star and has a huge tail of gas, like a comet. We look inside: under the gas there may be a thick layer of glowing hot ice around a ball of rock. One ice cube melts over a fire, but another one, squeezed by a strong press, stays solid. At the end a robot drops hot ice into lemonade, and it all turns into steam."></svg>
+<div class="ctl"><div class="row"><label for="hir">Drag to find the hot ice</label><button id="hib" type="button">Play</button></div><input id="hir" type="range" min="0" max="100" step="0.1" value="0"><output for="hir" id="hio"></output></div></div>
+<div><h1>What happens when ice is burning hot?</h1>
+<p>Ice is always cold, right? Not on <b>Gliese 436 b</b>! This planet is about 4 times wider than Earth. Scientists think that deep inside it there may be hot ice.</p>
+<div class="big">Hotter than a pizza oven</div>
+<p>The planet is about 440&nbsp;°C hot, and deeper inside it's even hotter. On Earth, ice melts at 0&nbsp;°C.</p>
+<p><b>How can ice be hot?</b> The planet is heavy, so everything above presses down on the water inside. The water gets squeezed so hard that its tiny parts can't move around anymore. So it stays solid, even when it's burning hot!</p>
+<p><b>Is hot ice real?</b> Yes! In 2019, scientists in the USA told the world that they had made a very hot kind of ice in a laboratory. They squeezed water with super strong lasers, for only a tiny moment.</p>
+<p><b>Is there really hot ice in this planet?</b> We don't know for sure. Nobody can look inside. Maybe it's mostly rock with a lot of gas around it.</p>
+<p><b>What else is special?</b> The planet has a huge tail, like a comet! Its star blows gas away from it, and the cloud is about 50 times bigger than the star. We can't see it with our eyes, but the Hubble telescope found it.</p>
+<p class="wow">Don't put this ice in your lemonade! Without the squeezing, it would turn into steam at once. And don't worry: the planet is about 30 light-years away.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://en.wikipedia.org/wiki/Gliese_436_b">Wikipedia, Gliese 436 b in numbers</a> · <a href="https://www.atlasobscura.com/articles/how-ice-withstands-900degree-heat-in-space">Atlas Obscura, how ice can be hot</a> · <a href="https://www.nationalgeographic.com/science/article/bizarre-hot-ice-xviii-seen-on-earth-superionic-uranus-neptune">National Geographic, hot ice made on Earth</a> · <a href="https://esahubble.org/news/heic1515/">ESA/Hubble, the planet's huge tail</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Hot ice: the planet and its tail (until HIINSIDE), a look inside (until HIPRESS), squeezed ice stays solid (until HIDRINK), hot ice in lemonade
+const HIINSIDE=.24,HIPRESS=.46,HIDRINK=.74;
+const HITAIL=Array.from({length:170},(_,i)=>({f:rnd(i+85100),j:rnd(i+85300)*2-1,r:4+9*rnd(i+85500),v:.7+.6*rnd(i+85700)}));
+const HIPUFF=Array.from({length:46},(_,i)=>({f:rnd(i+85900),j:rnd(i+86100)*2-1,r:9+15*rnd(i+86300),v:.7+.6*rnd(i+86500)}));
+$('hi').innerHTML=sky(85013)+`<defs>${glow('hih',[.4,'#ff7a59',.6],[1,'#d43d51',0])}${glow('hif',[0,'#ffd98a',.8],[1,'#ff7a59',0])}<radialGradient id="hiq"><stop offset=".4" stop-color="#ffb27a"/><stop offset=".75" stop-color="#ffd9c0"/><stop offset="1" stop-color="#cfeaff"/></radialGradient><clipPath id="hic"><circle r="100"/></clipPath></defs><g id="hig"></g>`;
+const hiPlanet=(x,y,r,sec)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(r/100).toFixed(3)})"><circle r="108" fill="#bfe0ff" opacity=".2"/><g clip-path="url(#hic)"><circle r="100" fill="#8fb8d8"/>${[-66,-30,6,42,76].map((h,i)=>`<path d="M-104 ${h}Q${(-40+12*Math.sin(sec*.6+i)).toFixed(1)} ${h+16} 0 ${h+4}T104 ${h+6}" fill="none" stroke="${i%2?'#6f98c0':'#b8d8ea'}" stroke-width="${[14,18,12,16,12][i]}"/>`).join('')}</g></g>`;
+const hiLook=(t,sec)=>{
+  const k=ease(clamp((t-.07)/.1)),X=230,Y=158;
+  return`<circle cx="78" cy="150" r="80" fill="url(#hih)"/><circle cx="78" cy="150" r="40" fill="#ff8a62"/>${HITAIL.map(p=>{const q=(p.f+sec*.07*p.v)%1;return q<k*1.1?`<circle cx="${(X+20+370*q).toFixed(1)}" cy="${(Y+p.j*(34+70*q)+40*q*q).toFixed(1)}" r="${(p.r*(1+q)).toFixed(1)}" fill="${['#8fb4ff','#b79be0','#8ff0dc'][Math.floor(p.r*7)%3]}" opacity="${(.32*(1-q)).toFixed(2)}"/>`:''}).join('')}${hiPlanet(X,Y,46,sec)}<text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">${k<.4?'A planet close to its star':'It has a tail, like a comet!'}</text>`;
+};
+const hiInside=(t,sec)=>{
+  const o=ease(clamp((t-HIINSIDE-.03)/.06)),X=210,Y=160,R=122,a=62*o*DEG,line=(q,y,x0,y0,s,c)=>{const k=ease(clamp((t-HIINSIDE-.07-q*.03)/.025));return`<g opacity="${k.toFixed(2)}"><path d="M${x0} ${y0}L396 ${y-8}" stroke="${c}" stroke-width="3" stroke-linecap="round"/><circle cx="${x0}" cy="${y0}" r="5" fill="${c}"/><text x="406" y="${y}" style="fill:${c}">${s}</text></g>`};
+  const cut=r=>`M0 0L${(r*Math.cos(a)).toFixed(1)} ${(-r*Math.sin(a)).toFixed(1)}A${r} ${r} 0 0 1 ${(r*Math.cos(a)).toFixed(1)} ${(r*Math.sin(a)).toFixed(1)}Z`;
+  return`${hiPlanet(X,Y,R,sec)}${o?`<g transform="translate(${X} ${Y})"><path d="${cut(R)}" fill="#dfeaf5"/><path d="${cut(R*.84)}" fill="url(#hiq)"/><path d="${cut(R*.4)}" fill="#7a4636"/></g>`:''}${line(0,90,300,106,'Gas','#cfe0f0')}${line(1,168,282,160,'Hot ice?','#ffb27a')}${line(2,246,238,176,'Rock','#e0a08a')}<text x="24" y="342">Let's look inside!</text>`;
+};
+const hiFire=(x,y,s,sec)=>{const f=1+.07*Math.sin(sec*8+x);return`<g transform="translate(${x} ${y}) scale(${s})"><path transform="scale(1 ${f.toFixed(3)})" d="M0 0Q-34-4-28-36Q-20-26-16-28Q-20-56 4-76Q4-52 16-42Q22-50 20-56Q38-34 28-14Q20 0 0 0Z" fill="#ff7a59"/><path transform="scale(1 ${(2-f).toFixed(3)})" d="M0-2Q-18-4-14-24Q-4-22-2-40Q16-28 14-12Q10-2 0-2Z" fill="#ffd98a"/></g>`};
+const hiCube=(x,y,s,c,edge,squash=1)=>`<g transform="translate(${x} ${y}) scale(${s} ${(s*squash).toFixed(3)})"><rect x="-34" y="-68" width="68" height="68" rx="9" fill="${c}" stroke="${edge}" stroke-width="4"/><path d="M-22-54v22M-22-54h20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></g>`;
+const hiPress=(t,sec)=>{
+  // Left: ice over a fire melts. Right: a press holds the ice together, so it gets hot but stays solid
+  const m=ease(clamp((t-HIPRESS-.06)/.08)),down=ease(clamp((t-HIPRESS-.03)/.04)),hot=ease(clamp((t-HIPRESS-.09)/.1)),deg=Math.round(440*hot/10)*10,top=mix(20,108,down);
+  return`${[150,450].map(x=>`<path d="M${x-80} 186H${x+80}" stroke="#a99a9c" stroke-width="9" stroke-linecap="round"/>${hiFire(x-30,262,.8,sec)}${hiFire(x+30,262,.8,sec+1)}`).join('')}
+  ${m<1?hiCube(150,181,1,'#cfeaff','#8fc4ea',1-.95*m):''}<ellipse cx="150" cy="180" rx="${(66*m).toFixed(1)}" ry="6" fill="#8fc4ea"/>${m>.7?[0,1,2].map(i=>`<circle cx="${120+i*30}" cy="${(190+((sec*50+i*23)%44)).toFixed(1)}" r="4" fill="#8fc4ea"/>`).join(''):''}
+  <circle cx="450" cy="150" r="92" fill="url(#hif)" opacity="${(hot*.8).toFixed(2)}"/>${hiCube(450,181,1,tint([207,234,255],[255,150,84],hot),tint([143,196,234],[255,220,160],hot),mix(1,.94,down))}<rect x="436" y="-20" width="28" height="${(top+10).toFixed(1)}" fill="#8a7f95"/><rect x="392" y="${(top-14).toFixed(1)}" width="116" height="20" rx="6" fill="#c9c0d0"/>
+  <text x="150" y="300" text-anchor="middle">Melted</text><text x="450" y="300" text-anchor="middle" style="fill:#ff9a6a">${deg} °C</text><text x="24" y="342">${down<1?'Squeeze!':hot<.9?'One melts, one stays solid':'Hot ice!'}</text>`.replace('>Melted<',m>.8?'>Melted<':'>Ice<');
+};
+const hiDrink=(t,sec)=>{
+  const d=clamp((t-HIDRINK-.05)/.05),fall=d*d,puff=clamp((t-HIDRINK-.1)/.04),X=390,left=1-.8*ease(clamp((t-HIDRINK-.1)/.09));
+  return`<path d="M-20 262H620" stroke="#c08a68" stroke-width="14"/><path d="M${X-56} 100H${X+56}L${X+42} 254H${X-42}Z" fill="#bfe9ff" opacity=".28"/><path d="M${X-mix(43,53,left)} ${(252-124*left).toFixed(1)}H${X+mix(43,53,left)}L${X+41} 251H${X-41}Z" fill="#ffd98a"/><path d="M${X+16} 236L${X+58} 60" stroke="#ff7a59" stroke-width="8" stroke-linecap="round"/><path d="M${X-56} 100H${X+56}L${X+42} 254H${X-42}Z" fill="none" stroke="#ffeee2" stroke-width="4" stroke-linejoin="round"/>
+  ${puff<.3?`<circle cx="${X-10}" cy="${mix(40,170,fall)-20}" r="44" fill="url(#hif)"/>`+hiCube(X-10,mix(40,170,fall).toFixed(1),.6,'#ff9654','#ffdca0'):''}${robot(196,232,1.5,puff>.2?'M-22-2l-14-22M22-2l14-22':d>0?'M-22-2l-13 10M22-2l20-10':'M-22-2l-13 10M22-2l16-28')}
+  ${puff>0?HIPUFF.map(p=>{const q=(p.f+sec*.22*p.v)%1;return`<circle cx="${(X+p.j*(36+100*q)).toFixed(1)}" cy="${(150-190*q).toFixed(1)}" r="${(p.r*(.7+1.3*q)).toFixed(1)}" fill="#fff" opacity="${(.5*puff*Math.sin(q*Math.PI)).toFixed(2)}"/>`}).join(''):''}<text x="24" y="342">${d<=0?'Some ice for the lemonade?':puff<=0?'Oh no…':'Pffff! Only steam!'}</text>`;
+};
+const drawHI=(t=$('hir').value/100,sec=0)=>{
+  $('hig').innerHTML=inTurn(t,[0,()=>hiLook(t,sec)],[HIINSIDE,()=>hiInside(t,sec)],[HIPRESS,()=>hiPress(t,sec)],[HIDRINK,()=>hiDrink(t,sec)]);
+  tell('hio',t<.12?'Gliese 436 b is very close to its little red star.':t<HIINSIDE?'The star blows gas away from the planet, so it has a huge tail.':t<HIPRESS?'Under the gas there may be a thick layer of hot ice. Nobody has seen it, but scientists think it could be there.':t<HIDRINK?'Normal ice melts over a fire. But if you squeeze it super hard, it stays solid, even when it is burning hot!':'Don\'t try this at home! Without the squeezing, hot ice turns into steam at once.');
+};
+player('hi',[[0,0],[2.5,.06],[7,.2],[9,HIINSIDE],[10,HIINSIDE+.03],[16,HIPRESS-.02],[17.5,HIPRESS],[18.5,HIPRESS+.03],[26,HIPRESS+.2],[29,HIDRINK],[31,HIDRINK+.05],[33,HIDRINK+.1],[36,.9],[39,1],[40,1]],drawHI);
+}
+</script>
+</body>
+</html>

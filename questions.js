@@ -3,7 +3,7 @@
 // about: the name inside "More about …", where it needs another form
 // questions: [file name in questions/ and pictures/, short title]
 // The home page shows the first three of these under "New". Put a new question at the front. Names that are not in TOPICS yet are skipped
-const NEWEST=['glass-rain','black-hole-battle','fastest-pulsar','coldest-place','ton-618-sun','zombie-planets','egg-planet','magnetar-moon','hungry-planet','huge-io','jupiter-giant-crash','every-star','galaxy-crash','comet-home'];
+const NEWEST=['hottest-planet','dark-planet','hot-ice','giant-void','glass-rain','black-hole-battle','fastest-pulsar','coldest-place','ton-618-sun','zombie-planets','egg-planet','magnetar-moon','hungry-planet','huge-io','jupiter-giant-crash','every-star','galaxy-crash','comet-home'];
 const TOPICS=[
 {page:'earth',name:'Earth',picture:'earth-rings',questions:[
   ['dark-earth',"Earth goes dark"],
@@ -73,6 +73,9 @@ const TOPICS=[
   ['neutron-star-crash',"Neutron stars collide"]
 ]},
 {page:'faraway-planets',name:'Faraway planets',picture:'glass-rain',questions:[
+  ['hottest-planet',"A planet is hotter than most stars"],
+  ['dark-planet',"A planet is blacker than coal"],
+  ['hot-ice',"Ice is burning hot"],
   ['glass-rain',"It rains glass"],
   ['egg-planet',"A star stretches a planet into an egg"],
   ['zombie-planets',"Planets orbit a zombie star"]
@@ -85,6 +88,7 @@ const TOPICS=[
   ['black-hole-sun',"The Sun becomes a black hole"]
 ]},
 {page:'comets-and-galaxies',name:'Comets and galaxies',picture:'galaxy-crash',questions:[
+  ['giant-void',"Our galaxy moves into a giant void"],
   ['comet-home',"We live on a comet"],
   ['galaxy-crash',"The Milky Way hits another galaxy"]
 ]}

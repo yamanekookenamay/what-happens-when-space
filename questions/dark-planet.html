@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when a planet is blacker than coal? · What Happens When… Space</title>
+<meta name="description" content="The planet TrES-2b is as big as Jupiter, but it is blacker than coal. It swallows almost all the light that hits it.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../faraway-planets.html">Faraway planets</a></nav>
+<main>
+<section class="band q" id="dark-planet"><div class="in">
+<div class="pic"><svg id="dk" viewBox="0 0 600 360" role="img" aria-label="A black planet hides in front of the stars until we draw a line around it. Then light falls on Jupiter and on the planet TrES-2b: Jupiter bounces a third of it back, and TrES-2b almost none. The dark planet glows a little red, like a hot stove. At the end a paint roller makes Earth black, and Earth gets hotter."></svg>
+<div class="ctl"><div class="row"><label for="dkr">Drag to find the planet</label><button id="dkb" type="button">Play</button></div><input id="dkr" type="range" min="0" max="100" step="0.1" value="0"><output for="dkr" id="dko"></output></div></div>
+<div><h1>What happens when a planet is blacker than coal?</h1>
+<p>Imagine playing hide-and-seek with a planet! <b>TrES-2b</b> is a giant, even a bit bigger than Jupiter. But it's the darkest planet we know.</p>
+<div class="big">Blacker than coal</div>
+<p>Planets don't make their own light like stars do. We see them because they bounce light back. Jupiter bounces back more than a third of the light that hits it. TrES-2b bounces back less than 1 out of 100 parts!</p>
+<p><b>Why is it so dark?</b> Nobody knows for sure! Jupiter has bright clouds, but TrES-2b is too hot for clouds like that. Some gases in its air swallow light too. But even together, that doesn't explain why it's <i>this</i> dark. It's a real space mystery!</p>
+<p><b>Is it totally black?</b> Not quite. It's more than 980&nbsp;°C hot, so it glows a tiny bit red, like a hot stove.</p>
+<p><b>How do you find a black planet?</b> It passes in front of its star again and again, and each time the star looks a little dimmer. That's how the planet gave itself away!</p>
+<p><b>What if Earth was that black?</b> Earth bounces back about 30 out of 100 parts of the sunlight. A black Earth would keep almost all of it. By our calculation, it would get at least 20 degrees hotter! It's like wearing a black T-shirt in the sun.</p>
+<p class="wow">Don't worry: nobody can paint a whole planet. And TrES-2b is about 750 light-years away.</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.cfa.harvard.edu/news/alien-world-blacker-coal">Center for Astrophysics, blacker than coal</a> · <a href="https://en.wikipedia.org/wiki/TrES-2b">Wikipedia, TrES-2b in numbers</a> · <a href="https://scied.ucar.edu/learning-zone/how-climate-works/albedo-and-climate">UCAR, how much light Earth bounces back</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// The black planet: hide-and-seek (until DKBOUNCE), light falls on it and on Jupiter (until DKGLOW), its red glow (until DKPAINT), Earth painted black
+const DKBOUNCE=.24,DKGLOW=.52,DKPAINT=.72,DKX=350,DKY=158,DKR=86;
+const DKSTARS=Array.from({length:260},(_,i)=>({x:rnd(i+81100)*640-20,y:rnd(i+81300)*400-20,r:.8+1.8*rnd(i+81500),o:.4+.6*rnd(i+81700)}));
+const DKLIGHT=Array.from({length:72},(_,i)=>({f:i*.618%1,x:rnd(i+82100)*2-1,n:i}));
+$('dk').innerHTML=sky(81012)+`<defs>${EDGES}${glow('dkp',[0,'#5a1414'],[.7,'#2a0a10'],[1,'#120509'])}${glow('dkh',[.55,'#d43d30',.55],[1,'#d43d30',0])}</defs><g id="dkg"></g>`;
+const dkHide=(t,sec)=>{
+  const k=ease(clamp((t-.1)/.05));
+  return`<g fill="#ffeee2">${DKSTARS.map(s=>`<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${s.r.toFixed(1)}" opacity="${s.o.toFixed(2)}"/>`).join('')}</g><circle cx="${DKX}" cy="${DKY}" r="${DKR}" fill="#110610"/><circle cx="${DKX}" cy="${DKY}" r="${DKR+3}" fill="none" stroke="#6fd0c8" stroke-width="4" stroke-dasharray="${(k*562).toFixed(0)} 600" stroke-linecap="round"/>${k>.9?`<g transform="translate(${DKX} ${DKY})"><circle cx="-24" cy="-12" r="12" fill="#ffeee2"/><circle cx="24" cy="-12" r="12" fill="#ffeee2"/><circle cx="${(-24+4*Math.sin(sec*2)).toFixed(1)}" cy="-11" r="6" fill="#2a0a10"/><circle cx="${(24+4*Math.sin(sec*2)).toFixed(1)}" cy="-11" r="6" fill="#2a0a10"/></g>`:''}
+  <text x="24" y="342" stroke="#110610" stroke-width="7" paint-order="stroke">${k<=0?'Can you find the planet?':k<.9?'Here it is…':'Found you!'}</text>`;
+};
+const dkBounce=(t,sec)=>{
+  // Light falls from above. Jupiter sends every third bit back, the black planet none of these
+  const k=clamp((t-DKBOUNCE-.02)/.06),n=clamp((t-DKBOUNCE-.09)/.03),R=64,Y=196,bits=(X,third)=>DKLIGHT.map(d=>{
+    const q=(d.f+sec*.42)%1;if(d.f>k*1.1)return'';const top=Y-Math.sqrt(1-d.x*d.x*.72)*R,x=X+d.x*R*.85,back=third&&d.n%3===0;
+    if(q<.6){const y=mix(-20,top,q/.6);return`<path d="M${x.toFixed(1)} ${(y-13).toFixed(1)}V${y.toFixed(1)}" stroke="#ffd98a" stroke-width="5" stroke-linecap="round"/>`}
+    if(!back)return'';const m=(q-.6)/.4,bx=x+d.x*120*m,by=top-150*m;return`<path d="M${bx.toFixed(1)} ${by.toFixed(1)}l${(-d.x*8).toFixed(1)} 11" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="${(1-m*m*.7).toFixed(2)}"/>`;
+  }).join('');
+  return`${jove(160,Y,R,sec)}<circle cx="440" cy="${Y}" r="${R*1.35}" fill="url(#dkh)" opacity=".35"/><circle cx="440" cy="${Y}" r="${R}" fill="url(#dkp)" stroke="#5a2430" stroke-width="2"/>${bits(160,true)}${bits(440,false)}
+  <text x="160" y="290" text-anchor="middle">Jupiter</text><text x="440" y="290" text-anchor="middle">TrES-2b</text><g opacity="${n.toFixed(2)}"><text x="160" y="316" text-anchor="middle" style="fill:#ffd98a">34 of 100</text><text x="440" y="316" text-anchor="middle" style="fill:#ff9a6a">less than 1</text></g><text x="24" y="345">Light bounces back</text>`;
+};
+const dkGlow=(t,sec)=>{
+  const k=ease(clamp((t-DKGLOW-.03)/.05)),p=.85+.15*Math.sin(sec*1.7),coil=Array.from({length:90},(_,i)=>{const a=i*.21,r=8+i*.5;return`${(r*Math.cos(a)).toFixed(1)} ${(r*.42*Math.sin(a)).toFixed(1)}`}).join('L');
+  return`<circle cx="180" cy="158" r="150" fill="url(#dkh)" opacity="${(k*p).toFixed(2)}"/><circle cx="180" cy="158" r="94" fill="url(#dkp)"/><g transform="translate(180 158)" fill="none" stroke="#a8322c" stroke-linecap="round" opacity="${(.55*k*p).toFixed(2)}"><path d="M-80-34Q0-10 80-34M-92 8Q0 34 92 8M-74 48Q0 72 74 48" stroke-width="7"/></g>
+  <g transform="translate(446 176)" opacity="${k.toFixed(2)}"><path d="M-96 0L-72-44H72L96 0V64H-96Z" fill="#4a3550"/><path d="M-96 0L-72-44H72L96 0Z" fill="#33253a"/><g transform="translate(0 -20)"><path d="M${coil}" fill="none" stroke="#ff5a3a" stroke-width="5" opacity="${p.toFixed(2)}"/></g><circle cx="-52" cy="32" r="11" fill="#e0bfc0"/><circle cx="52" cy="32" r="11" fill="#e0bfc0"/><path d="M-52 32v-9M52 32l7-6" stroke="#2a0a10" stroke-width="4" stroke-linecap="round"/></g><text x="24" y="342">It glows like a hot stove</text>`;
+};
+const dkPaint=(t,sec)=>{
+  const k=clamp((t-DKPAINT-.04)/.14),X=240,Y=158,R=96,edge=mix(-R-4,R+4,k),ey=Math.max(-R,Math.min(R,edge)),cw=Math.sqrt((R+1)**2-ey*ey),hot=ease(clamp((t-DKPAINT-.14)/.08));
+  return`<circle cx="${X}" cy="${Y}" r="${R+22}" fill="url(#dkh)" opacity="${(hot*.9).toFixed(2)}"/>${planet(2,X,Y,R,sec*.4)}${k>=1?`<circle cx="${X}" cy="${Y}" r="${R+1}" fill="#150a14" stroke="#5a2430" stroke-width="2"/>`:k>.03?`<path d="M${(X-cw).toFixed(1)} ${(Y+ey).toFixed(1)}A${R+1} ${R+1} 0 ${ey>0?1:0} 1 ${(X+cw).toFixed(1)} ${(Y+ey).toFixed(1)}Z" fill="#150a14" stroke="#5a2430" stroke-width="2"/>`:''}
+  ${k<1?`<g transform="translate(${(X+52*Math.sin(sec*5)).toFixed(1)} ${(Y+edge).toFixed(1)})"><rect x="-38" y="-11" width="76" height="22" rx="9" fill="#2a1628" stroke="#e0bfc0" stroke-width="3"/><path d="M38 0h14v30h-52v26" fill="none" stroke="#e0bfc0" stroke-width="5" stroke-linejoin="round"/><path d="M0 54v26" stroke="#ff7a59" stroke-width="12" stroke-linecap="round"/></g>`:''}
+  ${hot>.5?`<g transform="translate(${X} ${Y})"><circle cx="-28" cy="-14" r="12" fill="#ffeee2"/><circle cx="28" cy="-14" r="12" fill="#ffeee2"/><circle cx="-28" cy="-12" r="6" fill="#2a0a10"/><circle cx="28" cy="-12" r="6" fill="#2a0a10"/><ellipse cy="24" rx="13" ry="9" fill="#ff7a59"/><path d="M58-52q10 15 0 21q-10-6 0-21ZM-66-40q8 12 0 17q-8-5 0-17Z" fill="#8fd6f5"/></g>`:''}
+  ${thermo(476,mix(.35,.85,hot),tint([255,196,138],[255,90,60],hot))}<text x="508" y="150" opacity="${hot.toFixed(2)}" style="fill:#ff9a6a">+20°</text><text x="24" y="342">${k<1?'What if we paint Earth black?':'Phew, too hot!'}</text>`;
+};
+const drawDK=(t=$('dkr').value/100,sec=0)=>{
+  $('dkg').innerHTML=inTurn(t,[0,()=>dkHide(t,sec)],[DKBOUNCE,()=>dkBounce(t,sec)],[DKGLOW,()=>dkGlow(t,sec)],[DKPAINT,()=>dkPaint(t,sec)]);
+  tell('dko',t<.1?'A giant black planet is hiding here. Look for the place without stars!':t<DKBOUNCE?'TrES-2b is even a bit bigger than Jupiter, but blacker than coal.':t<DKGLOW?'Jupiter bounces back about a third of the light. TrES-2b swallows almost everything.':t<DKPAINT?'It is so hot that it glows a tiny bit red.':'A black Earth would keep almost all the sunlight. It would get at least 20 degrees hotter!');
+};
+player('dk',[[0,0],[4.5,.1],[7,.17],[9,DKBOUNCE],[10,DKBOUNCE+.02],[14,DKBOUNCE+.13],[19,DKGLOW],[20,DKGLOW+.03],[25,DKPAINT],[26,DKPAINT+.04],[32,.9],[37,1],[38,1]],drawDK);
+}
+</script>
+</body>
+</html>
