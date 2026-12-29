@@ -1,6 +1,9 @@
 // The list of all questions. The home page, the topic pages and the "More about" cards are built from it.
 // page: the topic's file name. picture: the question whose picture stands for the topic.
+// about: the name inside "More about …", where it needs another form
 // questions: [file name in questions/ and pictures/, short title]
+// The home page shows the first three of these under "New". Put a new question at the front. Names that are not in TOPICS yet are skipped
+const NEWEST=['glass-rain','black-hole-battle','fastest-pulsar','coldest-place','ton-618-sun','zombie-planets','egg-planet','magnetar-moon','hungry-planet','huge-io','jupiter-giant-crash','every-star','galaxy-crash','comet-home'];
 const TOPICS=[
 {page:'earth',name:'Earth',picture:'earth-rings',questions:[
   ['dark-earth',"Earth goes dark"],
@@ -32,7 +35,7 @@ const TOPICS=[
   ['diamond-moon',"The Moon turns into a diamond"],
   ['moon-day-off',"The Moon disappears for one day"]
 ]},
-{page:'planets',name:'Planets',picture:'bright-saturn',questions:[
+{page:'planets',name:'Solar System',about:'the Solar System',picture:'bright-saturn',questions:[
   ['bright-saturn',"Saturn gets brighter"],
   ['lost-rings',"Saturn loses its rings"],
   ['huge-mars',"Mars gets huge"],
