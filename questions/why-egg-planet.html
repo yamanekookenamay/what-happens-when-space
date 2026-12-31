@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why is the planet WASP-12b like an egg? · What Happens When… Space</title>
+<meta name="description" content="The star pulls harder on the near side of WASP-12b than on the far side, and that stretches the planet. Three rubber ducks show how it works.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../faraway-planets.html">Faraway planets</a></nav>
+<main>
+<section class="band q" id="why-egg-planet"><div class="in">
+<div class="pic"><svg id="wy" viewBox="0 0 600 360" role="img" aria-label="The planet WASP-12b looks like an egg next to its star. Three rubber ducks fall toward the star, and the closest falls fastest, so their row gets longer. In the same way the star stretches the planet, while the planet's own gravity tries to make it a ball. Twice as close means eight times more stretching. At the end the Moon stretches Earth's oceans a little."></svg>
+<div class="ctl"><div class="row"><label for="wyr">Drag to find out why</label><button id="wyb" type="button">Play</button></div><input id="wyr" type="range" min="0" max="100" step="0.1" value="0"><output for="wyr" id="wyo"></output></div></div>
+<div><h1>Why is the planet WASP-12b like an egg?</h1>
+<p>WASP-12 is a star, and <b>WASP-12b</b> is its planet. The planet is a giant ball of gas that got stretched. What's your guess: who is stretching it?</p>
+<p><b>Its own star!</b> But how can pulling from one side make something longer? Let's try it with rubber ducks.</p>
+<p><b>Three ducks in a row.</b> Gravity is stronger when you are closer. So the star pulls the first duck the hardest, the middle one less, and the last one the least. The first duck falls fastest, and the row gets longer and longer.</p>
+<p><b>A planet is like that row.</b> Its near side is the first duck, and its far side is the last one. By our calculation, the star pulls about 17% harder on the near side. Scientists call this stretching a <b>tide</b>.</p>
+<div class="big">Half as far = 8 times more stretch</div>
+<p><b>Why isn't every planet an egg?</b> Because most planets are far from their stars. A planet's own gravity pulls everything toward its middle, and that makes a ball. WASP-12b is 43 times closer to its star than Earth is to the Sun, so there the star is winning a bit of the tug of war.</p>
+<p><b>Does the egg roll around?</b> No. WASP-12b always shows its star the same side, just like the Moon does with us. So the same end of the egg always points at the star.</p>
+<p><b>How do we know?</b> The planet is much too far away to see its shape in a photo. Scientists watched how the light of the star and the planet changes during each trip, and worked out that the planet really is stretched.</p>
+<p><b>Is it really that pointy?</b> No, we drew it with extra stretch so that you can see it. The real planet is closer to a ball, and it's stretched on the far side too.</p>
+<p class="wow">Earth gets stretched too! The Moon pulls our oceans into a very, very slightly long shape, and that makes the tides at the beach. Even the ground moves a tiny bit, but you can't feel it.</p>
+<p>Want to see what happens to the planet next? <a href="egg-planet.html">Its star is eating it!</a></p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://science.nasa.gov/universe/exoplanets/wasp-12b-an-egg-shaped-planet/">NASA, an egg-shaped planet</a> · <a href="https://oceanservice.noaa.gov/education/tutorial_tides/tides03_gravity.html">NOAA, gravity and tides</a> · <a href="https://science.nasa.gov/moon/tides">NASA, tides</a> · <a href="https://arxiv.org/abs/2402.10486">Akinsanmi and others, measuring the stretched planet</a> · <a href="https://science.nasa.gov/missions/hubble-space-telescope/nasas-hubble-captures-blistering-pitch-black-planet">NASA, a pitch-black planet</a> · <a href="https://exoplanetarchive.ipac.caltech.edu/overview/WASP-12b">NASA Exoplanet Archive, sizes and distance</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Why WASP-12b is an egg: the egg (until WYDUCK), three ducks fall toward the star (until WYPULL), the same three pulls stretch the planet (until WYNEAR), closer means more egg (until WYEARTH), and the Moon does it to us
+const WYDUCK=.15,WYPULL=.4,WYNEAR=.6,WYEARTH=.81;
+$('wy').innerHTML=sky(41012)+`<defs>${glow('wyh',[.4,'#ffc07a',.7],[1,'#ff7a59',0])}${glow('wys',[0,'#fffaf0'],[.6,'#ffe9b0'],[1,'#ffc86a'])}<radialGradient id="wyp" cx=".12" cy=".5" r=".95"><stop offset="0" stop-color="#ff8a4a"/><stop offset=".28" stop-color="#b8372f"/><stop offset=".62" stop-color="#3b1626"/><stop offset="1" stop-color="#1c0c1a"/></radialGradient></defs><g id="wyg"></g>`;
+const wyStar=(x,y,r,sec)=>`<circle cx="${x}" cy="${y}" r="${(r*(1.5+.03*Math.sin(sec*1.3))).toFixed(1)}" fill="url(#wyh)"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#wys)"/>`;
+// The planet: k makes it an egg whose thin end points at the star, which is to the left (turn: where the star is, in degrees)
+const wyEgg=(x,y,r,k,turn=0)=>{
+  const n=48,d=Array.from({length:n},(_,i)=>{const a=i/n*2*Math.PI,c=Math.cos(a),s=Math.sin(a),l=c<0?1+.55*k:1+.12*k;return`${(r*c*l).toFixed(2)} ${(r*s*(1-.12*k+.13*k*c)).toFixed(2)}`}).join('L');
+  return`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(1)})"><path d="M${d}Z" fill="url(#wyp)" stroke="#ff9a6a" stroke-width="${(r*.035).toFixed(1)}" stroke-opacity=".7"/></g>`;
+};
+// An arrow to the left that ends at x, l long
+const wyArrow=(x,y,l,o=1,c='#6fd0c8',w=6)=>o>.02?`<path d="M${(x+l).toFixed(1)} ${y}H${x.toFixed(1)}m13-12l-13 12l13 12" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${o.toFixed(2)}"/>`:'';
+const wyDuck=(x,y,s,turn=0,o=1)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(1)}) scale(${s})" opacity="${o.toFixed(2)}"><path d="M-20 2Q-22 20 2 20T30-8Q18 0 8-4Q-12-10-20 2Z" fill="#ffd34d"/><circle cx="-13" cy="-12" r="13" fill="#ffd34d"/><path d="M-25-13l-13 5l13 5Z" fill="#ff8a3c"/><circle cx="-17" cy="-15" r="2.6" fill="#2a0a10"/><path d="M-2 6q10 8 18-4" fill="none" stroke="#e0a92a" stroke-width="3.5" stroke-linecap="round"/></g>`;
+const wyLine=msg=>`<text x="24" y="342" stroke="#110610" stroke-width="5" paint-order="stroke">${msg}</text>`;
+const wyHello=(t,sec)=>`${wyStar(-60,160,150,sec)}${wyEgg(360,160,86,1)}${wyLine('Why an egg?')}`;
+const wyFall=(t,sec)=>{
+  // Real things fall like this too: the closest one falls fastest. The difference is drawn much bigger than it is
+  const k=ease(clamp((t-WYDUCK-.09)/.12)),show=clamp((t-WYDUCK-.03)/.03),at=[[290,125,74],[385,90,50],[480,55,30]];
+  const xs=at.map(([x,d])=>x-d*k);
+  return`${wyStar(-60,160,150,sec)}<path d="M${xs[0].toFixed(1)} 150Q${((xs[0]+xs[1])/2).toFixed(1)} ${(172-20*k).toFixed(1)} ${xs[1].toFixed(1)} 150Q${((xs[1]+xs[2])/2).toFixed(1)} ${(172-20*k).toFixed(1)} ${xs[2].toFixed(1)} 150" fill="none" stroke="#ffeee2" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+  ${xs.map((x,i)=>wyDuck(x,145+3*Math.sin(sec*3+i),1.15,5*Math.sin(sec*2+i))+wyArrow(x-at[i][2]/2,208,at[i][2]*(1+.06*Math.sin(sec*4)),show)).join('')}${wyLine(k<.05?'The star pulls three ducks':k<1?'The closest one falls fastest!':'Now the row is longer')}`;
+};
+const wyPull=(t,sec)=>{
+  const k=ease(clamp((t-WYPULL-.05)/.06)),j=k<1&&k>0?1.5*Math.sin(sec*22):0,own=ease(clamp((t-WYPULL-.125)/.02)),X=350,R=86,o=1-own;
+  const inward=Array.from({length:8},(_,i)=>{const a=(i+.5)*45*DEG,r0=1.62*R+3*Math.sin(sec*4),r1=1.28*R,c=Math.cos(a),s=Math.sin(a),l=c<0?1+.42*k:1;return`<g transform="translate(${(X+c*r1*l).toFixed(1)} ${(160+s*r1*.92).toFixed(1)}) rotate(${(Math.atan2(s,c)/DEG).toFixed(1)})">${wyArrow(0,0,r0-r1,1,'#ffd98a',4)}</g>`}).join('');
+  return`${wyStar(-60,160,150,sec)}${wyEgg(X+j,160,R,k)}${[[-66,1],[6,.68],[68,.4]].map(([x,l])=>wyArrow(X+x-(x<0?34*k:0)-37*l,160,74*l*(1+.05*Math.sin(sec*4)),o)).join('')}${own?`<g opacity="${own.toFixed(2)}">${inward}</g>`:''}${wyLine(own>.5?'Its own gravity says: ball!':k<.1?'Near side: the biggest pull':'Streeetch!')}`;
+};
+const wyNear=(t,sec)=>{
+  // Stretching grows with 1/distance³: half as far means 8 times more
+  const k=ease(clamp((t-WYNEAR-.04)/.11)),X=20,d=mix(480,240,k),e=(240/d)**3,x=X+d;
+  return`${wyStar(X,160,84,sec)}<path d="M${X+92} 262H${X+480}M${X+240} 253v18M${X+480} 253v18" stroke="#e0bfc0" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="${X+480}" cy="160" r="46" fill="none" stroke="#e0bfc0" stroke-width="2.5" stroke-dasharray="3 7" opacity="${k.toFixed(2)}"/>${wyEgg(x,160,46,e)}
+  <text x="${X+480}" y="296" text-anchor="middle">far</text><text x="${X+240}" y="296" text-anchor="middle">half as far</text>${k>.95?`<text x="${X+250}" y="66" text-anchor="middle" style="fill:#6fd0c8;font-size:30px">8 times more stretch!</text>`:''}${wyLine(k<.05?'Far away: a ball':k<1?'Closer…':'Close: an egg')}`;
+};
+const wyEarth=(t,sec)=>{
+  const a=-.5+sec*.22,X=300,Y=164,mx=X+205*Math.cos(a),my=Y+118*Math.sin(a),turn=Math.atan2(my-Y,mx-X)/DEG,k=ease(clamp((t-WYEARTH-.04)/.05)),far=Math.PI*.75;
+  return`<ellipse cx="${X}" cy="${Y}" rx="205" ry="118" fill="none" stroke="#e0bfc0" stroke-width="2" stroke-dasharray="3 7" opacity=".5"/><ellipse cx="${X}" cy="${Y}" rx="${(70+22*k).toFixed(1)}" ry="${(70-1*k).toFixed(1)}" transform="rotate(${turn.toFixed(1)} ${X} ${Y})" fill="#4fb4d8"/><circle cx="${X}" cy="${Y}" r="64" fill="#2f8fb0"/>${landOn({x:X,y:Y,r:64,spin:sec*.8,nod:.25})}${moonFace(mx,my,21,far,'wym')}${wyLine('The Moon stretches our oceans')}`;
+};
+const drawWY=(t=$('wyr').value/100,sec=0)=>{
+  $('wyg').innerHTML=inTurn(t,[0,()=>wyHello(t,sec)],[WYDUCK,()=>wyFall(t,sec)],[WYPULL,()=>wyPull(t,sec)],[WYNEAR,()=>wyNear(t,sec)],[WYEARTH,()=>wyEarth(t,sec)]);
+  tell('wyo',t<WYDUCK?'WASP-12b is stretched, and its thin end always points at its star. Why?':t<WYDUCK+.09?'Imagine three rubber ducks near the star. It pulls the closest one the hardest.':t<WYPULL?'The closest duck falls fastest, and the last one is slowest. So the row gets longer!':t<WYPULL+.125?'A planet is like that row of ducks. The near side gets the biggest pull and the far side the smallest. That stretches it!'
+    :t<WYNEAR?'The planet\'s own gravity pulls everything to the middle and tries to make a ball. It\'s a tug of war!':t<WYEARTH?'Half as far from the star means 8 times more stretching. WASP-12b is very, very close.':'The Moon does the same to Earth, but much weaker. It stretches our oceans a little, and we call that tides.');
+};
+player('wy',[[0,0],[3.5,WYDUCK-.02],[5,WYDUCK+.02],[8,WYDUCK+.09],[12,WYDUCK+.21],[14,WYPULL-.02],[15.5,WYPULL+.02],[17,WYPULL+.05],[19.5,WYPULL+.12],[24,WYNEAR-.02],[25.5,WYNEAR+.02],[27,WYNEAR+.04],[31,WYNEAR+.15],[34,WYEARTH-.02],[35.5,WYEARTH+.02],[42,1],[43,1]],drawWY);
+}
+</script>
+</body>
+</html>

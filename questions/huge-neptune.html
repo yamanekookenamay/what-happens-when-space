@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when Neptune gets huge? · What Happens When… Space</title>
+<meta name="description" content="Our explorer's idea: Neptune gets huge! It swallows its little moons, then all the other planets. What is left at the end? Only the Sun!">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../planets.html">Solar System</a></nav>
+<main>
+<section class="band q" id="huge-neptune"><div class="in">
+<div class="pic"><svg id="hn" viewBox="0 0 600 360" role="img" aria-label="Blue Neptune with its moons. The big moon Triton goes around the wrong way. Neptune puffs up until it is as wide as Jupiter, and four little moons end up inside it. Then it swallows all the other planets, one by one. In the end only Neptune and the Sun are left, and the Sun is ten times wider."></svg>
+<div class="ctl"><div class="row"><label for="hnr">Drag to grow Neptune</label><button id="hnb" type="button">Play</button></div><input id="hnr" type="range" min="0" max="100" step="0.1" value="0"><output for="hnr" id="hno"></output></div></div>
+<div><h1>What happens when Neptune gets huge?</h1>
+<p>Meet <b>Neptune</b>, the last planet of our Solar System! It's cold, blue and about 4 times wider than Earth. It has <b>16 moons</b> that we know of.</p>
+<p><b>The strangest moon:</b> Triton! It's the biggest one, and it goes around Neptune <b>backwards</b>. Scientists think Triton was once a little world like Pluto, until Neptune caught it. It's about −235 °C there, and geysers shoot up 8 km high.</p>
+<p><b>Our explorer's idea:</b> make Neptune big! First, let's puff it up until it is as wide as Jupiter. That's almost 3 times wider than now. Oops! Four little moons are inside it now: Naiad, Thalassa, Despina and Galatea.</p>
+<p>But Neptune is still hungry. So it eats all the other planets: Mercury, Mars, Venus, Earth, Uranus, Saturn and even Jupiter! What's left?</p>
+<div class="big">Nothing! Only the Sun!</div>
+<p><b>How heavy is Neptune now?</b> As heavy as about 447 Earths. That's 26 times heavier than before!</p>
+<p><b>Is it much wider, too?</b> Surprise: no! It would stay about as wide as Jupiter. More gas means stronger gravity, and that squeezes the planet tighter.</p>
+<p><b>Can it eat the Sun?</b> No way! The Sun is about 10 times wider than this giant Neptune, and about 750 times heavier. Almost everything in our Solar System is in the Sun. All the planets together are just crumbs!</p>
+<p><b>Who would win a tug-of-war?</b> The Sun. Huge Neptune would still have to go around it, just like before.</p>
+<p class="wow">Don't worry: this is only a story. Neptune isn't hungry, and it always stays more than 4 billion km from Earth. But one part of this story could really happen: in a very long time, Neptune's gravity may tear Triton apart. Then Neptune could get a big ring!</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos. In the last picture, Neptune and the Sun have the right sizes next to each other. The other sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://science.nasa.gov/neptune/moons/facts">NASA, the moons of Neptune</a> · <a href="https://science.nasa.gov/neptune/moons/triton">NASA, Triton</a> · <a href="https://en.wikipedia.org/wiki/Moons_of_Neptune">Wikipedia, how far away the moons are</a> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html">NASA, Neptune in numbers</a> · <a href="https://bigthink.com/starts-with-a-bang/largest-planet/">Big Think, how big a planet can get</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Neptune and its moons (until HNPUFF), it puffs up to Jupiter's width (until HNEAT), eats the other planets (until HNSUN), and only the Sun is left
+const HNPUFF=.26,HNEAT=.46,HNSUN=.8;
+// The seven other planets in the order they get eaten: number for planet(), size in the picture, weight in Earths
+const HNMENU=[[0,9,.055],[3,11,.107],[1,16,.815],[2,17,1],[6,28,14.5],[5,31,95.2],[4,44,317.8]];
+// Neptune's inner moons: how far from its middle, in Neptune's own radii (real numbers), size in the picture, speed
+const HNIN=[[1.95,3,1.9],[2.02,3.4,1.8],[2.12,4,1.7],[2.5,4.4,1.4],[2.97,5,1.1],[4.75,7,.6]];
+$('hn').innerHTML=sky(41012)+`<defs>${EDGES}${glow('hnh',[.55,'#ffc07a',.8],[1,'#ff7a59',0])}${glow('hns',[0,'#fffaf0'],[.65,'#ffe9b0'],[1,'#ffc86a'])}</defs><g id="hng"></g>`;
+const HNF=.4;
+const hnSort=(list,ball)=>list.filter(m=>m[0]<0).map(m=>m[1]).join('')+ball+list.filter(m=>m[0]>=0).map(m=>m[1]).join('');
+const hnPath=(x,y,o,on=1)=>`<ellipse cx="${x}" cy="${y}" rx="${o.toFixed(1)}" ry="${(o*HNF).toFixed(1)}" fill="none" stroke="#e0bfc0" stroke-width="1.6" stroke-dasharray="3 7" opacity="${(.5*on).toFixed(2)}"/>`;
+const hnMoons=(t,sec)=>{
+  const X=300,Y=158,list=[],T=232;
+  [[88,5,.9],[112,7,.6]].forEach(([o,r,v],i)=>{const a=sec*v+i*2;list.push([Math.sin(a),`<circle cx="${(X+o*Math.cos(a)).toFixed(1)}" cy="${(Y+o*HNF*Math.sin(a)).toFixed(1)}" r="${r}" fill="#b9aeb8"/>`])});
+  const a=.9-sec*.45,x=X+T*Math.cos(a),y=Y+T*HNF*Math.sin(a); // Triton goes the other way
+  list.push([Math.sin(a),`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="17" fill="#f2d3cf"/><path d="M-15-8Q0-2 15-8A17 17 0 0 0-15-8Z" fill="#a8d4d8"/><g fill="#cfa6a8"><circle cx="-5" cy="5" r="3"/><circle cx="6" cy="8" r="2.4"/><circle cx="7" cy="0" r="1.8"/></g></g><text x="${x.toFixed(1)}" y="${(y+(y>Y?40:-26)).toFixed(1)}" text-anchor="middle">Triton</text>`]);
+  // Arrow heads on Triton's path show which way it goes
+  const arrows=Array.from({length:6},(_,i)=>{const b=a-.5-i*.95,k=[-Math.sin(b)*-1,-HNF*Math.cos(b)],g=Math.atan2(k[1],k[0])/DEG;return`<path transform="translate(${(X+T*Math.cos(b)).toFixed(1)} ${(Y+T*HNF*Math.sin(b)).toFixed(1)}) rotate(${g.toFixed(1)})" d="M-6-7L5 0L-6 7" fill="none" stroke="#ff7a59" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="${Math.sin(b)<-.2&&Math.abs(Math.cos(b))<.28?0:.9}"/>`}).join('');
+  return`${hnPath(X,Y,88)}${hnPath(X,Y,112)}${hnPath(X,Y,T)}${arrows}${hnSort(list,epNeptune(X,Y,62,sec))}<text x="24" y="342">Neptune and its moons</text>`;
+};
+const hnPuff=(t,sec)=>{
+  const k=ease(clamp((t-HNPUFF-.04)/.11)),X=300,Y=158,r0=38,r=r0*mix(1,2.89,k);
+  const list=HNIN.map(([o,s,v],i)=>{const a=sec*v+i*1.7,d=o*r0;return[Math.sin(a),r<d?`<circle cx="${(X+d*Math.cos(a)).toFixed(1)}" cy="${(Y+d*HNF*Math.sin(a)).toFixed(1)}" r="${s}" fill="${['#c9bcc4','#b9aeb8'][i%2]}"/>`:'']});
+  return`${HNIN.map(([o])=>hnPath(X,Y,o*r0,r<o*r0?1:0)).join('')}${hnSort(list,epNeptune(X,Y,r*(1+.012*Math.sin(sec*5)*k),sec))}
+  <text x="24" y="342">${k<.02?'Real size':k<1?'Growing!':'As wide as Jupiter!'}</text><text x="576" y="342" text-anchor="end">Moons inside: ${HNIN.filter(m=>m[0]*r0<=r).length}</text>`;
+};
+// The planets slip in behind the edge of huge Neptune
+const hnEat=(t,sec)=>{
+  const k=clamp((t-HNEAT-.02)/(HNSUN-HNEAT-.05))*7.35,X=120,Y=165,R=88,done=HNMENU.filter((_,i)=>k>=i+1).length,near=k%1;
+  const heavy=17.15+HNMENU.slice(0,done).reduce((s,m)=>s+m[2],0);
+  const row=HNMENU.map(([n,r],i)=>{const d=i+1-k;if(d<=0)return'';const s=clamp(.06+d/.7),x=X+17+d*124+(i>4?14*clamp(d):0),y=Y+22+(d>.7?6*Math.sin(sec*2+i):0);return x<680?planet(n,x,y,r*s,sec):''}).join('');
+  const gulp=done?1+.05*Math.max(0,1-near*4)*Math.sin(near*12.6):1;
+  return`${row}${epNeptune(X,Y,R*gulp,sec)}<text x="24" y="342">${done<7?'Yum!':'All gone!'}</text><text x="576" y="342" text-anchor="end">As heavy as ${Math.round(heavy)} Earths</text>`;
+};
+const hnSun=(t,sec)=>{
+  const k=ease(clamp((t-HNSUN)/.08)),try1=clamp((t-HNSUN-.08)/.04)*(1-clamp((t-HNSUN-.14)/.03)),X=440,Y=165,R=250,x=mix(-40,112,k)+14*try1;
+  return`<circle cx="${X}" cy="${Y}" r="${(R*1.28+4*Math.sin(sec*1.3)).toFixed(1)}" fill="url(#hnh)"/><circle cx="${X}" cy="${Y}" r="${R}" fill="url(#hns)"/>${epNeptune(x,Y,25,sec)}<text x="24" y="342" stroke="#110610" stroke-width="5" paint-order="stroke">Only the Sun is left!</text>`;
+};
+const drawHN=(t=$('hnr').value/100,sec=0)=>{
+  $('hng').innerHTML=inTurn(t,[0,()=>hnMoons(t,sec)],[HNPUFF,()=>hnPuff(t,sec)],[HNEAT,()=>hnEat(t,sec)],[HNSUN,()=>hnSun(t,sec)]);
+  tell('hno',t<.02?'This is Neptune with some of its 16 moons.':t<HNPUFF?'The biggest moon, Triton, goes around the wrong way!':t<HNPUFF+.05?'These are the six moons closest to Neptune. Now watch…':t<HNEAT?'Neptune puffs up until it is as wide as Jupiter. Four little moons are inside it now!':t<HNSUN?'Neptune eats the other planets. It gets heavier and heavier, but hardly any wider.':t<HNSUN+.08?'Nothing is left. Only the Sun!':'The Sun is 10 times wider than huge Neptune. It\'s much too big to eat!');
+};
+player('hn',[[0,0],[9,HNPUFF-.02],[10,HNPUFF+.02],[12,HNPUFF+.04],[16,HNPUFF+.16],[18,HNEAT-.02],[19,HNEAT+.02],[31,HNSUN-.03],[33,HNSUN],[38,1],[41,1]],drawHN);
+}
+</script>
+</body>
+</html>
