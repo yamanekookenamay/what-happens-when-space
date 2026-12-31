@@ -12,7 +12,7 @@
 <nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../black-holes.html">Black holes</a></nav>
 <main>
 <section class="band q" id="black-hole-battle"><div class="in">
-<div class="pic"><svg id="bb" viewBox="0 0 600 360" role="img" aria-label="Two black holes face each other: Sagittarius A* and TON 618. In three rounds we compare how heavy, how wide and how bright they are, and TON 618 wins every round. Then Sagittarius A* circles closer and closer and is swallowed, and ripples spread out. For TON 618 it was only a snack, like a gummy bear."></svg>
+<div class="pic"><svg id="bb" viewBox="0 0 600 360" role="img" aria-label="Two black holes meet: Sagittarius A* and TON 618. In three rounds we compare how heavy, how wide and how bright they are, and TON 618 wins every round. Then Sagittarius A* circles closer and closer and is swallowed, and ripples spread out. For TON 618 it was only a snack, like a gummy bear."></svg>
 <div class="ctl"><div class="row"><label for="bbr">Drag to start the battle</label><button id="bbb" type="button">Play</button></div><input id="bbr" type="range" min="0" max="100" step="0.1" value="0"><output for="bbr" id="bbo"></output></div></div>
 <div><h1>What happens when TON 618 meets our galaxy's black hole?</h1>
 <p>In the middle of our galaxy, the Milky Way, sits a giant black hole. It's called <b>Sagittarius A*</b>, and you say it "Sagittarius A-star". What's your guess: could it beat <a href="ton-618-sun.html">TON 618</a>?</p>
@@ -42,10 +42,9 @@ $('bb').innerHTML=sky(54013)+`<defs>${glow('dkh',[.3,'#ff7a59',.55],[1,'#ff7a59'
 const BBL=150,BBR=450; // left: Sagittarius A*, right: TON 618
 const bbNames=`<text x="${BBL}" y="42" text-anchor="middle">Sagittarius A*</text><text x="${BBR}" y="42" text-anchor="middle">TON 618</text>`;
 const bbDim=(x,y,r)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r*1.22).toFixed(1)}" fill="#c4703a"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#050205"/>`;
-const bbEyes=(x,y,s,mad=0)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(3)})"><circle cx="-14" r="9" fill="#ffeee2"/><circle cx="14" r="9" fill="#ffeee2"/><circle cx="-12" cy="1" r="4.5" fill="#2a0a10"/><circle cx="12" cy="1" r="4.5" fill="#2a0a10"/>${mad?'<path d="M-25-13L-5-6M25-13L5-6" stroke="#ff9a6a" stroke-width="5" stroke-linecap="round"/>':''}</g>`;
 const bbIntro=(t,sec)=>{
   const pop=ease(clamp((t-.04)/.03));
-  return bbNames+bbDim(BBL,160,46)+bbEyes(BBL,150,.95,1)+diskHole(BBR,160,40,sec)+bbEyes(BBR,145,.8,1)+`<text transform="translate(276 176) scale(${(pop*(1+.05*Math.sin(sec*4))).toFixed(3)})" text-anchor="middle" style="font:400 46px 'Lilita One',Impact,sans-serif;fill:#ff7a59">VS</text><text x="24" y="342">Who wins?</text>`;
+  return bbNames+bbDim(BBL,160,46)+diskHole(BBR,160,40,sec)+`<text transform="translate(276 176) scale(${(pop*(1+.05*Math.sin(sec*4))).toFixed(3)})" text-anchor="middle" style="font:400 46px 'Lilita One',Impact,sans-serif;fill:#ff7a59">VS</text><text x="24" y="342">Who wins?</text>`;
 };
 const bbScore=n=>`<g>${[0,1,2].map(i=>`<path transform="translate(${500+i*32} 332) scale(${i<n?1:.8})" d="M0-13L4-4L13-4L6 3L8 12L0 7L-8 12L-6 3L-13-4L-4-4Z" fill="${i<n?'#ffd98a':'#3a1730'}"/>`).join('')}</g>`;
 const bbRound=(from,n,title,left,right,l,r)=>(t,sec)=>{
@@ -60,13 +59,13 @@ const bbWide=bbRound(BBTWO,2,'wider','a poppy seed','a house',()=>`<circle cx="$
 const bbBright=bbRound(BBTHREE,3,'brighter','very dim','100 trillion Suns',()=>bbDim(BBL,160,20),sec=>`<circle cx="${BBR}" cy="160" r="${(118+4*Math.sin(sec*1.6)).toFixed(1)}" fill="url(#bbq)"/>${diskHole(BBR,160,20,sec)}`);
 const bbMeet=(t,sec)=>{
   // The small one is drawn much too big, or nobody could see it
-  const k=clamp((t-BBMEET-.03)/.13),q=k*k,X=300,Y=160,R=74,o=mix(236,58,q),a=2.6+q*17+sec*.3,x=X+o*Math.cos(a),y=Y+o*.42*Math.sin(a),s=1-ease(clamp((k-.86)/.14)),back=Math.sin(a)<0,small=s>.02?bbDim(x,y,13*s)+bbEyes(x,y-1,.34*s):'',wave=clamp((t-BBMEET-.155)/.075);
+  const k=clamp((t-BBMEET-.03)/.13),q=k*k,X=300,Y=160,R=74,o=mix(236,58,q),a=2.6+q*17+sec*.3,x=X+o*Math.cos(a),y=Y+o*.42*Math.sin(a),s=1-ease(clamp((k-.86)/.14)),back=Math.sin(a)<0,small=s>.02?bbDim(x,y,13*s):'',wave=clamp((t-BBMEET-.155)/.075);
   const rings=wave>0&&wave<1?[0,1,2,3].map(i=>{const r=80+520*wave-i*46;return r>78?`<ellipse cx="${X}" cy="${Y}" rx="${r.toFixed(1)}" ry="${(r*.62).toFixed(1)}" fill="none" stroke="#6fd0c8" stroke-width="5" opacity="${((1-wave)*(1-i*.18)).toFixed(2)}"/>`:''}).join(''):'';
-  return`${rings}${back?small:''}${diskHole(X,Y,R,sec,bbEyes(0,-26,1.2)+(k>.55&&k<1?`<ellipse cy="${(6).toFixed(0)}" rx="12" ry="9" fill="#ff7a59"/>`:k>=1?'<path d="M-14 0q14 14 28 0" fill="none" stroke="#ff9a6a" stroke-width="5" stroke-linecap="round"/>':''))}${back?'':small}<text x="24" y="342">${k<.6?'Closer and closer…':k<1?'Uh-oh!':'Gulp! Space shakes'}</text>`;
+  return`${rings}${back?small:''}${diskHole(X,Y,R,sec)}${back?'':small}<text x="24" y="342">${k<.6?'Closer and closer…':k<1?'Uh-oh!':'Gulp! Space shakes'}</text>`;
 };
 const bbSnack=(t,sec)=>{
   const k=ease(clamp((t-BBSNACK-.02)/.03)),e=ease(clamp((t-BBSNACK-.05)/.04)),bear=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#ff5a6a"><circle cx="-8" cy="-22" r="5"/><circle cx="8" cy="-22" r="5"/><circle cy="-14" r="11"/><ellipse cy="6" rx="13" ry="14"/><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="0" r="5"/><circle cx="-9" cy="19" r="6"/><circle cx="9" cy="19" r="6"/><circle cx="-4" cy="-15" r="1.6" fill="#2a0a10"/><circle cx="4" cy="-15" r="1.6" fill="#2a0a10"/></g>`;
-  return diskHole(150,156,50,sec,bbEyes(0,-16,.8)+'<path d="M-10 4q10 10 20 0" fill="none" stroke="#ff9a6a" stroke-width="4" stroke-linecap="round"/>')+`<text x="300" y="178" text-anchor="middle" style="font:400 52px 'Lilita One',Impact,sans-serif;fill:#6fd0c8" opacity="${k.toFixed(2)}">=</text><g opacity="${k.toFixed(2)}">${kid(420,236,2.7,'#6fd0c8')}${e<1?bear(mix(520,428,e).toFixed(1),mix(170,144,e).toFixed(1),mix(1,.25,e).toFixed(2)):''}</g><text x="24" y="342">Only a snack, like a gummy bear!</text>`;
+  return diskHole(150,156,50,sec)+`<text x="300" y="178" text-anchor="middle" style="font:400 52px 'Lilita One',Impact,sans-serif;fill:#6fd0c8" opacity="${k.toFixed(2)}">=</text><g opacity="${k.toFixed(2)}">${kid(420,236,2.7,'#6fd0c8')}${e<1?bear(mix(520,428,e).toFixed(1),mix(170,144,e).toFixed(1),mix(1,.25,e).toFixed(2)):''}</g><text x="24" y="342">Only a snack, like a gummy bear!</text>`;
 };
 const drawBB=(t=$('bbr').value/100,sec=0)=>{
   $('bbg').innerHTML=inTurn(t,[0,()=>bbIntro(t,sec)],[BBONE,()=>bbHeavy(t,sec)],[BBTWO,()=>bbWide(t,sec)],[BBTHREE,()=>bbBright(t,sec)],[BBMEET,()=>bbMeet(t,sec)],[BBSNACK,()=>bbSnack(t,sec)]);

@@ -15,6 +15,7 @@ Plain HTML, no build step. GitHub Pages serves the `main` branch as it is.
 ## Add a question
 
 1. Copy a page in `questions/` and change the title, the description, the text, the animation and the sources.
+   Planets, moons and stars get no eyes and no mouth. People and robots may have a face.
    The animation's drawing function must be named `draw` plus capital letters, such as `drawGX`: the video maker looks for it.
 2. Add a line with the file name and a short title to its topic in `questions.js`, and put the file name at the front of `NEWEST` there: the home page shows the first three under "New".
 3. Make the card picture: `node tools/picture.mjs <file name> <slider position in percent>`.
