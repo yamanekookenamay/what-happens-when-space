@@ -12,7 +12,7 @@
 <nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../planets.html">Solar System</a></nav>
 <main>
 <section class="band q" id="hungry-planet"><div class="in">
-<div class="pic"><svg id="hp" viewBox="0 0 600 360" role="img" aria-label="Jupiter flies up to a purple planet with a face. The planet slurps up Jupiter's gas in long stripes, like noodles, until Jupiter is gone. Then many more Jupiters fly into its mouth. The planet turns dark red and glows, but it stays the same size. At the end it lights up as a bright orange star and smiles."></svg>
+<div class="pic"><svg id="hp" viewBox="0 0 600 360" role="img" aria-label="Jupiter flies up to a purple planet. The planet slurps up Jupiter's gas in long stripes, like noodles, until Jupiter is gone. Then many more Jupiters fall into it. The planet turns dark red and glows, but it stays the same size. At the end it lights up as a bright orange star."></svg>
 <div class="ctl"><div class="row"><label for="hpr">Drag to feed the planet</label><button id="hpb" type="button">Play</button></div><input id="hpr" type="range" min="0" max="100" step="0.1" value="0"><output for="hpr" id="hpo"></output></div></div>
 <div><h1>What happens when a hungry planet eats Jupiter?</h1>
 <p><b>Our explorer's idea:</b> a very hungry planet eats Jupiter! Do hungry planets really exist? Yes! Far away there is a young planet called <b>Cha 1107-7626</b>. It has no sun, and it is 5 to 10 times heavier than Jupiter. In 2025, scientists saw it gobble up 6 billion tonnes of gas and dust every second!</p>
@@ -28,7 +28,7 @@
 </main>
 <aside class="band more" id="more"></aside>
 <footer class="band"><div class="in">
-<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos. Sizes and distances are not to scale, and the face is just for fun!</p>
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos. Sizes and distances are not to scale.</p>
 <p>Where the facts come from: <a href="https://eso.org/public/news/eso2516/">ESO, the hungry planet</a> · <a href="https://earthsky.org/space/definition-what-are-brown-dwarfs/">EarthSky, brown dwarfs</a> · <a href="https://bigthink.com/starts-with-a-bang/whats-the-largest-planet-in-the-universe/">Big Think, how big a planet can get</a> · <a href="https://www.cam.ac.uk/research/news/smallest-ever-star-discovered-by-astronomers">University of Cambridge, a star as small as Saturn</a> · <a href="https://en.wikipedia.org/wiki/Roche_limit">Wikipedia, how gravity tears things apart</a> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html">NASA, Jupiter in numbers</a></p>
 </div></footer>
 <script src="../questions.js"></script>
@@ -46,22 +46,20 @@ $('hp').innerHTML=sky(8101)+`<defs>${EDGES}<clipPath id="hpk"><circle r="100"/><
 const drawHP=(t=$('hpr').value/100,sec=0)=>{
   const fix=x=>x.toFixed(2),i=Math.max(1,HPWEIGHT.findIndex(m=>m[0]>=t)),[a,w0]=HPWEIGHT[i-1],[b,w1]=HPWEIGHT[i],w=w0*(w1/w0)**((t-a)/(b-a));
   const eaten=clamp((t-HPSLURP)/(HPDONE-HPSLURP)),slurp=clamp((t-HPSLURP+.03)/.05)*clamp((HPDONE+.01-t)/.03),more=clamp((t-HPDONE-.02)/.04)*clamp((HPSTAR-t)/.03);
-  const warm=ease(clamp((t-HPDONE)/(HPBROWN-HPDONE))),star=ease(clamp((t-HPSTAR+.03)/.05)),happy=clamp((t-HPSTAR)/.03);
+  const warm=ease(clamp((t-HPDONE)/(HPBROWN-HPDONE))),star=ease(clamp((t-HPSTAR+.03)/.05));
   // Jupiter comes closer, is stretched toward the planet, and gets smaller as its gas flows away
   const jr=66*(1-eaten)**.45,pull=ease(clamp((t-.08)/.1)),jx=mix(mix(-70,112,ease(clamp(t/.13))),150,eaten),jy=150;
-  const mx=HPX-8,my=HPY+26,open=Math.max(slurp*.75,more*.9)*(1+.18*Math.sin(sec*11)),chub=1+.035*Math.sin(sec*(slurp||more?9:2));
+  const mx=HPX-8,my=HPY+26,chub=1+.035*Math.sin(sec*(slurp||more?9:2));
   const noodles=slurp?`<g fill="none" stroke-linecap="round" opacity="${fix(slurp)}">${HPNOODLES.map(([c,o],k)=>{const s=mix(1,.45,eaten),wob=7*Math.sin(sec*5+k);return`<path d="M${fix(jx+jr*.5)} ${fix(jy+o*2.4*s)}C${fix(jx+jr+50)} ${fix(jy+o*2+wob-26)} ${fix(mx-110)} ${fix(my+o+wob+34)} ${fix(mx)} ${fix(my+o*.3)}" stroke="${c}" stroke-width="${fix(9*s+2)}"/><path d="M${fix(jx+jr*.5)} ${fix(jy+o*2.4*s)}C${fix(jx+jr+50)} ${fix(jy+o*2+wob-26)} ${fix(mx-110)} ${fix(my+o+wob+34)} ${fix(mx)} ${fix(my+o*.3)}" stroke="#fff" stroke-width="2.5" stroke-dasharray="10 34" stroke-dashoffset="${fix(-sec*120-k*13)}" opacity=".55"/>`}).join('')}</g>`:'';
   const jupiter=eaten<1?`<g transform="translate(${fix(jx)} ${jy}) scale(${fix(1+.2*pull)} ${fix(1-.1*pull)})">${jove(0,0,Math.max(.5,jr),sec)}</g>`:'';
   const queue=more?HPQUEUE.map(q=>{const z=(sec*.28+q.p)%1,e=z*z,x=mix(-40,mx,e),y=mix(140+q.h,my,e)+10*Math.sin(z*6+q.s),r=mix(24,9,e);return`<g opacity="${fix(more*clamp((1-z)/.06))}">${jove(x,y,r,sec+q.s)}</g>`}).join(''):'';
   const c=(x,y,z)=>{const m=[0,1,2].map(n=>mix(mix(x[n],y[n],warm),z[n],star));return`rgb(${m.map(Math.round).join(' ')})`};
   const rays=star?`<circle r="${fix(235+8*Math.sin(sec*3))}" fill="url(#hps)" opacity="${fix(star)}"/><g fill="#ffb060" opacity="${fix(star*.9)}">${HPFLAMES.map(f=>`<path transform="rotate(${fix(f.a+sec*6)})" d="M96-13L${fix(132+9*Math.sin(sec*4+f.p))} 0L96 13Z"/>`).join('')}</g>`:'';
-  const eye=x=>happy>.5?`<path d="M${x-13}-22q13-17 26 0" fill="none" stroke="#2a0a10" stroke-width="6" stroke-linecap="round"/>`:`<circle cx="${x}" cy="-26" r="17" fill="#fff"/><circle cx="${x-7*(eaten<1||more?1:0)}" cy="-23" r="8.5" fill="#2a0a10"/>`;
-  const cheeks=`<g fill="#ff8f9a" opacity=".65"><ellipse cx="-62" cy="12" rx="14" ry="10"/><ellipse cx="50" cy="12" rx="14" ry="10"/></g>`;
-  const mouth=happy>.5?'<path d="M-32 18q26 34 52 0Z" fill="#4a1426" stroke="#8a2c3c" stroke-width="4" stroke-linejoin="round"/>':open>.05?`<ellipse cx="-8" cy="32" rx="${fix(9+17*open)}" ry="${fix(5+19*open)}" fill="#4a1426" stroke="#8a3a5c" stroke-width="5"/>`:`<path d="M-26 28q18 ${t<HPSLURP?14:20} 36 0" fill="none" stroke="#4a1426" stroke-width="6" stroke-linecap="round"/>`;
   const body=`<g transform="translate(${HPX} ${HPY}) scale(${fix(HPR/100*chub)} ${fix(HPR/100/chub)})">${warm&&star<1?`<circle r="175" fill="url(#hph)" opacity="${fix(warm*(1-star)*(.8+.12*Math.sin(sec*3)))}"/>`:''}${rays}
-  <g clip-path="url(#hpk)"><circle r="100" fill="${c([126,106,196],[176,62,66],[255,140,66])}"/><g fill="none" stroke-linecap="round"><path d="M-110-66Q0-44 110-66" stroke="${c([164,146,226],[214,92,72],[255,190,110])}" stroke-width="22"/><path d="M-110 4Q0 24 110 4" stroke="${c([104,86,172],[146,44,58],[255,122,58])}" stroke-width="18"/><path d="M-110 62Q0 86 110 62" stroke="${c([164,146,226],[214,92,72],[255,190,110])}" stroke-width="20"/></g></g>${cheeks}${eye(-34)}${eye(20)}${mouth}</g>`;
+  <g clip-path="url(#hpk)"><circle r="100" fill="${c([126,106,196],[176,62,66],[255,140,66])}"/><g fill="none" stroke-linecap="round"><path d="M-110-66Q0-44 110-66" stroke="${c([164,146,226],[214,92,72],[255,190,110])}" stroke-width="22"/><path d="M-110 4Q0 24 110 4" stroke="${c([104,86,172],[146,44,58],[255,122,58])}" stroke-width="18"/><path d="M-110 62Q0 86 110 62" stroke="${c([164,146,226],[214,92,72],[255,190,110])}" stroke-width="20"/></g></g></g>`;
   const kind=t<HPBROWN?'Planet':t<HPSTAR?'Brown dwarf':'Star!';
-  $('hpg').innerHTML=`<g id="hpv">${body}${noodles}${jupiter}${queue}${slurp||more?`<g transform="translate(${HPX} ${HPY}) scale(${HPR/100})"><path d="M${fix(-8-9-17*open)} 32A${fix(9+17*open)} ${fix(5+19*open)} 0 0 0 ${fix(-8+9+17*open)} 32" fill="none" stroke="#8a3a5c" stroke-width="5"/></g>`:''}</g>
+  // The gas and the small Jupiters slip in behind the planet's edge
+  $('hpg').innerHTML=`<g id="hpv">${noodles}${jupiter}${queue}${body}</g>
   <g id="hpw"><text x="24" y="342">${kind}</text><text x="576" y="342" text-anchor="end">Weight: ${Math.round(w)} Jupiters</text></g>`;
   tell('hpo',t<HPSLURP?'Jupiter meets a hungry planet. It is just as wide, but 7 times heavier!':t<HPDONE?'Slurp! Strong gravity pulls Jupiter apart. Its gas flows over like noodles.':t<HPBROWN?'More, please! The planet gets heavier and warmer, but hardly any wider.':t<HPSTAR?'Over 13 Jupiters: now it is a brown dwarf, and it glows dark red.':'About 80 Jupiters: it lights up and becomes a real star!');
 };

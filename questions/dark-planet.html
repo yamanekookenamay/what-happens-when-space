@@ -42,7 +42,7 @@ const DKLIGHT=Array.from({length:72},(_,i)=>({f:i*.618%1,x:rnd(i+82100)*2-1,n:i}
 $('dk').innerHTML=sky(81012)+`<defs>${EDGES}${glow('dkp',[0,'#5a1414'],[.7,'#2a0a10'],[1,'#120509'])}${glow('dkh',[.55,'#d43d30',.55],[1,'#d43d30',0])}</defs><g id="dkg"></g>`;
 const dkHide=(t,sec)=>{
   const k=ease(clamp((t-.1)/.05));
-  return`<g fill="#ffeee2">${DKSTARS}</g><circle cx="${DKX}" cy="${DKY}" r="${DKR}" fill="#110610"/><circle cx="${DKX}" cy="${DKY}" r="${DKR+3}" fill="none" stroke="#6fd0c8" stroke-width="4" stroke-dasharray="${(k*562).toFixed(0)} 600" stroke-linecap="round"/>${k>.9?`<g transform="translate(${DKX} ${DKY})"><circle cx="-24" cy="-12" r="12" fill="#ffeee2"/><circle cx="24" cy="-12" r="12" fill="#ffeee2"/><circle cx="${(-24+4*Math.sin(sec*2)).toFixed(1)}" cy="-11" r="6" fill="#2a0a10"/><circle cx="${(24+4*Math.sin(sec*2)).toFixed(1)}" cy="-11" r="6" fill="#2a0a10"/></g>`:''}
+  return`<g fill="#ffeee2">${DKSTARS}</g><circle cx="${DKX}" cy="${DKY}" r="${DKR}" fill="#110610"/><circle cx="${DKX}" cy="${DKY}" r="${DKR+3}" fill="none" stroke="#6fd0c8" stroke-width="4" stroke-dasharray="${(k*562).toFixed(0)} 600" stroke-linecap="round"/>
   <text x="24" y="342" stroke="#110610" stroke-width="7" paint-order="stroke">${k<=0?'Can you find the planet?':k<.9?'Here it is…':'Found you!'}</text>`;
 };
 const dkBounce=(t,sec)=>{
@@ -64,7 +64,6 @@ const dkPaint=(t,sec)=>{
   const k=clamp((t-DKPAINT-.04)/.14),X=240,Y=158,R=96,edge=mix(-R-4,R+4,k),ey=Math.max(-R,Math.min(R,edge)),cw=Math.sqrt((R+1)**2-ey*ey),hot=ease(clamp((t-DKPAINT-.14)/.08));
   return`<circle cx="${X}" cy="${Y}" r="${R+22}" fill="url(#dkh)" opacity="${(hot*.9).toFixed(2)}"/>${planet(2,X,Y,R,sec*.4)}${k>=1?`<circle cx="${X}" cy="${Y}" r="${R+1}" fill="#150a14" stroke="#5a2430" stroke-width="2"/>`:k>.03?`<path d="M${(X-cw).toFixed(1)} ${(Y+ey).toFixed(1)}A${R+1} ${R+1} 0 ${ey>0?1:0} 1 ${(X+cw).toFixed(1)} ${(Y+ey).toFixed(1)}Z" fill="#150a14" stroke="#5a2430" stroke-width="2"/>`:''}
   ${k<1?`<g transform="translate(${(X+52*Math.sin(sec*5)).toFixed(1)} ${(Y+edge).toFixed(1)})"><rect x="-38" y="-11" width="76" height="22" rx="9" fill="#2a1628" stroke="#e0bfc0" stroke-width="3"/><path d="M38 0h14v30h-52v26" fill="none" stroke="#e0bfc0" stroke-width="5" stroke-linejoin="round"/><path d="M0 54v26" stroke="#ff7a59" stroke-width="12" stroke-linecap="round"/></g>`:''}
-  ${hot>.5?`<g transform="translate(${X} ${Y})"><circle cx="-28" cy="-14" r="12" fill="#ffeee2"/><circle cx="28" cy="-14" r="12" fill="#ffeee2"/><circle cx="-28" cy="-12" r="6" fill="#2a0a10"/><circle cx="28" cy="-12" r="6" fill="#2a0a10"/><ellipse cy="24" rx="13" ry="9" fill="#ff7a59"/><path d="M58-52q10 15 0 21q-10-6 0-21ZM-66-40q8 12 0 17q-8-5 0-17Z" fill="#8fd6f5"/></g>`:''}
   ${thermo(476,mix(.35,.85,hot),tint([255,196,138],[255,90,60],hot))}<text x="508" y="150" opacity="${hot.toFixed(2)}" style="fill:#ff9a6a">+20°</text><text x="24" y="342">${k<1?'What if we paint Earth black?':'Phew, too hot!'}</text>`;
 };
 const drawDK=(t=$('dkr').value/100,sec=0)=>{
