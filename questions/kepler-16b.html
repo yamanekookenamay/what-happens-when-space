@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens on Kepler-16b, the planet with two suns? · What Happens When… Space</title>
+<meta name="description" content="Kepler-16b is a real planet that travels around two stars. It has double sunsets and is almost as big as Saturn, but it's freezing cold.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../faraway-planets.html">Faraway planets</a></nav>
+<main>
+<section class="band q" id="kepler-16b"><div class="in">
+<div class="pic"><svg id="kp" viewBox="0 0 600 360" role="img" aria-label="The planet Kepler-16b has two suns, a big orange one and a small red one. They circle each other while the planet goes around both in 229 days. A child in a flying bubble watches two different double sunsets. The planet is almost as big as Saturn and about 85 degrees below zero. The Kepler telescope found it when it passed in front of its star."></svg>
+<div class="ctl"><div class="row"><label for="kpr">Drag to visit Kepler-16b</label><button id="kpb" type="button">Play</button></div><input id="kpr" type="range" min="0" max="100" step="0.1" value="0"><output for="kpr" id="kpo"></output></div></div>
+<div><h1>What happens on Kepler-16b, the planet with two suns?</h1>
+<p>There is a real planet with <b>two suns</b>! It's called Kepler-16b, and it's about 245 light-years away. What's your guess: is it hot there?</p>
+<p><b>It's freezing!</b> About 85 °C below zero. Both of its suns are smaller and cooler than ours. That's almost as cold as the coldest temperature ever measured on Earth, −89 °C in Antarctica.</p>
+<div class="big">1 year = 229 days</div>
+<p><b>How does it fly around two stars?</b> The stars stay close together and circle each other in 41 days. The planet goes around both of them, in one big loop. While it makes one trip, the stars dance around each other more than 5 times.</p>
+<p><b>What would the sky look like?</b> One sun is big and orange, and the other is small and red. By our calculation, the orange one would look almost as wide as our Sun, and the red one 3 times smaller. The stars keep moving, so every sunset is different. Sometimes the red sun goes down first, and sometimes the orange one does. And you would have two shadows!</p>
+<p><b>Could we land there?</b> No, it has no ground to stand on. Kepler-16b is almost as big as Saturn, and it's a mix of gas, rock and ice. That's why our explorer sits in a flying bubble.</p>
+<p><b>How did we find it?</b> The Kepler space telescope watched the light of the two stars. When the planet passed in front of them, the light got a bit weaker. That was in 2011, and it was the first planet that scientists were sure goes around two stars.</p>
+<p><b>Now it's playing hide-and-seek.</b> Its path slowly tilts. Since 2018, the planet passes beside its stars, as we see it from Earth. It should be back in front around 2042. How old will you be then?</p>
+<p><b>Bonus:</b> Scientists nicknamed it Tatooine, after the planet with two suns in Star Wars. But Tatooine is a hot desert, and Kepler-16b is an ice-cold giant.</p>
+<p class="wow">Nobody knows what colors Kepler-16b has, because it's too far away for a photo. We made up the purple. What color would you paint it?</p>
+<p>And what if our own planet got a second sun? <a href="two-suns.html">Look here!</a></p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.jpl.nasa.gov/news/nasas-kepler-discovery-confirms-first-planet-orbiting-two-stars/">NASA, the first planet with two suns</a> · <a href="https://science.nasa.gov/exoplanets/other-stars-other-worlds/kepler-16-b-almost-a-real-life-tatooine">NASA, almost a real-life Tatooine</a> · <a href="https://www.cfa.harvard.edu/news/star-wars-science-fact-tatooine-planet-discovered">Harvard and Smithsonian, a planet like Tatooine</a> · <a href="https://www.sciencenews.org/?p=7968">Science News, two shadows</a> · <a href="https://en.wikipedia.org/wiki/Kepler-16b">Wikipedia, Kepler-16b</a> · <a href="https://wmo.int/asu-map?map=Temp_020">World Meteorological Organization, the coldest place on Earth</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// Kepler-16b: hello (until KPMAP), the trip around two stars (until KPSKY), two sunsets (until KPCOLD), how big and cold it is (until KPFIND), and how a telescope found it
+const KPMAP=.13,KPSKY=.38,KPCOLD=.62,KPFIND=.8,KPA='#ffb066',KPB='#ff5a3c';
+$('kp').innerHTML=sky(42012)+`<defs>${EDGES}<clipPath id="kpc"><circle r="100"/></clipPath><clipPath id="kpk"><rect width="600" height="360"/></clipPath>${glow('kph',[.3,'#ffb066',.65],[1,'#ff7a59',0])}${glow('kpq',[.3,'#ff5a3c',.6],[1,'#ff5a3c',0])}</defs><g id="kpg"></g>`;
+const kpSun=(x,y,r,red)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r*2).toFixed(1)}" fill="url(#${red?'kpq':'kph'})"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${red?KPB:KPA}"/>`;
+// The planet. Nobody has seen its colors, so these are made up
+const kpBall=(x,y,r,sec=0)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(r/100).toFixed(4)})"><g clip-path="url(#kpc)"><circle r="100" fill="#b7a6d6"/><g fill="none">${[[-70,'#8f7dbb',20],[-38,'#d9cdee',18],[-10,'#9c8ac6',14],[18,'#e6dcf5',20],[48,'#8f7dbb',18],[76,'#cbbce6',16]].map(([h,c,w],i)=>`<path d="M-104 ${h}Q${(-45+16*Math.sin(sec*.5+i)).toFixed(1)} ${h+12} 0 ${h+5}T104 ${h+4}" stroke="${c}" stroke-width="${w}"/>`).join('')}</g><path d="M-100 0A100 100 0 0 0 100 0A100 130 0 0 1-100 0Z" fill="#2a1840" opacity=".45"/></g></g>`;
+const kpText=msg=>`<text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">${msg}</text>`;
+const kpHello=(t,sec)=>`${kpSun(150,110,50,0)}${kpSun(300,82,17.5,1)}${kpBall(410,205,112,sec)}${kpText('Kepler-16b')}`;
+const kpMap=(t,sec)=>{
+  // The distances are to scale, the sizes are not
+  const k=clamp((t-KPMAP-.03)/(KPSKY-KPMAP-.06)),X=235,Y=164,F=.74,D=176,a=k*2*Math.PI-.6,days=k*229,b=days/41*2*Math.PI,rA=.0724*D,rB=.2459*D;
+  const on=(r,q)=>[X+r*Math.cos(q),Y+r*F*Math.sin(q)],[ax,ay]=on(rA,b+Math.PI),[bx,by]=on(rB,b),[px,py]=on(D,a),ring=(r,c,o)=>`<ellipse cx="${X}" cy="${Y}" rx="${r}" ry="${(r*F).toFixed(1)}" fill="none" stroke="${c}" stroke-width="2.5" stroke-dasharray="4 7" opacity="${o}"/>`;
+  const suns=[[ay,kpSun(ax,ay,15,0)],[by,kpSun(bx,by,7,1)]].sort((p,q)=>p[0]-q[0]).map(p=>p[1]).join('');
+  return`${ring(D,'#6fd0c8',.9)}${ring(rB,KPB,.7)}${suns}${kpBall(px,py,17,sec)}
+  <text x="505" y="96" text-anchor="middle">Day</text><text x="505" y="142" text-anchor="middle" style="font-size:46px;fill:#6fd0c8">${Math.round(days)}</text><text x="505" y="204" text-anchor="middle">Star trips</text><text x="505" y="250" text-anchor="middle" style="font-size:46px;fill:#ff8a6a">${Math.floor(days/41+.001)}</text>${kpText(k<1?'Around both stars!':'One year = 229 days')}`;
+};
+// A flying bubble for the visitor, because the planet has no ground to stand on
+const kpShip=(x,y,sec)=>`<g transform="translate(${x} ${(y+4*Math.sin(sec*1.6)).toFixed(1)})"><g transform="translate(0 22)">${kid(0,0,1.15,'#6fd0c8')}</g><circle cy="-8" r="46" fill="#bfe9ff" fill-opacity=".14" stroke="#ffeee2" stroke-width="3"/><path d="M-28-30q8-12 20-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M-52 20H52Q44 48 0 48T-52 20Z" fill="#e8e3ea"/><g fill="#ff7a59"><circle cx="-24" cy="32" r="4"/><circle cy="35" r="4"/><circle cx="24" cy="32" r="4"/></g></g>`;
+const kpSky=(t,sec)=>{
+  // Two evenings: on the first the small red sun goes down first, on the second the big orange one does
+  const u=clamp((t-KPSKY-.02)/(KPCOLD-KPSKY-.04)),two=u>=.5,v=two?u*2-1:u*2,down=ease(clamp((v-.12)/.68))*190,H=268,blink=clamp(Math.min(1,Math.abs(u-.5)/.03));
+  const a=[two?330:240,(two?150:84)+down],b=[two?200:390,(two?70:160)+down],up=(y,r)=>clamp((H-y+r)/(2*r)),light=clamp(.85*up(a[1],36)+.15*up(b[1],12)),low=clamp(down/120);
+  const clouds=(y,c,s,v)=>`<path d="M-300 ${y}${Array.from({length:14},(_,i)=>`q45 ${(-s-6*Math.sin(i*2.1+sec*v)).toFixed(1)} 90 0`).join('')}V420H-300Z" fill="${c}"/>`;
+  return`<g clip-path="url(#kpk)"><g opacity="${blink.toFixed(2)}"><rect width="600" height="360" fill="${tint([30,18,52],tint([150,120,170],[214,120,100],low).match(/\d+/g).map(Number),light)}" opacity=".9"/>${kpSun(...a,36,0)}${kpSun(...b,12.5,1)}</g>
+  ${clouds(H,tint([58,42,86],[170,146,204],light),20,.5)}${clouds(H+34,tint([44,32,68],[143,125,187],light),24,.7)}${kpShip(492,196,sec)}</g>
+  <text x="24" y="38" stroke="#110610" stroke-width="6" paint-order="stroke">${blink<1?'':v<.12?(two?'Another evening':'Two suns!'):light>.05&&(up(a[1],36)<.02||up(b[1],12)<.02)?(two?'Orange one first!':'Red one first!'):light<=.05&&up(b[1],12)<.05?'Good night!':two?'Another evening':'Double sunset!'}</text>`;
+};
+const kpCold=(t,sec)=>{
+  const q=ease(clamp((t-KPCOLD-.07)/.03)),k=ease(clamp((t-KPCOLD-.1)/.04));
+  return`${q<1?`<g opacity="${(1-q).toFixed(2)}">${planet(5,410,160,64,sec)}${planet(2,250,250,6.8,sec)}<text x="410" y="292" text-anchor="middle">Saturn</text><text x="250" y="292" text-anchor="middle">Earth</text></g>`:''}${kpBall(120+60*q,160,60*(1+.5*q),sec)}<text x="120" y="292" text-anchor="middle" opacity="${(1-q).toFixed(2)}">Kepler-16b</text>
+  ${q?`<g opacity="${q.toFixed(2)}">${thermo(400,mix(.75,.12,k),k>.5?'#7fc4ff':'#ff7a59')}<text x="436" y="${mix(120,204,k).toFixed(1)}" style="font-size:42px;fill:#9fd4ff">${Math.round(mix(20,-85,k))} °C</text>${Array.from({length:14},(_,i)=>{const f=(rnd(i+43100)+sec*.12)%1;return glint(70+230*rnd(i+43200)+8*Math.sin(sec+i),30+270*f,5+3*rnd(i+43300),k*Math.sin(f*Math.PI),'#dff1ff')}).join('')}</g>`:''}${kpText(q<.5?'Almost as big as Saturn':'Brrr!')}`;
+};
+const kpFind=(t,sec)=>{
+  // The planet crosses the big star and the light gets a bit weaker (the dip is drawn deeper than it is). On the second trip it misses the star
+  const u=clamp((t-KPFIND-.02)/(1-KPFIND-.04)),two=u>=.52,v=clamp(two?(u-.52)/.36:u/.46),X=400,Y=104,R=52,at=v=>X-150+300*v,px=at(v),py=two?Y-R-24:Y+12,half=Math.sqrt(R*R-144);
+  const dip=x=>two?0:clamp((half+7-Math.abs(x-X))/14),n=Math.round(v*100),line=Array.from({length:n+1},(_,i)=>`${(at(i/100)).toFixed(1)} ${(236+26*dip(at(i/100))).toFixed(1)}`).join('L');
+  return`${kpSun(X,Y,R,0)}<circle cx="${px.toFixed(1)}" cy="${py}" r="8" fill="#3a2458" stroke="#b7a6d6" stroke-width="2.5"/>
+  <path d="M168 128L${X-60} ${Y-34}V${Y+34}Z" fill="#6fd0c8" opacity=".12"/><g transform="translate(110 134) rotate(-6)"><rect x="-46" y="-24" width="92" height="48" rx="8" fill="#e8e3ea"/><rect x="40" y="-29" width="20" height="58" rx="5" fill="#b9aec2"/><rect x="-38" y="28" width="68" height="13" rx="3" fill="#3f6fc0"/><path d="M-4 24v6" stroke="#b9aec2" stroke-width="5"/></g><text x="110" y="204" text-anchor="middle">${two?'Telescope':'Kepler'}</text>
+  <path d="M${X-150} 292V222M${X-150} 292H${X+150}" stroke="#e0bfc0" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M${line}" fill="none" stroke="#ffd98a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="${X-160}" y="264" text-anchor="end">Light</text>${kpText(two?'See you around 2042!':dip(px)>.5?'A bit darker… a planet!':'Watching the star')}`;
+};
+const drawKP=(t=$('kpr').value/100,sec=0)=>{
+  $('kpg').innerHTML=inTurn(t,[0,()=>kpHello(t,sec)],[KPMAP,()=>kpMap(t,sec)],[KPSKY,()=>kpSky(t,sec)],[KPCOLD,()=>kpCold(t,sec)],[KPFIND,()=>kpFind(t,sec)]);
+  tell('kpo',t<KPMAP?'This is Kepler-16b, a planet with two suns. We made up its colors, because nobody has seen them.':t<KPSKY?'The two stars circle each other in 41 days. The planet goes around both of them in 229 days.':t<(KPSKY+KPCOLD)/2?'Two suns in the sky! This evening the small red one goes down first.':t<KPCOLD?'The stars keep moving, so on another evening the big orange one goes down first.':t<KPCOLD+.08?'It\'s almost as big as Saturn. Our Earth is tiny next to it.':t<KPFIND?'It\'s about 85 °C below zero there, almost as cold as the coldest day ever measured on Earth.'
+    :t<KPFIND+.11?'The Kepler space telescope saw the starlight get a bit weaker when the planet passed in front.':'Since 2018 the planet passes beside its stars, as we see it. It should be back in front around 2042.');
+};
+player('kp',[[0,0],[3.5,KPMAP-.02],[5,KPMAP+.03],[13,KPSKY-.03],[14,KPSKY-.015],[15.5,KPSKY+.02],[26,KPCOLD-.02],[27.5,KPCOLD+.015],[30.5,KPCOLD+.07],[33,KPCOLD+.14],[35,KPFIND-.02],[36.5,KPFIND+.02],[45,1],[46.5,1]],drawKP);
+}
+</script>
+</body>
+</html>

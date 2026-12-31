@@ -3,7 +3,7 @@
 // about: the name inside "More about …", where it needs another form
 // questions: [file name in questions/ and pictures/, short title]
 // The home page shows the first three of these under "New". Put a new question at the front. Names that are not in TOPICS yet are skipped
-const NEWEST=['huge-neptune','jupiter-orbits-saturn','sun-replaces-wasp-12','hottest-planet','dark-planet','hot-ice','giant-void','glass-rain','black-hole-battle','fastest-pulsar','coldest-place','ton-618-sun','zombie-planets','egg-planet','magnetar-moon','hungry-planet','huge-io','jupiter-giant-crash','every-star','galaxy-crash','comet-home'];
+const NEWEST=['why-egg-planet','kepler-16b','huge-neptune','jupiter-orbits-saturn','sun-replaces-wasp-12','hottest-planet','dark-planet','hot-ice','giant-void','glass-rain','black-hole-battle','fastest-pulsar','coldest-place','ton-618-sun','zombie-planets','egg-planet','magnetar-moon','hungry-planet','huge-io','jupiter-giant-crash','every-star','galaxy-crash','comet-home'];
 const TOPICS=[
 {page:'earth',name:'Earth',picture:'earth-rings',questions:[
   ['dark-earth',"Earth goes dark"],
@@ -79,6 +79,8 @@ const TOPICS=[
   ['dark-planet',"A planet is blacker than coal"],
   ['hot-ice',"Ice is burning hot"],
   ['glass-rain',"It rains glass"],
+  ['kepler-16b',"A planet has two suns"],
+  ['why-egg-planet',"A star pulls harder on one side"],
   ['egg-planet',"A star stretches a planet into an egg"],
   ['sun-replaces-wasp-12',"Our Sun replaces the star WASP-12"],
   ['zombie-planets',"Planets orbit a zombie star"]
