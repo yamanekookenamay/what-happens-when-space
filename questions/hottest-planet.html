@@ -39,7 +39,7 @@
 const KHIRON=.34,KHYEAR=.56,KHTAIL=.8;
 const KHLIST=[['Pizza oven',400],['Lava',1200],['Most stars',3000],['KELT-9b',4300],['Our Sun',5500]];
 const KHGAS=Array.from({length:150},(_,i)=>({f:rnd(i+83100),j:rnd(i+83300)*2-1,r:2+4*rnd(i+83500),v:.7+.6*rnd(i+83700)}));
-$('kh').innerHTML=sky(83014)+`<defs>${glow('khb',[.4,'#a8ccff',.75],[1,'#5f8cf0',0])}${glow('khf',[0,'#ffd98a',.8],[1,'#ff7a59',0])}<linearGradient id="khs" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#8fb4ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient><linearGradient id="khp"><stop offset="0" stop-color="#fff0b0"/><stop offset=".45" stop-color="#ff9a4a"/><stop offset="1" stop-color="#8c2c28"/></linearGradient></defs><g id="khg"></g>`;
+$('kh').innerHTML=sky(83014)+`<defs>${glow('khboom',[.4,'#a8ccff',.75],[1,'#5f8cf0',0])}${glow('khf',[0,'#ffd98a',.8],[1,'#ff7a59',0])}<linearGradient id="khs" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#8fb4ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient><linearGradient id="khp"><stop offset="0" stop-color="#fff0b0"/><stop offset=".45" stop-color="#ff9a4a"/><stop offset="1" stop-color="#8c2c28"/></linearGradient></defs><g id="khg"></g>`;
 const khPlanet=(x,y,r,turn=0)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${(r*1.5).toFixed(1)}" fill="url(#khf)" opacity=".7"/><g transform="rotate(${turn.toFixed(1)})"><circle r="${r.toFixed(1)}" fill="url(#khp)"/></g></g>`;
 const khTemp=(t,sec)=>{
   const f=clamp((t-.02)/.28)*5,n=Math.floor(f),part=ease(clamp((f-n)*2)),now=n>=5?5500:mix(n?KHLIST[n-1][1]:20,KHLIST[n][1],part),h=mix(6,218,now/5500),c=tint([255,122,89],[255,240,190],now/5500);
@@ -56,12 +56,12 @@ const khIron=(t,sec)=>{
 const khYear=(t,sec)=>{
   // Seen from the side: the planet flies over the star's hot top and bottom
   const X=230,Y=160,a=sec*.9-1.57,x=X+64*Math.cos(a),y=Y+132*Math.sin(a),front=Math.cos(a)>0,p=khPlanet(x,y,17,Math.atan2(Y-y,X-x)/DEG),warm=Math.abs(Math.sin(a))>.707;
-  return`<ellipse cx="${X}" cy="${Y}" rx="64" ry="132" fill="none" stroke="#e0bfc0" stroke-width="2" stroke-dasharray="3 7" opacity=".55"/>${front?'':p}<ellipse cx="${X}" cy="${Y}" rx="150" ry="112" fill="url(#khb)"/><ellipse cx="${X}" cy="${Y}" rx="88" ry="66" fill="url(#khs)"/>${front?p:''}
+  return`<ellipse cx="${X}" cy="${Y}" rx="64" ry="132" fill="none" stroke="#e0bfc0" stroke-width="2" stroke-dasharray="3 7" opacity=".55"/>${front?'':p}<ellipse cx="${X}" cy="${Y}" rx="150" ry="112" fill="url(#khboom)"/><ellipse cx="${X}" cy="${Y}" rx="88" ry="66" fill="url(#khs)"/>${front?p:''}
   <g transform="translate(478 140)">${warm?`<circle r="30" fill="#ffd98a"/><g stroke="#ffd98a" stroke-width="7" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(d=>`<path d="M42 0H54" transform="rotate(${(d+sec*20)%360})"/>`).join('')}</g>`:`<g stroke="#9fdcf0" stroke-width="7" stroke-linecap="round" fill="none">${[0,60,120,180,240,300].map(d=>`<path d="M0 0V-48M-11-41L0-30L11-41" transform="rotate(${d})"/>`).join('')}</g>`}<text y="92" text-anchor="middle" style="fill:${warm?'#ffd98a':'#9fdcf0'}">${warm?'Summer':'Winter'}</text></g><text x="24" y="342">2 summers in 36 hours!</text>`;
 };
 const khTail=(t,sec)=>{
   const k=ease(clamp((t-KHTAIL-.02)/.08)),X=236,Y=160;
-  return`<ellipse cx="-20" cy="${Y}" rx="190" ry="180" fill="url(#khb)"/><ellipse cx="-20" cy="${Y}" rx="112" ry="100" fill="url(#khs)"/>${KHGAS.map(p=>{const q=(p.f+sec*.12*p.v)%1;if(q>k*1.1)return'';return`<circle cx="${(X+20+350*q).toFixed(1)}" cy="${(Y+p.j*(40+36*q)+26*q*q*2).toFixed(1)}" r="${(p.r*(1.2+q)).toFixed(1)}" fill="${tint([255,196,110],[212,90,110],q)}" opacity="${(.75*(1-q)).toFixed(2)}"/>`}).join('')}
+  return`<ellipse cx="-20" cy="${Y}" rx="190" ry="180" fill="url(#khboom)"/><ellipse cx="-20" cy="${Y}" rx="112" ry="100" fill="url(#khs)"/>${KHGAS.map(p=>{const q=(p.f+sec*.12*p.v)%1;if(q>k*1.1)return'';return`<circle cx="${(X+20+350*q).toFixed(1)}" cy="${(Y+p.j*(40+36*q)+26*q*q*2).toFixed(1)}" r="${(p.r*(1.2+q)).toFixed(1)}" fill="${tint([255,196,110],[212,90,110],q)}" opacity="${(.75*(1-q)).toFixed(2)}"/>`}).join('')}
   ${khPlanet(X,Y,48,180)}<text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">Its gas blows away</text>`;
 };
 const drawKH=(t=$('khr').value/100,sec=0)=>{
