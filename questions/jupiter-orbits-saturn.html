@@ -44,16 +44,13 @@ const JOBITS=Array.from({length:130},(_,i)=>({a:rnd(i+42100)*6.283,o:1.3+.95*rnd
 const JOGAS=Array.from({length:120},(_,i)=>({f:rnd(i+43100),j:rnd(i+43300)-.5,r:2+3.6*rnd(i+43500),c:['#ffdca8','#f2bd7d','#ffeee2','#d9935c'][i%4]}));
 $('jo').innerHTML=sky(42012)+`<defs>${EDGES}</defs><g id="jog"></g>`;
 // Saturn without its rings. k stretches it into an egg whose thin end points to the right
-const joSaturn=(x,y,r,k,turn=0,face='')=>{
+const joSaturn=(x,y,r,k,turn=0)=>{
   const d=Array.from({length:48},(_,i)=>{const a=i*7.5*DEG,c=Math.cos(a),s=Math.sin(a);return`${(100*c*(c>0?1+.5*k:1+.08*k)).toFixed(1)} ${(100*s*(.95-.08*k-.13*k*c)).toFixed(1)}`}).join('L');
-  return`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(1)}) scale(${(r/100).toFixed(4)})"><clipPath id="joc"><path d="M${d}Z"/></clipPath><g clip-path="url(#joc)"><rect x="-120" y="-110" width="290" height="220" fill="#f2bd7d"/><g fill="none"><path d="M-120-62q130 30 280 0" stroke="#d9935c" stroke-width="14"/><path d="M-120-30q130 30 280 0" stroke="#ffdca8" stroke-width="22"/><path d="M-120 8q130 26 280 0" stroke="#d9935c" stroke-width="13"/><path d="M-120 36q130 26 280 0" stroke="#ffdca8" stroke-width="16"/><path d="M-120 64q130 22 280 0" stroke="#c98252" stroke-width="18"/></g></g>${face}</g>`;
+  return`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(1)}) scale(${(r/100).toFixed(4)})"><clipPath id="joc"><path d="M${d}Z"/></clipPath><g clip-path="url(#joc)"><rect x="-120" y="-110" width="290" height="220" fill="#f2bd7d"/><g fill="none"><path d="M-120-62q130 30 280 0" stroke="#d9935c" stroke-width="14"/><path d="M-120-30q130 30 280 0" stroke="#ffdca8" stroke-width="22"/><path d="M-120 8q130 26 280 0" stroke="#d9935c" stroke-width="13"/><path d="M-120 36q130 26 280 0" stroke="#ffdca8" stroke-width="16"/><path d="M-120 64q130 22 280 0" stroke="#c98252" stroke-width="18"/></g></g></g>`;
 };
-const joEyes=(look,dx=0)=>[-24,24].map(X=>`<circle cx="${X+dx}" cy="-24" r="16" fill="#ffeee2" stroke="#4a2630" stroke-width="3"/><circle cx="${X+dx+6*look}" cy="-23" r="8" fill="#2a0a10"/>`).join('');
-const joOh=(k,look=1)=>`${joEyes(look,10)}<ellipse cx="14" cy="26" rx="${(9+4*k).toFixed(1)}" ry="${(6+11*k).toFixed(1)}" fill="#4a2630"/>`;
-const joYum=(x,y,r,look=-1,open=0)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(r/100).toFixed(3)})">${joEyes(look,-8)}${open?`<ellipse cx="-34" cy="26" rx="${(20+6*open).toFixed(1)}" ry="${(24*open).toFixed(1)}" fill="#4a1a20"/>`:'<path d="M-36 20q28 28 56 0" fill="none" stroke="#4a1a20" stroke-width="8" stroke-linecap="round"/>'}</g>`;
 const joNear=(t,sec)=>{
   const k=ease(clamp((t-.03)/.12)),X=215,Y=160,x=mix(690,X+JOD*1.45,k),s=1.35;
-  return`${ringed(X,Y,JOS*s,.3,-8,()=>1)}<g transform="translate(${X} ${Y}) scale(${(JOS*s/100).toFixed(3)})">${k>.5?joOh(k):`${joEyes(0)}<path d="M-20 18q20 18 40 0" fill="none" stroke="#4a2630" stroke-width="7" stroke-linecap="round"/>`}</g>${jove(x,Y,JOJ*s,sec*.4,3)}${joYum(x,Y,JOJ*s)}<text x="24" y="342">${k<.1?'Saturn':k<1?'Here comes Jupiter!':'Too close!'}</text>`;
+  return`${ringed(X,Y,JOS*s,.3,-8,()=>1)}${jove(x,Y,JOJ*s,sec*.4,3)}<text x="24" y="342">${k<.1?'Saturn':k<1?'Here comes Jupiter!':'Too close!'}</text>`;
 };
 const joDance=(t,sec)=>{
   const X=300,Y=158,a=sec*1.15,c=Math.cos(a),s=Math.sin(a),S=[X-.77*JOD*c*1.2,Y-.77*JOD*JOF*s*1.2],J=[X+.23*JOD*c*1.2,Y+.23*JOD*JOF*s*1.2],b=clamp((t-JODANCE-.03)/.16),k=ease(clamp(b*2));
@@ -73,7 +70,7 @@ const joStream=(x0,x1,Y,R,k,sec)=>{
 };
 const joEat=(t,sec)=>{
   const k=ease(clamp((t-JOEGG-.03)/.06)),g=clamp((t-JOEGG-.1)/.06),X=140,Y=165,x=450,R=112,w=k<1&&k>0?1.5*Math.sin(sec*22):0;
-  return`${jove(x,Y,R,sec*.4,3)}${joYum(x,Y,R,-1,g*(.85+.15*Math.sin(sec*6)))}${g?joStream(X+118,x-48,Y+22,R,g,sec):''}${joSaturn(X+w,Y,94,k,0,joOh(k))}<text x="24" y="342" stroke="#110610" stroke-width="5" paint-order="stroke">${k<.1?'Jupiter pulls…':g<.1?'Saturn is an egg!':'Jupiter eats its gas!'}</text>`;
+  return`${g?joStream(X+118,x-48,Y+22,R,g,sec):''}${jove(x,Y,R,sec*.4,3)}${joSaturn(X+w,Y,94,k)}<text x="24" y="342" stroke="#110610" stroke-width="5" paint-order="stroke">${k<.1?'Jupiter pulls…':g<.1?'Saturn is an egg!':'Jupiter eats its gas!'}</text>`;
 };
 // Inside our spaceship: a round window with the two planets behind it
 const JOCRACK=[[0,-64],[52,-44],[74,6],[40,58],[-14,72],[-60,34],[-66,-22]].map(([x,y],i)=>`M0 0L${(x*.4+7*Math.sin(i*5)).toFixed(0)} ${(y*.4+7*Math.cos(i*3)).toFixed(0)}L${x} ${y}`).join('')+'M-20-17L2-26L24-12L30 8L12 26L-12 24L-28 8Z';
@@ -89,11 +86,11 @@ const joWindow=(t,sec)=>{
 };
 const joLeft=(t,sec)=>{
   const k=ease(clamp((t-JOEND-.02)/.09)),Y=160,x=mix(400,360,k),R=mix(100,116,k),r=mix(80,20,k),X=mix(140,120,k),g=1-clamp((k-.75)/.25);
-  return`${jove(x,Y,R,sec*.4,3)}${joYum(x,Y,R,-1,g>.02?g:0)}${g>.02?joStream(X+r*1.3,x-46,Y+20,R,g,sec):''}${joSaturn(X,Y,r,1-k,0,k<1?joOh(1):joEyes(1,4))}<text x="24" y="342">${k<1?'Slurp…':'Our guess: burp!'}</text>`;
+  return`${g>.02?joStream(X+r*1.3,x-46,Y+20,R,g,sec):''}${jove(x,Y,R,sec*.4,3)}${joSaturn(X,Y,r,1-k)}<text x="24" y="342">${k<1?'Slurp…':'Our guess: Jupiter wins!'}</text>`;
 };
 const drawJO=(t=$('jor').value/100,sec=0)=>{
   $('jog').innerHTML=inTurn(t,[0,()=>joNear(t,sec)],[JODANCE,()=>joDance(t,sec)],[JOEGG,()=>joEat(t,sec)],[JOWIN,()=>joWindow(t,sec)],[JOEND,()=>joLeft(t,sec)]);
-  tell('joo',t<.04?'Saturn is happy and has its rings.':t<JODANCE?'Jupiter comes as close as WASP-12b is to its star!':t<JOEGG?'They whirl around each other, and Saturn moves the most. Jupiter breaks the rings into pieces.':t<JOEGG+.1?'Jupiter is heavier, so it pulls harder. Saturn turns into an egg!':t<JOWIN?'Saturn can\'t hold on to its gas. It flows over to Jupiter.':t<JOWIN+.12?'We watch from a spaceship. Careful, ice from the rings is flying around!':t<JOEND?'Bonk! Oww, my window cracked! Good thing space windows have more than one layer of glass.':'Jupiter gets fatter, and only the heavy middle of Saturn is left. That\'s our guess!');
+  tell('joo',t<.04?'This is Saturn with its rings.':t<JODANCE?'Jupiter comes as close as WASP-12b is to its star!':t<JOEGG?'They whirl around each other, and Saturn moves the most. Jupiter breaks the rings into pieces.':t<JOEGG+.1?'Jupiter is heavier, so it pulls harder. Saturn turns into an egg!':t<JOWIN?'Saturn can\'t hold on to its gas. It flows over to Jupiter.':t<JOWIN+.12?'We watch from a spaceship. Careful, ice from the rings is flying around!':t<JOEND?'Bonk! Oww, my window cracked! Good thing space windows have more than one layer of glass.':'Jupiter gets fatter, and only the heavy middle of Saturn is left. That\'s our guess!');
 };
 player('jo',[[0,0],[2,.03],[6,.16],[7.5,JODANCE],[15,JOEGG-.02],[16.5,JOEGG+.02],[20,JOEGG+.1],[25,JOWIN-.02],[26.5,JOWIN+.03],[29,JOWIN+.12],[30,JOWIN+.14],[33,JOEND-.02],[34.5,JOEND+.02],[38,JOEND+.12],[41,1],[42,1]],drawJO);
 }
