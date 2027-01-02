@@ -76,7 +76,7 @@ const mgTear=(t,sec)=>{
 const mgReal=(t,sec)=>{
   const k=clamp((t-MGREAL-.03)/.07),q=clamp((t-MGREAL-.095)/.05),x=mix(70,452,k);
   return`${mgStar(66,74,5,sec,.9,.7)}<text x="104" y="44">50,000 light-years away</text>${k>0&&q<1?`<g fill="none" stroke="#c39bff" stroke-width="5" stroke-linecap="round" opacity="${(1-q).toFixed(2)}">${[0,1,2].map(i=>{const d=Math.max(20,Math.hypot(x-66,(x-66)*.28)-i*16);return`<path d="M${(66+d*Math.cos(.02)).toFixed(1)} ${(74+d*Math.sin(.02)).toFixed(1)}A${d.toFixed(1)} ${d.toFixed(1)} 0 0 1 ${(66+d*Math.cos(.56)).toFixed(1)} ${(74+d*Math.sin(.56)).toFixed(1)}"/>`}).join('')}</g>`:''}
-  ${q>0&&q<1?`<circle cx="430" cy="200" r="${(78+14*q).toFixed(1)}" fill="none" stroke="#e6d2ff" stroke-width="6" opacity="${(1-q).toFixed(2)}"/>`:''}${mgEarth(430,200,62,sec)}${moonFace(548,120,16,Math.PI)}${k>=1?`<g transform="translate(430 200)"><circle cx="-20" cy="-10" r="8" fill="#ffeee2"/><circle cx="20" cy="-10" r="8" fill="#ffeee2"/><circle cx="-20" cy="-9" r="4" fill="#2a0a10"/><circle cx="20" cy="-9" r="4" fill="#2a0a10"/><path d="M-18 16q18 17 36 0" fill="none" stroke="#2a0a10" stroke-width="5" stroke-linecap="round"/></g>`:''}
+  ${q>0&&q<1?`<circle cx="430" cy="200" r="${(78+14*q).toFixed(1)}" fill="none" stroke="#e6d2ff" stroke-width="6" opacity="${(1-q).toFixed(2)}"/>`:''}${mgEarth(430,200,62,sec)}${moonFace(548,120,16,Math.PI)}
   <text x="24" y="342">${k<1?'A real flash in 2004':'Earth is fine!'}</text>`;
 };
 const drawMG=(t=$('mgr').value/100,sec=0)=>{

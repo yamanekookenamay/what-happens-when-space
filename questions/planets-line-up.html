@@ -52,7 +52,7 @@ const lpTug=(t,sec)=>{
   const u=clamp((t-LPPULL-.04)/(LPLOOK-LPPULL-.08)),pull=60*ease(u),shake=(1-u)*3*Math.sin(sec*16),s=-pull+shake,Y=150;
   return`<g clip-path="url(#lpk)"><path d="M0 214H600V360H0Z" fill="#3a1730"/><path d="M300 214V262" stroke="#ff7a59" stroke-width="5" stroke-dasharray="8 6"/>
   <path d="M${(150+s).toFixed(1)} ${Y+18}H${(560+s).toFixed(1)}" stroke="#e8c79a" stroke-width="7" stroke-linecap="round"/><path d="M${(300+s).toFixed(1)} ${Y+20}v34l-15-9-15 9v-34Z" fill="#ff7a59"/>
-  <g transform="translate(${(116+s*.8).toFixed(1)} ${Y+10})"><circle r="48" fill="#d8d2dc"/><g fill="#b3aabb"><circle cx="-24" cy="-20" r="9"/><circle cx="-12" cy="26" r="11"/><circle cx="26" cy="22" r="7"/></g><g fill="#2a0a10"><circle cx="4" cy="-8" r="4.5"/><circle cx="26" cy="-8" r="4.5"/></g><path d="M4 7q12 ${(4+9*u).toFixed(1)} 23 0" fill="none" stroke="#2a0a10" stroke-width="4" stroke-linecap="round"/></g>
+  <g transform="translate(${(116+s*.8).toFixed(1)} ${Y+10})"><circle r="48" fill="#d8d2dc"/><g fill="#b3aabb"><circle cx="-24" cy="-20" r="9"/><circle cx="-12" cy="26" r="11"/><circle cx="26" cy="22" r="7"/></g></g>
   ${[0,1,3,4,5,6,7].map((n,i)=>planet(n,[342,366,394,432,482,526,560][i]+s+(1-u)*2*Math.sin(sec*13+i),Y+14,[8,12,12,21,13,15,15][i],sec)).join('')}</g>
   <text x="116" y="78" text-anchor="middle">Our Moon</text><text x="450" y="78" text-anchor="middle">All the other planets</text>
   <text x="300" y="306" text-anchor="middle" style="fill:#ffd98a">${u<.5?'Who pulls our seas harder?':'The Moon wins, 16,000 to 1!'}</text>`;
