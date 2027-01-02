@@ -3,7 +3,7 @@
 // about: the name inside "More about …", where it needs another form
 // questions: [file name in questions/ and pictures/, short title]
 // The home page shows the first three of these under "New". Put a new question at the front. Names that are not in TOPICS yet are skipped
-const NEWEST=['why-egg-planet','kepler-16b','huge-neptune','jupiter-orbits-saturn','sun-replaces-wasp-12','hottest-planet','dark-planet','hot-ice','giant-void','glass-rain','black-hole-battle','fastest-pulsar','coldest-place','ton-618-sun','zombie-planets','egg-planet','magnetar-moon','hungry-planet','huge-io','jupiter-giant-crash','every-star','galaxy-crash','comet-home'];
+const NEWEST=['wormhole','why-egg-planet','kepler-16b','huge-neptune','jupiter-orbits-saturn','sun-replaces-wasp-12','hottest-planet','dark-planet','hot-ice','giant-void','glass-rain','black-hole-battle','fastest-pulsar','coldest-place','ton-618-sun','zombie-planets','egg-planet','magnetar-moon','hungry-planet','huge-io','jupiter-giant-crash','every-star','galaxy-crash','comet-home'];
 const TOPICS=[
 {page:'earth',name:'Earth',picture:'earth-rings',questions:[
   ['dark-earth',"Earth goes dark"],
@@ -90,7 +90,8 @@ const TOPICS=[
   ['black-hole-visit',"A black hole visits us"],
   ['ton-618-sun',"TON 618 replaces the Sun"],
   ['black-hole-battle',"TON 618 meets our galaxy's black hole"],
-  ['black-hole-sun',"The Sun becomes a black hole"]
+  ['black-hole-sun',"The Sun becomes a black hole"],
+  ['wormhole',"We fly into a wormhole"]
 ]},
 {page:'comets-and-galaxies',name:'Comets and galaxies',picture:'galaxy-crash',questions:[
   ['giant-void',"Our galaxy moves into a giant void"],

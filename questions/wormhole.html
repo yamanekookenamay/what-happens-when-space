@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when we fly into a wormhole? · What Happens When… Space</title>
+<meta name="description" content="A wormhole would be a shortcut through space, like a worm's tunnel through an apple. What would it look like, and why would it snap shut?">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="Pages"><a href="../">What Happens When… Space</a><a href="../black-holes.html">Black holes</a></nav>
+<main>
+<section class="band q" id="wormhole"><div class="in">
+<div class="pic"><svg id="wm" viewBox="0 0 600 360" role="img" aria-label="A wormhole looks like a glass ball with other stars inside. A worm takes a shortcut through an apple. Space folds like a sheet of paper, and a tunnel joins Earth and a far star. A rocket flies through the tunnel. Then a tunnel snaps shut before a ray of light can get through, and another one is held open by strange glowing stuff. At the end a child looks for wormholes with a telescope."></svg>
+<div class="ctl"><div class="row"><label for="wmr">Drag to fly into the wormhole</label><button id="wmb" type="button">Play</button></div><input id="wmr" type="range" min="0" max="100" step="0.1" value="0"><output for="wmr" id="wmo"></output></div></div>
+<div><h1>What happens when we fly into a wormhole?</h1>
+<p>A wormhole would be a <b>tunnel through space</b>. You fly in here, and you come out somewhere very far away! But is it real? What's your guess?</p>
+<p><b>Why is it called a wormhole?</b> Think of a worm on an apple. It can crawl all the way around. Or it can eat a tunnel and come out on the other side. The tunnel is shorter!</p>
+<div class="big">73,000 years, or a shortcut?</div>
+<p><b>Why do we want a shortcut?</b> Space is huge. The closest star after the Sun is Proxima Centauri. The space probe Voyager 1 would need more than 73,000 years to fly that far. Now draw Earth and the star on a sheet of paper, and fold it. Suddenly they are neighbors! A wormhole would join them like that.</p>
+<p><b>What would it look like?</b> Not like a flat hole, but like a <b>ball</b>. You could fly into it from any side. Inside the ball you would see the stars from the other end, all bent and squeezed.</p>
+<p><b>So can we fly through?</b> Here is the problem. The math says that a simple wormhole snaps shut so fast that not even light gets through, and nothing is faster than light. To hold it open, we would need very strange stuff with <b>less energy than empty space</b>. Scientists call it exotic matter. Nobody knows if there could ever be enough of it.</p>
+<p><b>Has anyone seen one?</b> No, never. Albert Einstein and Nathan Rosen found such tunnels in their math in 1935. But not everything that works in math is out there in space. Even Kip Thorne, a scientist who studied wormholes for many years, thinks that people probably can't fly through one.</p>
+<p class="wow">Nobody knows what the inside looks like, so we made up the colorful tunnel. If you had a wormhole, where should the other end be?</p>
+<p>There is something just as strange that is really out there: <a href="black-hole-visit.html">a black hole</a>!</p></div>
+</div></section>
+</main>
+<aside class="band more" id="more"></aside>
+<footer class="band"><div class="in">
+<p>Questions by a young space explorer. The pictures are drawings made with code, not real photos, and sizes and distances are not to scale.</p>
+<p>Where the facts come from: <a href="https://www.space.com/20881-wormholes.html">Space.com, what wormholes are</a> · <a href="https://www.space.com/27692-science-of-interstellar-infographic.html">Space.com, a wormhole looks like a ball</a> · <a href="https://www.scientificamerican.com/article/follow-up-what-exactly-is/">Scientific American, the worm in the apple and why wormholes snap shut</a> · <a href="https://www.smithsonianmag.com/science-nature/would-astronauts-survive-interstellar-trip-through-wormhole-180953269/">Smithsonian Magazine, could astronauts fly through</a> · <a href="https://imagine.gsfc.nasa.gov/features/cosmic/nearest_star_info.html">NASA, the way to the closest star</a> · <a href="https://en.wikipedia.org/wiki/Wormhole">Wikipedia, Wormhole</a></p>
+</div></footer>
+<script src="../questions.js"></script>
+<script src="../pages.js"></script>
+<script src="../drawing.js"></script>
+<script>
+{
+// A wormhole: hello (until WMAPPLE), the worm and the apple (until WMFOLD), space folds like paper (until WMFLY), the flight (until WMSNAP), the tunnel snaps shut (until WMEND), and nobody has found one
+const WMAPPLE=.12,WMFOLD=.3,WMFLY=.5,WMSNAP=.7,WMEND=.9;
+$('wm').innerHTML=sky(51001)+`<defs>${EDGES}<clipPath id="wmc"><circle r="100"/></clipPath><clipPath id="wma"><path d="M300 90C340 58 422 84 422 182C422 254 362 300 300 280C238 300 178 254 178 182C178 84 260 58 300 90Z"/></clipPath><clipPath id="wmk"><rect width="600" height="360"/></clipPath><radialGradient id="wmi"><stop offset="0" stop-color="#4a2f8a"/><stop offset=".6" stop-color="#2b1f63"/><stop offset=".88" stop-color="#1b4a6a"/><stop offset="1" stop-color="#8fe6e0"/></radialGradient>${glow('wmh',[.6,'#6fd0c8',.5],[1,'#6fd0c8',0])}${glow('wms',[.3,'#ffd98a',.8],[1,'#ffb066',0])}${glow('wmx',[0,'#d78bff',.9],[1,'#d78bff',0])}</defs><g id="wmg"></g>`;
+const wmText=msg=>`<text x="24" y="342" stroke="#110610" stroke-width="6" paint-order="stroke">${msg}</text>`;
+// The far side: another sun, a purple planet and a galaxy
+const wmFar=(sec,s=1)=>`<g transform="scale(${s})"><g transform="translate(-34 -30) rotate(${(sec*6).toFixed(1)})" fill="none" stroke-linecap="round">${[0,180].map(a=>`<path transform="rotate(${a})" d="M4 0C14-16 34-8 32 10S8 34-10 30" stroke="#ffc4e6" stroke-width="5" opacity=".75"/>`).join('')}<circle r="7" fill="#fff0d8"/></g><circle cx="40" cy="18" r="34" fill="url(#wms)"/><circle cx="40" cy="18" r="15" fill="#ffe2a0"/><circle cx="-14" cy="50" r="11" fill="#b58be8"/><path d="M-24 47q10 6 20 0M-23 54q9 5 18 0" stroke="#7d55b8" stroke-width="3" fill="none"/></g>`;
+// The mouth of a wormhole: a ball with the sky of the far side in it, squeezed at the edge
+const wmBall=(x,y,r,sec)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(r/100).toFixed(4)})"><circle r="150" fill="url(#wmh)"/><g fill="none" stroke="#ffeee2" stroke-linecap="round">${Array.from({length:22},(_,i)=>{const a=i*.2856+.2*rnd(i+51200),o=108+34*rnd(i+51300),w=.05+.1*rnd(i+51400);return`<path d="M${(o*Math.cos(a)).toFixed(1)} ${(o*Math.sin(a)).toFixed(1)}A${o.toFixed(1)} ${o.toFixed(1)} 0 0 1 ${(o*Math.cos(a+w)).toFixed(1)} ${(o*Math.sin(a+w)).toFixed(1)}" stroke-width="2.6" opacity="${(.4+.5*rnd(i+51500)).toFixed(2)}"/>`}).join('')}</g>
+  <g clip-path="url(#wmc)"><circle r="100" fill="url(#wmi)"/>${Array.from({length:60},(_,i)=>{const q=Math.sqrt(rnd(i+51600)),a=rnd(i+51700)*6.283+sec*.05,o=100*Math.sin(q*1.5),s=.8+1.4*rnd(i+51800);return`<ellipse transform="rotate(${(a/DEG).toFixed(1)}) translate(${o.toFixed(1)} 0)" rx="${(s*(1-.7*q)).toFixed(2)}" ry="${(s*(1+1.6*q)).toFixed(2)}" fill="#fff" opacity=".8"/>`}).join('')}${wmFar(sec)}</g><circle r="100" fill="none" stroke="#bff5f0" stroke-width="3"/><path d="M-74-40Q-58-68-30-78" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/></g>`;
+// A rocket that flies to the right, with the explorer in its window
+const wmRocket=(x,y,s,turn,sec)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(1)}) scale(${s.toFixed(3)})"><path d="M-44-9L${(-70-9*Math.sin(sec*23)).toFixed(1)} 0L-44 9Z" fill="#ffb066"/><path d="M-30-16L-52-32L-46-8ZM-30 16L-52 32L-46 8Z" fill="#ff7a59"/><path d="M-46-14Q-10-30 24-20Q46-12 56 0Q46 12 24 20Q-10 30-46 14Z" fill="#e8e3ea"/><path d="M24-20Q46-12 56 0Q46 12 24 20Q32 0 24-20Z" fill="#ff7a59"/><circle cx="2" r="15" fill="#2b5f80" stroke="#b9aec2" stroke-width="4"/><g transform="translate(2 2)"><circle r="9" fill="#ffd2b0"/><path d="M-9-1a9 9 0 0 1 18 0q-9-7-18 0Z" fill="#6b3a2e"/><g fill="#2a0a10"><circle cx="-3" cy="1" r="1.4"/><circle cx="3" cy="1" r="1.4"/></g><path d="M-3 4.5q3 3 6 0" fill="none" stroke="#2a0a10" stroke-width="1.4" stroke-linecap="round"/></g></g>`;
+const wmHello=(t,sec)=>`${wmBall(385,165,112,sec)}${wmRocket(120+6*Math.sin(sec),176+5*Math.sin(sec*1.7),1.15,-4+2*Math.sin(sec*1.3),sec)}${wmText('A wormhole!')}`;
+// A worm made of balls, along a path: head first
+const wmWorm=(path,q)=>{const n=8,at=i=>path(q-i*.032),[x,y]=at(0);return`${Array.from({length:n},(_,i)=>{const[a,b]=at(n-1-i);return`<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="${i===n-1?12:9}" fill="${i%2?'#9bd86a':'#7fc153'}"/>`}).join('')}<g fill="#2a0a10"><circle cx="${(x-4).toFixed(1)}" cy="${(y-3).toFixed(1)}" r="2"/><circle cx="${(x+4).toFixed(1)}" cy="${(y-3).toFixed(1)}" r="2"/></g><path d="M${(x-4).toFixed(1)} ${(y+3).toFixed(1)}q4 4 8 0" stroke="#2a0a10" stroke-width="1.8" fill="none" stroke-linecap="round"/>`};
+const wmApple=(t,sec)=>{
+  const u=clamp((t-WMAPPLE-.015)/(WMFOLD-WMAPPLE-.03)),two=u>=.56,X=300,Y=182,RX=122,RY=108;
+  const round=q=>{const a=Math.PI*(1-q);return[X+(RX+9)*Math.cos(a),Y-(RY+9)*Math.sin(a)]},thru=q=>[X-RX-9+2*(RX+9)*q,Y+10*Math.sin(q*6.283)];
+  const k=two?clamp((u-.58)/.24):clamp(u/.5),q=mix(.0,1,k),dug=two?k:0;
+  const trail=(f,to)=>`M${Array.from({length:41},(_,i)=>f(i/40*to).map(v=>v.toFixed(1)).join(' ')).join('L')}`;
+  return`<path d="M${X} ${Y-96}q2-34 20-48" stroke="#8a5a3a" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M${X+16} ${Y-122}q30-34 66-14q-26 34-66 14Z" fill="#69b36b"/><path d="M${X} ${Y-92}C${X+40} ${Y-124} ${X+RX} ${Y-98} ${X+RX} ${Y}C${X+RX} ${Y+72} ${X+62} ${Y+118} ${X} ${Y+98}C${X-62} ${Y+118} ${X-RX} ${Y+72} ${X-RX} ${Y}C${X-RX} ${Y-98} ${X-40} ${Y-124} ${X} ${Y-92}Z" fill="#e0483e"/><path d="M${X-92} ${Y-30}q8-36 38-46" stroke="#ffb0a0" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <path d="${trail(round,two?1:Math.max(.01,q))}" fill="none" stroke="#ffd98a" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/>${dug?`<path d="${trail(thru,dug)}" fill="none" stroke="#5a1a20" stroke-width="30" stroke-linecap="round" clip-path="url(#wma)"/>`:''}
+  ${wmWorm(p=>two?(p<0?[X-RX-9+2*(RX+9)*p,Y]:thru(p)):(p<0?[X-RX-9,Y-p*300]:round(p)),q)}${wmText(two?'Through: a shortcut!':'Around: a long way')}`;
+};
+// Space as a sheet of paper, seen from the side. k: how far it is folded
+const wmSheet=(k,to=1)=>{
+  const LONG=470,BEND=160,N=94,step=LONG/N;let x=mix(45,175,k),y=mix(210,268,k);
+  return Array.from({length:N+1},(_,i)=>{const p=[x,y],a=Math.PI*k*clamp((i*step-(LONG-BEND)/2)/BEND);x+=step*Math.cos(a);y-=step*Math.sin(a);return p});
+};
+const wmFold=(t,sec)=>{
+  const u=clamp((t-WMFOLD-.015)/(WMFLY-WMFOLD-.03)),go=clamp(u/.4),k=ease(clamp((u-.5)/.2)),hole=ease(clamp((u-.7)/.06)),jump=ease(clamp((u-.8)/.14)),P=wmSheet(k),DX=56,DY=-44;
+  const at=(i,d=.5)=>[P[i][0]+DX*d,P[i][1]+DY*d],n=p=>p.map(v=>v.toFixed(1)).join(' ');
+  const part=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return`<path d="M${r.map(i=>n(at(i,0))).join('L')}L${r.reverse().map(i=>n(at(i,1))).join('L')}Z" fill="#40519c" stroke="#9fb4ff" stroke-width="2.5" stroke-linejoin="round"/>${[.25,.5,.75].map(d=>`<path d="M${r.map(i=>n(at(i,d))).join('L')}" stroke="#9fb4ff" stroke-width="1" opacity=".35" fill="none"/>`).join('')}${r.filter(i=>i%6===0).map(i=>`<path d="M${n(at(i,0))}L${n(at(i,1))}" stroke="#9fb4ff" opacity=".35"/>`).join('')}`};
+  const E=at(7),S=at(87),A=at(21),B=at(73),oval=([x,y])=>`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(27*hole).toFixed(1)}" ry="${(11*hole).toFixed(1)}" fill="#110610" stroke="#6fd0c8" stroke-width="3"/>`;
+  const tube=hole?`<path d="M${(A[0]-27*hole).toFixed(1)} ${A[1].toFixed(1)}Q${A[0].toFixed(1)} ${((A[1]+B[1])/2).toFixed(1)} ${(B[0]-27*hole).toFixed(1)} ${B[1].toFixed(1)}H${(B[0]+27*hole).toFixed(1)}Q${A[0].toFixed(1)} ${((A[1]+B[1])/2).toFixed(1)} ${(A[0]+27*hole).toFixed(1)} ${A[1].toFixed(1)}Z" fill="#6fd0c8" opacity=".55"/>`:'';
+  const far=at(Math.round(7+go*18)),years=Math.round(go*73)*1000;
+  const back=clamp((u-.5)/.06);
+  const ship=jump>0?wmRocket(A[0],mix(A[1],B[1]-26,jump),.4,-90,sec):u<.5?wmRocket(mix(E[0]+30,S[0]-36,go),E[1]-24,.5,0,sec):`<g opacity="${back.toFixed(2)}">${wmRocket(A[0],A[1]-8,.45,-90*k,sec)}</g>`;
+  const earth=`<circle cx="${E[0].toFixed(1)}" cy="${(E[1]-14).toFixed(1)}" r="19" fill="#2f8fb0"/>${landOn({x:E[0],y:E[1]-14,r:19,spin:sec*.4,nod:.25})}`,star=`<circle cx="${S[0].toFixed(1)}" cy="${(S[1]-12).toFixed(1)}" r="34" fill="url(#wms)"/><circle cx="${S[0].toFixed(1)}" cy="${(S[1]-12).toFixed(1)}" r="15" fill="#ff9a6a"/>`;
+  return`${part(0,47)}${hole?oval(A):''}${earth}${jump>0&&jump<.8?tube+ship:tube}${part(47,94)}${hole?oval(B):''}${star}${jump>0&&jump<.8?'':ship}
+  ${u<.5?`<text x="300" y="66" text-anchor="middle" style="font-size:42px;fill:#ffd98a" opacity="${clamp((.5-u)/.04).toFixed(2)}">${years.toLocaleString('en-US')} years</text>`:''}${wmText(u<.5?'The long way to the closest star':hole?'Shortcut!':'Fold space like paper…')}`;
+};
+const wmFly=(t,sec)=>{
+  // Into the ball, along the tunnel, and out by another sun
+  const u=clamp((t-WMFLY-.01)/(WMSNAP-WMFLY-.02)),inn=ease(clamp(u/.3)),tun=clamp((u-.27)/.06)*clamp((.78-u)/.06),out=clamp((u-.72)/.06),w=clamp((u-.27)/.5);
+  const rings=Array.from({length:16},(_,i)=>{const q=(i/16+u*3.2)%1;return{q,i}}).sort((a,b)=>b.q-a.q).map(({q})=>{const r=18+430*q**2.2,c=[[111,208,200],[150,110,230],[255,122,89],[255,217,138]],h=((u*3.2-q)%1+1)%1*4,j=Math.floor(h)%4;return`<ellipse cx="${(300+40*(1-q)*Math.sin(u*9)).toFixed(1)}" cy="${(170+24*(1-q)*Math.cos(u*7)).toFixed(1)}" rx="${r.toFixed(1)}" ry="${(r*.86).toFixed(1)}" fill="${tint([20,10,40],c[j],.28+.3*q)}" stroke="${tint(c[j],c[(j+1)%4],h%1)}" stroke-width="${(2+9*q).toFixed(1)}"/>`}).join('');
+  const sway=8*Math.sin(u*30);
+  return`<g clip-path="url(#wmk)">${u<.34?wmBall(mix(385,300,inn),mix(165,175,inn),mix(112,620,inn**3),sec):''}
+  ${tun>0?`<g opacity="${tun.toFixed(2)}"><rect width="600" height="360" fill="#140a28"/>${rings}<g transform="translate(${(300+40*Math.sin(u*9)).toFixed(1)} ${(170+24*Math.cos(u*7)).toFixed(1)})"><circle r="${(14+70*w**4).toFixed(1)}" fill="#fff0d8"/></g></g>`:''}
+  ${out?`<g opacity="${out.toFixed(2)}"><rect width="600" height="360" fill="#2b1f63"/><g fill="#fff">${dots(70,600,360,52100)}</g><g transform="translate(360 150)">${wmFar(sec,2.1)}</g></g>`:''}</g>
+  ${wmRocket(mix(mix(120,290,inn),210,out),mix(176,230,inn)+sway-20*out,mix(1.15,.9,inn),mix(-4,-10,inn)+sway*.5,sec)}${wmText(u<.27?'Here we go!':u<.75?'Wheee!':'Hello, new star!')}`;
+};
+// The tunnel from the side. neck: how wide the middle is
+const wmTube=(neck,color)=>{const e=s=>`M90 ${170-s*92}C190 ${170-s*92} 210 ${(170-s*neck).toFixed(1)} 300 ${(170-s*neck).toFixed(1)}S410 ${170-s*92} 510 ${170-s*92}`;return`<path d="${e(1)}V262C410 262 390 ${(170+neck).toFixed(1)} 300 ${(170+neck).toFixed(1)}S190 262 90 262Z" fill="${color}" opacity=".3"/><path d="${e(1)}${e(-1)}" fill="none" stroke="${color}" stroke-width="5"/>${[90,510].map(x=>`<ellipse cx="${x}" cy="170" rx="26" ry="92" fill="#110610" fill-opacity=".5" stroke="${color}" stroke-width="5"/>`).join('')}`};
+const wmSnap=(t,sec)=>{
+  const u=clamp((t-WMSNAP-.01)/(WMEND-WMSNAP-.02)),two=u>=.5;
+  if(!two){
+    const shut=ease(clamp((u-.12)/.14)),beam=clamp((u-.1)/.17),x=mix(20,268,beam),pop=clamp((u-.26)/.14);
+    return`${wmTube(mix(44,0,shut),'#6fd0c8')}<path d="M${Math.max(20,x-120).toFixed(1)} 170H${x.toFixed(1)}" stroke="#ffe98a" stroke-width="9" stroke-linecap="round" opacity="${(1-pop).toFixed(2)}"/>${glint(x,170,20*(1-pop),beam?1:0,'#fff6c8')}${jgPoof(300,170,34,pop)}${wmText(shut<.5?'Can light get through?':'Snap! Too late!')}`;
+  }
+  const v=(u-.5)*2,open=ease(clamp(v/.2)),x=mix(40,560,ease(clamp((v-.35)/.5)));
+  return`<g>${wmTube(mix(0,50,open),'#b58be8')}${Array.from({length:12},(_,i)=>{const s=i%2?1:-1,a=245+22*(i>>1)+4*Math.sin(sec*2+i),h=(mix(6,50,open)+10*((a-300)/55)**2)*s;return`<circle cx="${a.toFixed(1)}" cy="${(170+h).toFixed(1)}" r="${(24+4*Math.sin(sec*3+i)).toFixed(1)}" fill="url(#wmx)" opacity="${open.toFixed(2)}"/>`}).join('')}</g>${wmRocket(x,170,.55,0,sec)}${wmText('Strange stuff holds it open')}`;
+};
+const wmEnd=(t,sec)=>`${nightHill(150)}<g transform="translate(400 130)"><g opacity="${(.45+.25*Math.sin(sec*2)).toFixed(2)}"><circle r="74" fill="none" stroke="#6fd0c8" stroke-width="4" stroke-dasharray="10 12"/></g><text data-q y="34" text-anchor="middle" style="font:400 96px 'Lilita One';fill:#6fd0c8">?</text></g>${wmText('Nobody has found one… yet')}`;
+const drawWM=(t=$('wmr').value/100,sec=0)=>{
+  $('wmg').innerHTML=inTurn(t,[0,()=>wmHello(t,sec)],[WMAPPLE,()=>wmApple(t,sec)],[WMFOLD,()=>wmFold(t,sec)],[WMFLY,()=>wmFly(t,sec)],[WMSNAP,()=>wmSnap(t,sec)],[WMEND,()=>wmEnd(t,sec)]);
+  const fold=(t-WMFOLD)/(WMFLY-WMFOLD);
+  tell('wmo',t<WMAPPLE?'A wormhole would look like a ball. Inside it you see the stars from its other end.':t<WMAPPLE+.57*(WMFOLD-WMAPPLE)?'A worm can crawl around the apple. That\'s a long way.':t<WMFOLD?'Or it can go straight through. That\'s where the name wormhole comes from!':fold<.5?'The space probe Voyager 1 would need more than 73,000 years to fly as far as the closest star after the Sun.':t<WMFLY?'If space could fold like paper, a short tunnel could join Earth and the star.':t<WMSNAP?'In we go! Nobody knows what the inside looks like, so we made up the colors.':t<(WMSNAP+WMEND)/2?'But the math says a simple wormhole snaps shut so fast that not even light gets through.':t<WMEND?'Only very strange stuff, called exotic matter, could hold it open.':'Nobody has ever found a wormhole. So far they live only in math and in stories.');
+};
+player('wm',[[0,0],[4,WMAPPLE-.02],[5,WMAPPLE+.015],[13,WMFOLD-.02],[14,WMFOLD+.015],[25,WMFLY-.02],[26,WMFLY+.01],[35,WMSNAP-.02],[36,WMSNAP+.01],[46,WMEND-.02],[47,WMEND+.02],[51,1],[52.5,1]],drawWM);
+}
+</script>
+</body>
+</html>
